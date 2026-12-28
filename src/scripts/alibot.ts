@@ -1,10 +1,5 @@
-/* ============================================================================
-   AliBot — the widget.
-
-   Talks to the Cloudflare Worker in alibot/ over server-sent events and renders
-   the result. Model output is only ever written as text nodes, never as HTML,
-   so nothing the model produces can execute here.
-   ========================================================================== */
+// the alibot chat. it talks to the worker in alibot/ and streams the answer back.
+// answers only ever go in as text, never html, so nothing the model writes can run here.
 
 type Source = {
   n: number;
@@ -42,7 +37,8 @@ const MAX_HISTORY = 6;
 const HIGHLIGHT_MS = 1600;
 const STORE_KEY = 'alibot-transcript';
 
-const launcher = document.getElementById('botLauncher') as HTMLButtonElement | null;
+// anything with data-open-bot opens the chat (hero and navbar right now)
+const openers = document.querySelectorAll<HTMLButtonElement>('[data-open-bot]');
 const panel = document.getElementById('botPanel');
 const log = document.getElementById('botLog');
 const intro = document.getElementById('botIntro');
@@ -53,19 +49,20 @@ const count = document.getElementById('botCount');
 const statusEl = document.getElementById('botStatus');
 const announce = document.getElementById('botAnnounce');
 const closeBtn = document.getElementById('botClose');
-const dots = [document.getElementById('botDot'), document.getElementById('botHeadDot')];
+const dot = document.getElementById('botDot');
 
-if (launcher && panel && log && form && input && send) {
-  const endpoint = (launcher.dataset.endpoint ?? '').replace(/\/$/, '');
+if (panel && log && form && input && send) {
+  const endpoint = (panel.dataset.endpoint ?? '').replace(/\/$/, '');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let history: Turn[] = [];
   let streaming = false;
   let online: boolean | null = null;
   let controller: AbortController | null = null;
+  let openedBy: HTMLElement | null = null; // so focus can go back there on close
   let highlighted: { el: Element; timer: number } | null = null;
 
-  /* ── Small helpers ───────────────────────────────────────────────────── */
+  // small helpers
 
   const el = <K extends keyof HTMLElementTagNameMap>(
     tag: K,
@@ -79,11 +76,8 @@ if (launcher && panel && log && form && input && send) {
   };
 
   function setDots(state: 'ready' | 'busy' | 'down'): void {
-    for (const dot of dots) {
-      if (!dot) continue;
-      dot.classList.toggle('bot-dot-down', state === 'down');
-      dot.classList.toggle('bot-dot-busy', state === 'busy');
-    }
+    dot?.classList.toggle('bot-dot-down', state === 'down');
+    dot?.classList.toggle('bot-dot-busy', state === 'busy');
   }
 
   function setStatus(text: string): void {
@@ -94,9 +88,8 @@ if (launcher && panel && log && form && input && send) {
     log!.scrollTop = log!.scrollHeight;
   }
 
-  /* The model marks sentences with [n]. The source buttons under the answer
-     carry that information, so the markers are dropped from the prose — including
-     a half-streamed "[2" at the end of the text so far. */
+  // the model writes [1], [2] after sentences. the buttons under the answer already
+  // show the sources, so drop those, even a half finished "[2" while it's streaming
   function stripMarkers(text: string): string {
     return text.replace(/\s*\[\d+\]/g, '').replace(/\s*\[\d*$/, '');
   }
@@ -104,16 +97,16 @@ if (launcher && panel && log && form && input && send) {
   const DECLINED = /only know what(?:'s| is) on alirad\.dev/i;
 
   function ms(n: number | undefined): string {
-    return typeof n === 'number' ? `${Math.round(n)} ms` : '—';
+    return typeof n === 'number' ? `${Math.round(n)} ms` : 'n/a';
   }
 
-  /* ── Transcript persistence (this tab only) ──────────────────────────── */
+  // transcript persistence (this tab only)
 
   function save(): void {
     try {
       sessionStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-MAX_HISTORY)));
     } catch {
-      /* Private mode: the transcript simply does not survive a reload. */
+      // private mode, the chat just won't survive a reload
     }
   }
 
@@ -129,8 +122,7 @@ if (launcher && panel && log && form && input && send) {
     for (const turn of saved) {
       if (turn.role === 'user') addAsk(turn.content);
       else {
-        // Restored text only: a past answer is finished, so no caret, and its
-        // citation chips are not rebuilt.
+        // old answers come back as plain text, without the source buttons
         const { wrap, text } = addAnswer();
         text.classList.remove('bot-caret');
         text.textContent = stripMarkers(turn.content);
@@ -141,7 +133,7 @@ if (launcher && panel && log && form && input && send) {
     intro?.remove();
   }
 
-  /* ── Rendering ───────────────────────────────────────────────────────── */
+  // rendering
 
   function addAsk(text: string): void {
     const node = el('div', 'bot-ask', text);
@@ -172,14 +164,14 @@ if (launcher && panel && log && form && input && send) {
     target.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   }
 
-  /** When AliBot can't answer, point at the two places that can. */
+  // when it can't answer, point somewhere useful
   function addDeclineActions(wrap: HTMLElement): void {
     const row = el('div', 'bot-cites');
     for (const [label, id] of [
-      ['View projects', 'projects'],
+      ['See projects', 'projects'],
       ['Contact me', 'contact'],
     ]) {
-      const button = el('button', 'bot-cite bot-action', label);
+      const button = el('button', 'bot-chip', label);
       button.type = 'button';
       button.addEventListener('click', () => goToSection(id));
       row.append(button);
@@ -187,7 +179,7 @@ if (launcher && panel && log && form && input && send) {
     wrap.append(row);
   }
 
-  /** Sends the reader to the element a citation came from. */
+  // scroll to whatever the answer was based on
   function jumpTo(source: Source): void {
     const target = source.onPage
       ? document.querySelector(`[data-chunk="${CSS.escape(source.id)}"]`)
@@ -225,7 +217,7 @@ if (launcher && panel && log && form && input && send) {
 
     const row = el('div', 'bot-cites');
     for (const source of cited) {
-      const chip = el('button', 'bot-cite');
+      const chip = el('button', 'bot-chip');
       chip.type = 'button';
       chip.append(el('span', 'bot-cite-title', source.title));
       chip.title = source.onPage ? `Show "${source.title}" on the page` : `Open ${source.url}`;
@@ -247,19 +239,18 @@ if (launcher && panel && log && form && input && send) {
 
   let detailsCount = 0;
 
-  /** The observability readout: what was retrieved, how long it took, what it cost.
-      Its toggle trails the last line of the answer; the readout opens below it. */
+  // the little "details" button: what it found, how long it took, what it cost
   function addDetails(wrap: HTMLElement, text: HTMLElement, meta: Meta, done: Done): void {
     const dl = el('dl', 'bot-spec');
     dl.id = `botDetails${++detailsCount}`;
     dl.hidden = true;
 
-    dl.append(specRow('Model', meta.gated ? 'not called (below gate)' : (meta.model ?? '—')));
+    dl.append(specRow('Model', meta.gated ? 'not called (nothing relevant found)' : (meta.model ?? 'n/a')));
 
     const sources = el('span');
     for (const source of meta.sources) {
       sources.append(
-        el('span', 'bot-source-line', `[${source.n}] ${source.title} · ${source.score.toFixed(3)}`),
+        el('span', 'bot-source-line', `${source.title}, score ${source.score.toFixed(3)}`),
       );
     }
     dl.append(specRow('Retrieved', meta.sources.length ? sources : 'nothing'));
@@ -267,14 +258,14 @@ if (launcher && panel && log && form && input && send) {
     dl.append(
       specRow(
         'Latency',
-        `embed ${ms(done.timings.embed)} · search ${ms(done.timings.vector)} · ` +
-          `rerank ${ms(done.timings.rerank)} · first token ${ms(done.timings.firstToken)} · ` +
+        `embed ${ms(done.timings.embed)}, search ${ms(done.timings.vector)}, ` +
+          `rerank ${ms(done.timings.rerank)}, first word ${ms(done.timings.firstToken)}, ` +
           `total ${ms(done.timings.total)}`,
       ),
     );
-    dl.append(specRow('Tokens', `${done.tokens.in} in · ${done.tokens.out} out`));
+    dl.append(specRow('Tokens', `${done.tokens.in} in, ${done.tokens.out} out`));
     dl.append(
-      specRow('Cost', `${done.neurons.toFixed(2)} neurons · $${done.costUsd.toFixed(6)} at paid rate`),
+      specRow('Cost', `$${done.costUsd.toFixed(6)} if I were paying for it`),
     );
 
     const toggle = el('button', 'bot-details-toggle', 'details');
@@ -290,7 +281,7 @@ if (launcher && panel && log && form && input && send) {
     wrap.append(dl);
   }
 
-  /* ── Networking ──────────────────────────────────────────────────────── */
+  // networking
 
   async function checkHealth(): Promise<void> {
     if (online !== null || !endpoint) return;
@@ -374,7 +365,7 @@ if (launcher && panel && log && form && input && send) {
             fallbackSources = fb.sources;
             text.classList.remove('bot-caret');
             text.textContent =
-              "AliBot's free quota is used up for today. Here is what the site says:";
+              "AliBot's free quota is used up for today. Here's what the site says:";
             for (const source of fb.sources) {
               const quote = el('p', 'bot-quote', source.text ?? '');
               wrap.append(quote);
@@ -382,7 +373,6 @@ if (launcher && panel && log && form && input && send) {
           } else if (event === 'done') {
             const doneData = payload as Done;
             text.classList.remove('bot-caret');
-            // Details sit quietly under the text; the buttons come last.
             if (meta) addDetails(wrap, text, meta, doneData);
             if (meta?.gated || doneData.gated || DECLINED.test(answer)) addDeclineActions(wrap);
             else if (fallbackSources) addCitations(wrap, fallbackSources, []);
@@ -404,7 +394,6 @@ if (launcher && panel && log && form && input && send) {
       const reason = err instanceof Error ? err.message : 'internal';
 
       if (!answer) {
-        // Drop the empty answer block entirely, not just its text node.
         wrap.remove();
         if (reason === 'rate_limited') {
           addNote('That is a lot of questions at once. Try again in a minute.', 'bot-error');
@@ -413,7 +402,7 @@ if (launcher && panel && log && form && input && send) {
         } else {
           online = false;
           addNote(
-            'AliBot is offline right now. Everything else on the page still works, and Ali reads email at alizrad99@gmail.com.',
+            'AliBot is offline right now. You can email me at alizrad07@gmail.com instead.',
             'bot-error',
           );
         }
@@ -428,32 +417,39 @@ if (launcher && panel && log && form && input && send) {
     }
   }
 
-  /* ── Open and close ──────────────────────────────────────────────────── */
+  // open and close
 
-  function openPanel(): void {
+  function openPanel(by: HTMLElement): void {
+    openedBy = by;
+    if (!panel!.hidden) {
+      input!.focus();
+      return;
+    }
     panel!.hidden = false;
     panel!.classList.add('bot-panel-enter');
-    // Two frames: the browser must paint the entry state before it transitions.
+    // needs two frames, or the browser skips straight to the end state
     requestAnimationFrame(() =>
       requestAnimationFrame(() => panel!.classList.remove('bot-panel-enter')),
     );
-    launcher!.setAttribute('aria-expanded', 'true');
-    launcher!.hidden = true;
-    input!.focus();
+    openers.forEach((b) => b.setAttribute('aria-expanded', 'true'));
+    // on a phone, focusing the box would throw the keyboard over the whole chat
+    (window.matchMedia('(pointer: fine)').matches ? input! : panel!).focus();
     void checkHealth();
   }
 
   function closePanel(): void {
     controller?.abort();
     panel!.hidden = true;
-    launcher!.hidden = false;
-    launcher!.setAttribute('aria-expanded', 'false');
-    launcher!.focus();
+    openers.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    openedBy?.focus({ preventScroll: true });
   }
 
-  /* ── Wiring ──────────────────────────────────────────────────────────── */
+  // wiring
 
-  launcher.addEventListener('click', openPanel);
+  openers.forEach((b) => {
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => openPanel(b));
+  });
   closeBtn?.addEventListener('click', closePanel);
 
   document.addEventListener('keydown', (e) => {
@@ -499,13 +495,4 @@ if (launcher && panel && log && form && input && send) {
 
   restore();
   setDots('ready');
-
-  /* Ask the worker whether it is up once the page is idle, so the launcher
-     tells the truth about its state before anyone clicks it. The timeout
-     matters: a background tab may never report an idle period at all. */
-  if (window.requestIdleCallback) {
-    window.requestIdleCallback(() => void checkHealth(), { timeout: 2000 });
-  } else {
-    window.setTimeout(() => void checkHealth(), 1200);
-  }
 }

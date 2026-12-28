@@ -12,7 +12,7 @@ export const ALIBOT_URL: string =
 
 export const SUGGESTED_QUESTIONS: string[] = [
   'What has Ali built?',
-  'What does Ali use Python for?',
+  'What does Ali research?',
   'How does AliBot work?',
 ];
 
