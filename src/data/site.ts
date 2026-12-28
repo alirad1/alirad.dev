@@ -1,409 +1,435 @@
-/* All the site's content in one place. The components below map over these
-   arrays, so adding a project or an experience entry is a data edit, not a
-   block of markup to copy. `desc` fields carry inline <strong> emphasis and
-   are rendered with set:html. */
+// everything the site says lives here. alibot's corpus is built from this file too,
+// and that runs in plain node, so keep it to data (no image imports).
 
-/* AliBot's write-up lives in its README; /alibot redirects there too. */
 export const ALIBOT_README = 'https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md';
+export const REPO = 'https://github.com/alirad1/alirad.dev';
+export const EMAIL = 'alizrad07@gmail.com';
+export const GITHUB = 'https://github.com/alirad1';
+export const LINKEDIN = 'https://www.linkedin.com/in/alirad07/';
 
-/* The home page's sections, in page order. The topbar, the rail, and the
-   scroll tracker all read this. */
+export const intro = {
+  hello: "Hi, I'm Ali.",
+  study: 'I study computer engineering at Texas A&M.',
+  body:
+    "I lead the team building IRIS, a robot arm that follows a surgeon's hand with a light. " +
+    "At Houston Methodist I study how MS changes the brain's white matter. " +
+    "I'm also a musician, and have been playing the piano for 15 years.",
+  looking: "I'm looking for a summer 2027 internship.",
+};
+
 export const sections = [
   { id: 'projects', label: 'Projects' },
   { id: 'research', label: 'Research' },
   { id: 'experience', label: 'Experience' },
   { id: 'involvement', label: 'Involvement' },
-  { id: 'moments', label: 'Moments' },
+  { id: 'photos', label: 'Photos' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-export type Link = { href: string; label: string; primary?: boolean };
+export type Link = { href: string; label: string };
 
 export type Project = {
-  index: string;
   slug: string;
-  repo?: string;
+  repo?: string; // alibot reads the readme from here
   title: string;
-  titleSub?: string;
-  state: { label: string; kind: 'live' | 'here' | 'award' | 'plain' };
-  live: boolean;
-  tags: string; // data-tags, read by the filter
-  img?: { src: string; alt: string };
   desc: string;
   stack: string;
   links: Link[];
+  img: { file: string; alt: string };
+  more?: { file: string; alt: string }[]; // extra photos, the main one gets arrows if there are any
+  size: 'lead' | 'big' | 'small'; // how much room it gets on the page
 };
 
-export type Experience = {
+export type Entry = {
   slug: string;
   org: string;
   role: string;
   when: string;
-  where: string;
-  desc: string;
-  tags: string[];
-  link?: Link;
+  desc?: string;
+  links?: Link[];
+  img?: { file: string; alt: string };
+  small?: boolean; // older or minor stuff, shown on one line
 };
 
-export type Moment = {
-  num: string;
-  label: string;
-  ar: number;
-  src: string;
-  alt: string;
-  cap: string;
-};
+export type Photo = { id: string; label: string; file: string; alt: string; cap: string };
 
-/* Stable ids shared by the page (`data-chunk` attributes) and the AliBot
-   corpus builder, so a citation can point at the element it came from. */
+// straight apostrophes are easier to type, curly ones look better on the page
+export const nice = (text: string) => text.replaceAll("'", '’');
+
+// alibot's citations look these ids up on the page, so don't rename slugs casually
 export function chunkId(kind: 'proj' | 'exp' | 'moment', slug: string): string {
   return `${kind}-${slug}`;
 }
 
 export const projects: Project[] = [
   {
-    index: '01',
-    slug: 'alibot',
-    repo: 'alirad1/alirad.dev',
-    title: 'AliBot',
-    state: { label: 'Live', kind: 'live' },
-    live: true,
-    tags: 'Live,TypeScript,Cloudflare,RAG,Astro',
-    img: { src: '/Projects/AliBot.png', alt: 'The AliBot chat panel with suggested questions' },
-    desc:
-      'A <strong>RAG chatbot</strong> for this site, running as a TypeScript Cloudflare Worker. It combines ' +
-      'vector search with BM25, reranks the results with a cross-encoder, and has Llama 3.3 70B answer only ' +
-      'from the retrieved sources, with citations. A 33-question eval set measures retrieval recall, citation ' +
-      'accuracy, and prompt-injection resistance: <strong>100% recall@4 at 1.9 s median latency</strong>.',
-    stack: 'TypeScript · Cloudflare Workers · Vectorize · Workers AI',
-    links: [
-      { href: ALIBOT_README, label: 'How it works', primary: true },
-      { href: 'https://github.com/alirad1/alirad.dev/tree/master/alibot', label: 'Source' },
+    slug: 'iris',
+    repo: 'alirad1/IRIS',
+    title: 'IRIS',
+    img: {
+      file: 'iris.jpg',
+      alt: 'The IRIS arm in the workshop: clear acrylic links and servos hanging from a wooden stand',
+    },
+    more: [
+      { file: 'iris-tracking.jpg', alt: 'The hand tracking running, with a skeleton drawn over a hand and the three motor angles' },
+      { file: 'iris-parts.jpg', alt: 'A workbench covered in servos, wires, tools and brackets' },
+      { file: 'iris-wiring.jpg', alt: 'The servo driver board wired up next to the arm' },
+      { file: 'iris-cad.jpg', alt: 'The CAD model of the arm, with red links and a green forearm' },
+      { file: 'iris-spring.jpg', alt: 'An earlier version of the arm on its stand at the Aggies Create showcase' },
     ],
+    size: 'lead',
+    desc:
+      "A robot arm that points a surgical light wherever the surgeon's hand goes, so nobody has to touch it in " +
+      'a sterile field. I lead the electrical and computer vision team, and I rewrote the hand tracking and ' +
+      'motor control. It reacts in under 100 ms. In 2026 it won 1st place at Good Bull Pitch, the $2,500 Meloy ' +
+      'Innovators Award, and 1st place at the December Aggies Create Innovation Expo, where we came 2nd in the spring.',
+    stack: 'Python, OpenCV, MediaPipe, Raspberry Pi',
+    links: [{ href: 'https://github.com/alirad1/IRIS', label: 'Code' }],
   },
   {
-    index: '02',
-    slug: 'tms-nav',
-    repo: 'TMS-Nav/TMS-Nav',
-    title: 'TMS-Nav',
-    titleSub: 'Khavari Lab',
-    state: { label: 'Live', kind: 'live' },
-    live: true,
-    tags: 'Live,Python,JavaScript,Three.js',
-    img: { src: '/Projects/TMSNav.png', alt: 'The TMS-Nav viewer showing a head model with 10–20 electrode sites, coil, and placement metrics' },
-    desc:
-      'Research software for comparing <strong>EEG 10–20 cap targeting</strong> with MRI-guided TMS ' +
-      'neuronavigation. A Python pipeline builds scalp meshes from T1 MRI, places 10–20 electrode sites by arc ' +
-      'length, and runs <strong>Monte Carlo sampling</strong> of coil placement error. Recorded Brainsight poses ' +
-      'feed the placement statistics, a SimNIBS workflow models the induced electric field, and a Three.js viewer ' +
-      'shows the results in 3D.',
-    stack: 'Python · NiBabel · SimNIBS · Three.js',
-    links: [
-      { href: 'https://tms-nav.github.io/TMS-Nav/', label: 'Open viewer', primary: true },
-      { href: 'https://github.com/TMS-Nav/TMS-Nav', label: 'Source' },
-    ],
-  },
-  {
-    index: '03',
     slug: 'lapsecam',
     repo: 'alirad1/LapseCam',
     title: 'LapseCam',
-    state: { label: 'Live', kind: 'live' },
-    live: true,
-    tags: 'Live,JavaScript,Electron,FFmpeg',
-    img: { src: '/Projects/LapseCam.png', alt: 'The LapseCam recording window with capture-source and speed controls' },
+    img: { file: 'lapsecam.png', alt: 'The LapseCam window recording a study session, with a webcam overlay' },
+    size: 'big',
     desc:
-      'A Windows desktop app that records the screen, webcam, or both and exports a <strong>time-lapse at up ' +
-      'to 600x</strong>. Frames are captured locally and assembled with FFmpeg; nothing is uploaded.',
-    stack: 'Electron · JavaScript · FFmpeg',
+      'A free Windows and Mac app that turns a study session into a time-lapse. It takes a photo of your screen, ' +
+      'your webcam or both every few seconds, and FFmpeg joins them into a video when you press stop. Nothing ' +
+      'gets uploaded.',
+    stack: 'Electron, JavaScript, FFmpeg',
     links: [
-      { href: 'https://lapsecam.alirad.dev', label: 'Open live', primary: true },
-      { href: 'https://github.com/alirad1/LapseCam', label: 'Source' },
+      { href: 'https://lapsecam.alirad.dev', label: 'Website' },
+      { href: 'https://github.com/alirad1/LapseCam', label: 'Code' },
     ],
   },
   {
-    index: '04',
+    slug: 'tms-nav',
+    repo: 'ar-ab-research/TMS-Nav',
+    title: 'TMS-Nav',
+    img: { file: 'tms-nav.png', alt: 'A 3D head in the TMS-Nav viewer with electrode sites and the coil drawn on it' },
+    size: 'big',
+    desc:
+      'Research software for the Khavari Lab. It compares two ways of aiming a brain stimulation coil, an EEG cap ' +
+      'and MRI-guided navigation, and shows the results on a 3D head.',
+    stack: 'Python, SimNIBS, Three.js',
+    links: [
+      { href: 'https://ar-ab-research.github.io/TMS-Nav/', label: 'Viewer' },
+      { href: 'https://github.com/ar-ab-research/TMS-Nav', label: 'Code' },
+    ],
+  },
+  {
+    slug: 'ms-whitematter',
+    repo: 'ar-ab-research/MS-WhiteMatter',
+    title: 'MS-WhiteMatter',
+    img: { file: 'ms-viewer.png', alt: 'The MS-WhiteMatter viewer showing a sample brain scan with the lesions marked in red' },
+    size: 'big',
+    desc:
+      'The code behind my MS study. You give it brain scans, and it finds the lesions, measures the white matter, ' +
+      'runs the statistics and opens a viewer where you can look through every scan and result. The demo only ' +
+      'uses public scans and made-up patient data.',
+    stack: 'Python, PyTorch, JavaScript',
+    links: [
+      { href: 'https://ar-ab-research.github.io/MS-WhiteMatter/', label: 'Viewer' },
+      { href: 'https://github.com/ar-ab-research/MS-WhiteMatter', label: 'Code' },
+    ],
+  },
+  {
+    slug: 'alibot',
+    repo: 'alirad1/alirad.dev',
+    title: 'AliBot',
+    img: { file: 'alibot.png', alt: 'The AliBot chat window with three suggested questions' },
+    size: 'big',
+    desc:
+      "The chatbot on this page. It looks up what I've written here and in my READMEs, answers " +
+      'only from that, and links to where each answer came from. I test it with 33 questions, including ones ' +
+      'that try to trick it. In that test it always found the right source, and a typical answer took 1.9 ' +
+      'seconds.',
+    stack: 'TypeScript, Cloudflare Workers, Vectorize, Llama 3.3 70B',
+    links: [
+      { href: ALIBOT_README, label: 'How it works' },
+      { href: `${REPO}/tree/master/alibot`, label: 'Code' },
+    ],
+  },
+  {
     slug: 'dynamic-wallpapers',
     repo: 'alirad1/dynamic-wallpapers',
     title: 'Dynamic Wallpapers',
-    state: { label: 'Live', kind: 'live' },
-    live: true,
-    tags: 'Live,Next.js,TypeScript,Tailwind CSS,React',
-    img: { src: '/Projects/DynamicWallpapers.png', alt: 'Generated lock-screen wallpapers showing a year calendar and a life-in-weeks grid' },
+    img: { file: 'dynamic-wallpapers.png', alt: 'Setting up a countdown wallpaper, with a phone preview showing 90 days left' },
+    size: 'big',
     desc:
-      'Generates phone lock-screen wallpapers from a URL: a year calendar, life-in-weeks grid, or goal ' +
-      'countdown. The server renders SVG layouts to PNG with sharp, and an iPhone Shortcut or MacroDroid task ' +
-      '<strong>refreshes the wallpaper daily</strong>.',
-    stack: 'Next.js · TypeScript · Tailwind · sharp',
+      'Phone lock screens that update every morning: the year so far, your life in weeks, or a countdown to a goal. ' +
+      'You point your phone at a URL and it draws a new image each day.',
+    stack: 'Next.js, TypeScript, Tailwind',
     links: [
-      { href: 'https://dynamicwallpapers.alirad.dev', label: 'Open live', primary: true },
-      { href: 'https://github.com/alirad1/dynamic-wallpapers', label: 'Source' },
+      { href: 'https://dynamicwallpapers.alirad.dev', label: 'Website' },
+      { href: 'https://github.com/alirad1/dynamic-wallpapers', label: 'Code' },
     ],
   },
   {
-    index: '05',
-    slug: 'milo',
-    repo: 'alirad1/Milo',
-    title: 'Milo Motivational Buddy',
-    state: { label: 'Live', kind: 'live' },
-    live: true,
-    tags: 'Live,JavaScript,MySQL',
-    img: { src: '/Projects/Milo.png', alt: 'The Milo dashboard showing daily goals and a streak counter' },
-    desc:
-      'A goal and habit tracker that stores <strong>progress and streaks in MySQL</strong>, with a chatbot for ' +
-      'journaling, reminders, and daily prompts.',
-    stack: 'JavaScript · MySQL',
-    links: [
-      { href: 'https://milo.alirad.dev', label: 'Open live', primary: true },
-      { href: 'https://github.com/alirad1/Milo', label: 'Source' },
-    ],
-  },
-  {
-    index: '06',
     slug: 'alichart',
     title: 'AliChart',
-    state: { label: 'Live', kind: 'live' },
-    live: true,
-    tags: 'Live,AWS,PostgreSQL,JavaScript',
-    img: { src: '/Projects/AliChart.jpg', alt: 'The AliChart patient-records screen with role-based navigation' },
+    img: { file: 'alichart.jpg', alt: 'The AliChart sign-in page over the patient and doctor screens' },
+    size: 'big',
     desc:
-      'A healthcare records web app on a <strong>PostgreSQL schema</strong> of 5+ relational tables (patients, ' +
-      'records, users), originally deployed on AWS. <strong>Role-based access control</strong> separates three ' +
-      'user types, and a REST API handles CRUD on clinical data.',
-    stack: 'JavaScript · PostgreSQL · AWS',
-    links: [{ href: 'https://chart.alirad.dev', label: 'Open live', primary: true }],
+      'A practice patient records app, modeled on how real healthcare data gets handled. There are three kinds of ' +
+      'user, and each one only sees what they should.',
+    stack: 'JavaScript, PostgreSQL, AWS',
+    links: [{ href: 'https://chart.alirad.dev', label: 'Website' }],
   },
   {
-    index: '07',
-    slug: 'this-website',
-    repo: 'alirad1/alirad.dev',
-    title: 'This website',
-    state: { label: 'You are here', kind: 'here' },
-    live: true,
-    tags: 'Live,Astro,TypeScript,Tailwind CSS',
-    img: { src: '/Projects/Website.png', alt: 'The alirad.dev home page' },
-    desc:
-      'My portfolio, built with <strong>Astro, Tailwind, and TypeScript</strong>. All content lives in one data ' +
-      "file that both the page and AliBot's corpus are generated from.",
-    stack: 'Astro · Tailwind · TypeScript',
-    links: [{ href: 'https://github.com/alirad1/alirad.dev', label: 'Source', primary: true }],
+    slug: 'milo',
+    title: 'Milo',
+    img: { file: 'milo.png', alt: 'The Milo home page, with an orange and white cat' },
+    size: 'small',
+    desc: 'A goal tracker with streaks and a chat buddy named Milo, inspired by orange tabby cats.',
+    stack: 'JavaScript, Postgres, Netlify',
+    links: [{ href: 'https://milo.alirad.dev', label: 'Website' }],
   },
   {
-    index: '08',
-    slug: 'aggiequest',
-    repo: 'alirad1/AggieQuest-HowdyHack25',
-    title: 'AggieQuest',
-    titleSub: 'HowdyHack',
-    state: { label: 'Hackathon', kind: 'plain' },
-    live: false,
-    tags: 'Python,Flask,REST API',
-    img: { src: '/Projects/AggieQuest.png', alt: 'The AggieQuest daily-challenge screen' },
-    desc:
-      'A HowdyHack web app that issues daily challenges to students. I built the <strong>Flask backend</strong> ' +
-      'and REST endpoints for challenges, submissions, and user progress.',
-    stack: 'Python · Flask · REST API',
-    links: [{ href: 'https://github.com/alirad1/AggieQuest-HowdyHack25', label: 'Source', primary: true }],
-  },
-  {
-    index: '09',
     slug: 'marketscope',
     repo: 'alirad1/MarketScope-FREEworks',
     title: 'MarketScope',
-    titleSub: 'FREEWORKS',
-    state: { label: '2nd place · FREEWORKS', kind: 'award' },
-    live: false,
-    tags: 'Award Winner,Python,Streamlit',
-    img: { src: '/Projects/MarketScope.png', alt: 'The MarketScope dashboard comparing several stocks over time' },
+    img: { file: 'marketscope.png', alt: 'The MarketScope dashboard comparing several stocks' },
+    size: 'small',
     desc:
-      'A Streamlit dashboard for comparing <strong>25+ stocks</strong> with live data from yfinance. pandas ' +
-      'computes daily change, total return, and volatility. <strong>2nd place at FREEWORKS</strong>, Texas A&amp;M.',
-    stack: 'Python · Streamlit · pandas',
-    links: [{ href: 'https://github.com/alirad1/MarketScope-FREEworks', label: 'Source', primary: true }],
+      'A dashboard for comparing stocks with live prices, returns and volatility. It won 2nd place in the ' +
+      'computer science track at FREEWORKS 2025, a Texas A&M competition.',
+    stack: 'Python, Streamlit, pandas',
+    links: [{ href: 'https://github.com/alirad1/MarketScope-FREEworks', label: 'Code' }],
   },
   {
-    index: '10',
+    slug: 'aggiequest',
+    repo: 'alirad1/AggieQuest-HowdyHack25',
+    title: 'AggieQuest',
+    img: { file: 'aggiequest.png', alt: 'The AggieQuest page showing the challenge of the day' },
+    size: 'small',
+    desc: 'A HowdyHack hackathon app that gives students a new challenge every day. I built the backend.',
+    stack: 'Python, Flask',
+    links: [{ href: 'https://github.com/alirad1/AggieQuest-HowdyHack25', label: 'Code' }],
+  },
+  {
     slug: 'radgame',
     repo: 'alirad1/RadGame',
     title: 'RadGame',
-    state: { label: 'Graphics', kind: 'plain' },
-    live: false,
-    tags: 'Java,LWJGL,ImGui',
-    img: { src: '/Projects/RadGame.png', alt: 'A 3D scene from RadGame with a debug overlay' },
-    desc:
-      'A 3D game in <strong>Java</strong>, written to learn graphics programming. LWJGL handles rendering and ' +
-      'ImGui the debug tools; it has player movement, collision detection, and basic enemy AI.',
-    stack: 'Java · LWJGL · ImGui',
-    links: [{ href: 'https://github.com/alirad1/RadGame', label: 'Source', primary: true }],
+    img: { file: 'radgame.png', alt: 'A green block on a gray field in RadGame, with a health bar' },
+    size: 'small',
+    desc: 'A 3D game I wrote to learn graphics programming, with movement, collisions and simple enemies.',
+    stack: 'Java, LWJGL, ImGui',
+    links: [{ href: 'https://github.com/alirad1/RadGame', label: 'Code' }],
   },
 ];
 
-export const research: Experience[] = [
+export const research: Entry[] = [
   {
     slug: 'khavari-lab',
-    org: 'Khavari Lab',
-    role: 'Researcher, TMS neuronavigation',
-    when: 'May 2026 – Present',
-    where: 'Houston Methodist, Houston, TX',
+    org: 'Khavari NeuroUrology Lab, Houston Methodist',
+    role: 'Researcher',
+    when: 'May 2026 to now',
     desc:
-      'Independent project under a Rice University PhD student comparing EEG 10–20 cap positioning with ' +
-      'MRI-guided neuronavigation for figure-8 TMS coil placement in rTMS treatment of neurogenic overactive ' +
-      'bladder. I quantify placement accuracy with Monte Carlo sampling and paired equivalence testing, and built ' +
-      'a SimNIBS model of the electric field each method delivers to the cortical target from subject MRI. The ' +
-      'question is whether the lower-cost cap method is clinically equivalent and could widen access to rTMS.',
-    tags: ['TMS', 'Neuroimaging', 'SimNIBS', 'Statistics'],
-    link: { href: 'https://tms-nav.github.io/TMS-Nav/', label: 'Open the TMS-Nav viewer' },
+      "I'm leading a study of how MS lesions and white matter damage relate to bladder problems and to how the " +
+      'brain is connected. I wrote the Python pipeline that takes patient MRI scans, finds the lesions and ' +
+      'measures the white matter. Before that, I worked out the statistics for a study asking whether an EEG cap ' +
+      'can aim magnetic brain stimulation (TMS) as well as MRI-guided navigation can.',
+    links: [
+      { href: 'https://ar-ab-research.github.io/MS-WhiteMatter/', label: 'Viewer with made-up patient data' },
+      { href: 'https://github.com/ar-ab-research/MS-WhiteMatter', label: 'Code' },
+    ],
+    img: { file: 'ms-whitematter.jpg', alt: 'Three slices of a brain scan in the study viewer, with the white matter lit up' },
   },
   {
     slug: 'neuman-lab',
-    org: 'Neuman Lab',
-    role: 'Bioinformatics Research Assistant & Peer Mentor',
-    when: 'Jan 2026 – Present',
-    where: 'College Station, TX',
+    org: 'Neuman Lab, Texas A&M',
+    role: 'Bioinformatics research assistant and peer mentor',
+    when: 'Jan 2026 to now',
     desc:
-      'Annotated 25+ viral genomes using tBLASTn, ORFfinder, and HHpred, and mentor 30 undergraduate researchers ' +
-      'on annotation methods, reviewing their genome maps before submission. Building a web platform and Python ' +
-      'tooling on a PostgreSQL data model to centralize the annotation workflow for 180 undergraduate researchers. ' +
-      'Presented posters at the EIS Symposium and the SACNAS TAMU Diversity in Science Symposium (April 2026).',
-    tags: ['Bioinformatics', 'Virus discovery', 'Python', 'PostgreSQL'],
-    link: {
-      href: 'https://artsci.tamu.edu/biology/updates/citizen-scientists-uncover-unknown-viruses.html',
-      label: 'Read about the lab',
-    },
+      "I've annotated more than 25 virus genomes, and I mentor 30 undergraduates who are learning to do the same. " +
+      "I'm also building a website and Python tools so all 180 student researchers can work in one place. I " +
+      'presented posters at the EIS and SACNAS symposiums in April 2026.',
+    links: [
+      {
+        href: 'https://artsci.tamu.edu/biology/updates/citizen-scientists-uncover-unknown-viruses.html',
+        label: 'About the lab',
+      },
+    ],
   },
 ];
 
-export const experience: Experience[] = [
+export const experience: Entry[] = [
+  {
+    slug: 'tamu',
+    org: 'Texas A&M University',
+    role: 'B.S. in Computer Engineering',
+    when: 'Graduating May 2029',
+    desc:
+      "I write C++, Python, TypeScript, JavaScript, Java and SQL, and I've designed FPGA circuits in Verilog. I'm in " +
+      'the USACO Gold Division.',
+  },
+  {
+    slug: 'clements',
+    org: 'Clements High School',
+    role: 'Summa cum laude, AP Scholar with Distinction',
+    when: 'Graduated 2025',
+    desc:
+      'I played varsity soccer, was an orchestra officer, and made TMEA All-Region and All-Area on piano. I also ' +
+      'ran the Key Club website and did marketing for Notelove.',
+  },
   {
     slug: 'pc-builder',
-    org: 'Independent',
-    role: 'Custom PC Builder',
-    when: 'Feb 2023 – Jul 2025',
-    where: 'Houston, TX',
-    desc:
-      'Commissioned to build custom computers at a range of price points. Chose parts to fit each client\'s ' +
-      'budget and use, then assembled, tested, and set up each machine.',
-    tags: ['Hardware', 'PC building', 'Clients'],
+    org: 'Self-employed',
+    role: 'Custom PC builder',
+    when: 'Feb 2023 to Jul 2025',
+    desc: 'Picked parts to fit each budget, then built and tested the computer.',
+    small: true,
   },
   {
     slug: 'music-teacher',
-    org: 'Independent',
-    role: 'Music Instructor',
-    when: 'Oct 2023 – Apr 2025',
-    where: 'Houston, TX',
-    desc: 'Taught weekly piano and guitar lessons to students of varying levels.',
-    tags: ['Piano', 'Guitar', 'Teaching'],
+    org: 'Self-employed',
+    role: 'Piano and guitar teacher',
+    when: 'Oct 2023 to Apr 2025',
+    desc: 'Weekly lessons for students at different levels.',
+    small: true,
   },
   {
     slug: 'aws-academy',
     org: 'AWS Academy',
     role: 'Cloud Foundations',
-    when: 'Completed Apr 2025',
-    where: 'Online',
-    desc: 'Completed AWS Academy Cloud Foundations.',
-    tags: ['AWS', 'Cloud'],
-    link: { href: 'https://www.credly.com/badges/897bab94-9c65-44ef-ac9b-bbc286a62d82', label: 'View the badge' },
+    when: 'Apr 2025',
+    small: true,
+    links: [{ href: 'https://www.credly.com/badges/897bab94-9c65-44ef-ac9b-bbc286a62d82', label: 'Badge' }],
   },
   {
     slug: 'lifeguard',
-    org: 'A-Beautiful Pools & Sweetwater Pools',
+    org: 'A-Beautiful Pools and Sweetwater Pools',
     role: 'Lifeguard',
-    when: 'May 2022 – Sep 2022',
-    where: 'Houston, TX',
-    desc: 'Lifeguarded at two community pools.',
-    tags: ['CPR', 'First aid', 'Safety'],
+    when: 'May to Sep 2022',
+    small: true,
   },
 ];
 
-export const involvement: Experience[] = [
+export const involvement: Entry[] = [
+  {
+    slug: 'student-senate',
+    org: 'Texas A&M Student Senate',
+    role: 'Senator and Engineering Caucus leader',
+    when: 'Mar 2026 to now',
+    desc:
+      'I represent more than 25,000 engineering students, elected with the most votes in the caucus (over 600). I ' +
+      "lead its 9 senators, and I've written and passed several bills on curriculum and academic resources.",
+    links: [{ href: 'https://senate.tamu.edu/', label: 'Website' }],
+  },
   {
     slug: 'aggiescreate',
     org: 'Aggies Create',
-    role: 'Media Manager',
-    when: 'Jan 2026 – Present',
-    where: 'College Station, TX',
-    desc:
-      'Lead the electrical and computer vision subsystems of IRIS, an autonomous surgical light built by a ' +
-      '7-member team: a custom PCB and Raspberry Pi controller driving servos on 3+ axes, and OpenCV hand ' +
-      'tracking with sub-100 ms response. IRIS won 1st place at Good Bull Pitch, the Meloy Innovators Award, and ' +
-      '2nd place at the Aggies Create Innovation Expo.',
-    tags: ['Embedded', 'Computer vision', 'PCB design'],
-    link: { href: 'https://www.linkedin.com/company/aggies-create/', label: 'Aggies Create on LinkedIn' },
-  },
-  {
-    slug: 'student-senate',
-    org: 'Texas A&amp;M Student Senate',
-    role: 'Student Senator, Engineering Caucus Leader',
-    when: 'Mar 2026 – Present',
-    where: 'College Station, TX',
-    desc:
-      'Elected with 600+ votes, the most in the caucus, to represent 25,000+ engineering students. I lead the ' +
-      'Engineering Caucus, directing 9 senators on legislative priorities, and have authored and passed multiple ' +
-      'senate bills working with deans, faculty, and administrators on curriculum and academic resources.',
-    tags: ['Leadership', 'Policy', 'Legislation'],
-    link: { href: 'https://senate.tamu.edu/', label: 'senate.tamu.edu' },
-  },
-  {
-    slug: 'ewb',
-    org: 'Engineers Without Borders',
-    role: 'Member',
-    when: 'Aug 2025 – Feb 2026',
-    where: 'College Station, TX',
-    desc:
-      'Designed a deployable, FEMA-compliant solar power system for off-grid agricultural use, selecting ' +
-      'batteries and inverters and validating performance for field deployment.',
-    tags: ['Solar power', 'Power systems'],
-    link: { href: 'https://www.ewb-tamu.org/', label: 'ewb-tamu.org' },
+    role: 'Outreach Director',
+    when: 'Jan 2026 to now',
+    desc: "I run outreach, marketing and social media for A&M's student innovation organization. IRIS started here.",
+    links: [{ href: 'https://www.linkedin.com/company/aggies-create/', label: 'LinkedIn' }],
   },
   {
     slug: 'free',
     org: 'Freshman Reaching Excellence in Engineering (FREE)',
-    role: 'Member, Internal Committee',
-    when: 'Ongoing',
-    where: 'College Station, TX',
-    desc: 'Freshman leadership organization in Texas A&amp;M Engineering.',
-    tags: ['Leadership', 'Mentorship'],
-    link: { href: 'https://www.instagram.com/tamufree/', label: '@tamufree' },
+    role: 'Big, Internal Committee',
+    when: 'Now',
+    small: true,
+    links: [{ href: 'https://www.instagram.com/tamufree/', label: 'Instagram' }],
   },
   {
     slug: 'ieee',
     org: 'IEEE',
     role: 'Member',
-    when: 'Ongoing',
-    where: 'College Station, TX',
-    desc: 'Texas A&amp;M student branch: technical workshops, projects, and professional development.',
-    tags: ['Electrical', 'Computing'],
-    link: { href: 'https://ieeetamu.org/', label: 'ieeetamu.org' },
+    when: 'Now',
+    small: true,
+    links: [{ href: 'https://ieeetamu.org/', label: 'Website' }],
+  },
+  {
+    slug: 'ewb',
+    org: 'Engineers Without Borders',
+    role: 'Member',
+    when: 'Aug 2025 to May 2026',
+    small: true,
+    desc: 'Helped design a portable solar power system for farms that are off the grid.',
+    links: [{ href: 'https://www.ewb-tamu.org/', label: 'Website' }],
   },
   {
     slug: 'quantam',
-    org: 'QuantA&amp;M',
-    role: 'Member',
-    when: 'Ongoing',
-    where: 'College Station, TX',
-    desc: 'Quantitative finance and trading club at Texas A&amp;M.',
-    tags: ['Quant finance', 'Data'],
-    link: { href: 'https://quantamu.github.io/', label: 'quantamu.github.io' },
+    org: 'QuantA&M',
+    role: 'Member, quantitative finance club',
+    when: 'Aug 2025 to May 2026',
+    small: true,
+    links: [{ href: 'https://quantamu.github.io/', label: 'Website' }],
   },
   {
     slug: 'csnhs',
-    org: 'CS National Honor Society',
-    role: 'Officer',
+    org: 'Computer Science National Honor Society',
+    role: 'Vice President',
     when: 'High school',
-    where: 'Clements HS, Fort Bend ISD',
-    desc: 'Tutored students, ran programming contests, and volunteered at local middle schools.',
-    tags: ['Leadership', 'Tutoring', 'Service'],
-    link: { href: 'https://clementscsnhs.org/index.html', label: 'clementscsnhs.org' },
+    small: true,
+    desc: 'Tutored students, ran programming contests and volunteered at middle schools.',
   },
 ];
 
-export const moments: Moment[] = [
-  { num: '01', label: 'Good Bull Pitch', ar: 1.67, src: '/Moments/Goodbull.jpeg', alt: 'Ali Rad and his team after winning the Good Bull Pitch Competition', cap: 'My team after we pitched IRIS, an autonomous surgical light, at the Good Bull Pitch Competition — first place, plus $500 to keep developing the prototype.' },
-  { num: '02', label: 'FREE formal', ar: 1.33, src: '/Moments/FREE.jpeg', alt: 'Ali Rad with his FREE Internal committee at the winter formal', cap: "My freshman leadership organization's winter formal, with my committee, Internal." },
-  { num: '03', label: 'Fish Camp', ar: 2.06, src: '/Moments/FishCamp.JPG', alt: 'Ali Rad on the final day of Fish Camp at Texas A&M', cap: 'The final day of Fish Camp, when I officially became an Aggie.' },
-  { num: '04', label: 'Playoff win', ar: 1.66, src: '/Moments/TeamSoccerPhoto.jpg', alt: 'Ali Rad with his soccer teammates after a playoff win', cap: 'With my soccer teammates after winning our first playoff game in three years.' },
-  { num: '05', label: 'Conducting', ar: 1.5, src: '/Moments/Conducting.JPG', alt: 'Ali Rad conducting a high school orchestra', cap: "Conducting one of my high school's orchestras as an officer. I'm fairly sure this was Aladdin." },
-  { num: '06', label: 'Orchestra award', ar: 1.72, src: '/Moments/OrchestraAward.jpg', alt: 'Ali Rad receiving a district orchestra leadership award', cap: 'Nominated across the district as the embodiment of what it means to lead as an orchestra student.' },
-  { num: '07', label: 'Chamber recital', ar: 1.33, src: '/Moments/GroupChamber.jpg', alt: 'Ali Rad with his chamber group after performing the Dvořák Piano Quintet', cap: 'My chamber group right after we survived a very daunting Dvořák Piano Quintet.' },
-  { num: '08', label: 'Senior awards', ar: 1.81, src: '/Moments/SeniorAwards.jpeg', alt: 'Ali Rad at his high school senior awards', cap: 'Senior year: nominated for most school spirit, and somehow also prom king.' },
-  { num: '09', label: 'First piano', ar: 1.53, src: '/Moments/FirstTimePlayingPiano.jpeg', alt: 'A young Ali Rad playing the piano for the first time', cap: 'The oldest photo I have of myself at a piano. Everything else on this strip starts here.' },
+export const photos: Photo[] = [
+  {
+    id: '01',
+    label: 'Good Bull Pitch',
+    file: 'good-bull-pitch.jpg',
+    alt: 'Ali and four teammates giving a thumbs up behind a $500 check made out to IRIS',
+    cap: 'The IRIS team after winning Good Bull Pitch, with $500 to keep building.',
+  },
+  {
+    id: '05',
+    label: 'Conducting',
+    file: 'conducting.jpg',
+    alt: 'Ali conducting a high school orchestra',
+    cap: "Conducting one of my high school's orchestras. I'm fairly sure this was Aladdin.",
+  },
+  {
+    id: '09',
+    label: 'First piano',
+    file: 'first-piano.jpg',
+    alt: 'Ali as a toddler, standing up to reach the keys of a piano',
+    cap: 'The oldest photo I have of myself at a piano.',
+  },
+  {
+    id: '07',
+    label: 'Chamber recital',
+    file: 'chamber-recital.jpg',
+    alt: 'Ali with his chamber group after a performance',
+    cap: 'My chamber group right after we survived the Dvořák Piano Quintet.',
+  },
+  {
+    id: '04',
+    label: 'Playoff win',
+    file: 'playoff-win.jpg',
+    alt: 'Ali with his soccer teammates after a playoff win',
+    cap: 'Our first playoff win in three years.',
+  },
+  {
+    id: '03',
+    label: 'Fish Camp',
+    file: 'fish-camp.jpg',
+    alt: 'Ali with his group on the last day of Fish Camp',
+    cap: 'The last day of Fish Camp, when I officially became an Aggie.',
+  },
+  {
+    id: '02',
+    label: 'FREE formal',
+    file: 'free-formal.jpg',
+    alt: 'Ali with his FREE committee at the winter formal',
+    cap: 'Winter formal with my FREE committee.',
+  },
+  {
+    id: '06',
+    label: 'Orchestra award',
+    file: 'orchestra-award.jpg',
+    alt: 'Ali receiving a district orchestra award',
+    cap: 'Getting a district award for leadership in orchestra.',
+  },
+  {
+    id: '08',
+    label: 'Senior awards',
+    file: 'senior-awards.jpg',
+    alt: 'Ali at his high school senior awards',
+    cap: 'Senior year. Nominated for most school spirit, and somehow also prom king.',
+  },
 ];
