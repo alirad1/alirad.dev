@@ -1,0 +1,39 @@
+---
+import Links from './Links.astro';
+import { chunkId, nice, type Entry } from '../data/site';
+
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+const main = entries.filter((e) => !e.small);
+const small = entries.filter((e) => e.small);
+---
+
+<div class="entries">
+  {main.map((e) => (
+    <article class="entry" data-chunk={chunkId('exp', e.slug)}>
+      <div class="entry-head">
+        <h3>{e.org}</h3>
+        <p class="soft">{e.when}</p>
+      </div>
+      <p class="role">{e.role}</p>
+      {e.desc && <p>{nice(e.desc)}</p>}
+      {e.links && <Links links={e.links} about={e.org} />}
+    </article>
+  ))}
+
+  <ul class="short">
+    {small.map((e) => {
+      // "self-employed" isn't much of a name, so those go by what the job was
+      const name = e.org === 'Self-employed' ? e.role : e.org;
+      return (
+        <li data-chunk={chunkId('exp', e.slug)}>
+          <p>
+            {e.links ? <a class="link" href={e.links[0].href} target="_blank" rel="noopener noreferrer">{name}</a> : name}
+            {name !== e.role && <span class="soft">{e.role}</span>}
+          </p>
+          <p class="soft">{e.when}</p>
+        </li>
+      );
+    })}
+  </ul>
+</div>

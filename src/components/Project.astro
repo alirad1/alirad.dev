@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import Gallery from './Gallery.astro';
+import Links from './Links.astro';
+import { chunkId, nice, type Project } from '../data/site';
+import { image } from '../data/images';
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const sizes = {
+  lead: '(max-width: 900px) 100vw, 620px',
+  big: '(max-width: 760px) 100vw, 620px',
+  // some of these are really wide and get cropped, so ask for more than the box
+  small: '(max-width: 760px) 170vw, 420px',
+}[p.size];
+---
+
+<article class:list={['project', `project-${p.size}`]} data-chunk={chunkId('proj', p.slug)}>
+  {p.more ? <Gallery name={p.title} photos={[p.img, ...p.more]} sizes={sizes} /> : (
+  <a class="frame" href={p.links[0].href} target="_blank" rel="noopener noreferrer" tabindex="-1">
+    <Image src={image('projects', p.img.file)} alt={p.img.alt} widths={[320, 640, 960, 1280]} sizes={sizes} />
+  </a>
+  )}
+  <div class="project-text">
+    <h3>{p.title}</h3>
+    <p>{nice(p.desc)}</p>
+    <p class="soft">{p.stack}</p>
+    <Links links={p.links} about={p.title} />
+  </div>
+</article>

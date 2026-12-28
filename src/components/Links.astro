@@ -1,0 +1,11 @@
+---
+import type { Link } from '../data/site';
+interface Props { links: Link[]; about: string }
+const { links, about } = Astro.props;
+---
+
+<p class="links">
+  {links.map((l) => (
+    <a class="link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span class="sr-only"> for {about}</span></a>
+  ))}
+</p>

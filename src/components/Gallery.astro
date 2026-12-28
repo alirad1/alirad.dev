@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../data/images';
+
+interface Props { name: string; photos: { file: string; alt: string }[]; sizes: string }
+const { name, photos, sizes } = Astro.props;
+---
+
+<div class="gallery" role="group" aria-label={`${name} photos`} data-gallery>
+  <div class="shots">
+    <div class="shots-track frame" data-track>
+      {photos.map((p) => <Image src={image('projects', p.file)} alt={p.alt} widths={[480, 800, 1200]} sizes={sizes} />)}
+    </div>
+    <button class="shots-arrow shots-prev" type="button" data-step="-1" aria-label="Previous photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+    </button>
+    <button class="shots-arrow shots-next" type="button" data-step="1" aria-label="Next photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </button>
+  </div>
+  <div class="shots-thumbs">
+    {photos.map((p, i) => (
+      <button type="button" data-shot={i} aria-label={`Photo ${i + 1} of ${photos.length}`} aria-current={i === 0 ? 'true' : undefined}>
+        <Image src={image('projects', p.file)} alt="" widths={[120, 240]} sizes="110px" />
+      </button>
+    ))}
+  </div>
+  <p class="sr-only" aria-live="polite" data-shot-now></p>
+</div>

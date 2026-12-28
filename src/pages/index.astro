@@ -1,191 +1,102 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import ExpEntry from '../components/ExpEntry.astro';
-import Moment from '../components/Moment.astro';
-import { projects, research, experience, involvement, moments } from '../data/site';
+import Project from '../components/Project.astro';
+import Entries from '../components/Entries.astro';
+import Links from '../components/Links.astro';
+import {
+  intro, projects, research, experience, involvement, photos, chunkId, nice, EMAIL, GITHUB, LINKEDIN, REPO,
+} from '../data/site';
+import { image } from '../data/images';
 
-const entries = (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
-
-const filters = [
-  { key: 'all', label: 'All' },
-  { key: 'live', label: 'Live' },
-  { key: 'webdev', label: 'Web' },
-  { key: 'aws', label: 'AWS' },
-  { key: 'python', label: 'Python' },
-  { key: 'java', label: 'Java' },
-  { key: 'sql', label: 'SQL' },
-  { key: 'award', label: 'Awarded' },
-];
+const size = (s: string) => projects.filter((p) => p.size === s);
+const [study, ...otherResearch] = research;
+// the conducting photo is the hero, so it doesn't show up again in the grid
+const hero = photos.find((p) => p.label === 'Conducting')!;
+const grid = photos.filter((p) => p !== hero);
 ---
 
-<Base jsonLd home chat>
-  <main class="page" id="top">
-    <!-- Hero -->
-    <section class="hero" data-chunk="about" aria-labelledby="heroName">
-      <p class="hero-eyebrow reveal">
-        <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-        Computer Engineering · Texas A&amp;M University
-      </p>
-
-      <h1 class="hero-name reveal" id="heroName">Ali Rad</h1>
-
-      <p class="hero-lede reveal">
-        Computer Engineering student at Texas A&amp;M. I research <strong>TMS neuronavigation</strong> at
-        Houston Methodist and <strong>viral genome annotation</strong> in the Neuman Lab, and build embedded
-        systems, computer vision, and full-stack software.
-      </p>
-
-      <dl class="spec reveal">
-        <div class="spec-row"><dt class="spec-key">Builds</dt><dd class="spec-val">Embedded systems, computer vision, web apps</dd></div>
-        <div class="spec-row"><dt class="spec-key">Stack</dt><dd class="spec-val">C++ · Python · TypeScript · JavaScript · Java · SQL</dd></div>
-        <div class="spec-row"><dt class="spec-key">Based</dt><dd class="spec-val">College Station, Texas</dd></div>
-        <div class="spec-row"><dt class="spec-key">Status</dt><dd class="spec-val"><span class="spec-chip">Seeking summer 2027 internships</span></dd></div>
-      </dl>
-
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#projects">
-          View my projects
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-        <a class="btn btn-ghost" href="mailto:alizrad99@gmail.com">Email me</a>
-        <div class="hero-socials">
-          <a href="https://github.com/alirad1" target="_blank" rel="me noopener noreferrer" class="icon-link" aria-label="GitHub">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/alirad07/" target="_blank" rel="me noopener noreferrer" class="icon-link" aria-label="LinkedIn">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
-          </a>
+<Base home>
+  <main id="top">
+    <section class="hero" data-chunk={chunkId('moment', hero.id)}>
+      <Image class="hero-photo" src={image('photos', hero.file)} alt={hero.alt} widths={[640, 960, 1280, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <div class="hero-text" data-chunk="about">
+        <h1>{nice(intro.hello)}<br />{intro.study}</h1>
+        <p>{nice(intro.body)}</p>
+        <p>{nice(intro.looking)}</p>
+        <div class="hero-actions">
+          <button class="btn btn-flip" id="heroBot" type="button" data-open-bot aria-controls="botPanel">Ask AliBot about me</button>
+          <a class="btn btn-line" href={`mailto:${EMAIL}`}>Email me</a>
         </div>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="section" id="projects" aria-labelledby="projectsHeading">
-      <div class="section-head reveal">
-        <span class="section-index">01</span>
-        <h2 class="section-title" id="projectsHeading">Projects</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-        <span class="section-count">{entries(projects.length)}</span>
+    <section class="section wrap" id="projects">
+      <h2>Projects</h2>
+      {size('lead').map((p) => <Project project={p} />)}
+      <div class="pair">{size('big').map((p) => <Project project={p} />)}</div>
+      <div class="rows">{size('small').map((p) => <Project project={p} />)}</div>
+    </section>
+
+    <section class="tint" id="research">
+      <div class="section wrap">
+        <h2>Research</h2>
+        <div class="study" data-chunk={chunkId('exp', study.slug)}>
+          <a class="frame" href={study.links![0].href} target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <Image src={image('projects', study.img!.file)} alt={study.img!.alt} widths={[480, 800, 1300]} sizes="(max-width: 900px) 100vw, 560px" />
+          </a>
+          <div class="study-text">
+            <h3>{study.org}</h3>
+            <p class="soft">{study.role}, {study.when}</p>
+            <p>{nice(study.desc!)}</p>
+            <Links links={study.links!} about={study.org} />
+            {otherResearch.map((e) => (
+              <div class="study-next" data-chunk={chunkId('exp', e.slug)}>
+                <h3>{e.org}</h3>
+                <p class="soft">{e.role}, {e.when}</p>
+                <p>{nice(e.desc!)}</p>
+                {e.links && <Links links={e.links} about={e.org} />}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+    </section>
 
-      <p class="section-note reveal">
-        Projects marked Live are running now. AliBot is the assistant in the corner of this page.
-      </p>
+    <section class="section wrap side" id="experience">
+      <h2>Experience</h2>
+      <Entries entries={experience} />
+    </section>
 
-      <div class="filters reveal" role="group" aria-label="Filter projects by tag">
-        <span class="filters-label">Filter</span>
-        <div class="filters-pills">
-          {filters.map((f) => (
-            <button type="button" class:list={['pill', { active: f.key === 'all' }]} data-filter={f.key}>{f.label}</button>
+    <section class="section wrap side" id="involvement">
+      <h2>Involvement</h2>
+      <Entries entries={involvement} />
+    </section>
+
+    <section class="tint" id="photos">
+      <div class="section wrap">
+        <h2>Photos</h2>
+        <div class="photos">
+          {grid.map((p) => (
+            <figure data-chunk={chunkId('moment', p.id)}>
+              <div class="frame"><Image src={image('photos', p.file)} alt={p.alt} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 50vw" /></div>
+              <figcaption>{nice(p.cap)}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
-
-      <div class="work-grid" id="projectsGrid">
-        <p id="projectsEmpty" class="work-empty" hidden>No projects match that filter.</p>
-        {projects.map((project) => <ProjectCard project={project} />)}
-      </div>
     </section>
 
-    <!-- Research -->
-    <section class="section" id="research" aria-labelledby="researchHeading">
-      <div class="section-head reveal">
-        <span class="section-index">02</span>
-        <h2 class="section-title" id="researchHeading">Research</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-        <span class="section-count">{entries(research.length)}</span>
-      </div>
-      <ul class="exp-list">
-        {research.map((entry) => <ExpEntry entry={entry} />)}
-      </ul>
-    </section>
-
-    <!-- Experience -->
-    <section class="section" id="experience" aria-labelledby="expHeading">
-      <div class="section-head reveal">
-        <span class="section-index">03</span>
-        <h2 class="section-title" id="expHeading">Experience</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-        <span class="section-count">{entries(experience.length)}</span>
-      </div>
-      <ul class="exp-list">
-        {experience.map((entry) => <ExpEntry entry={entry} roleFirst />)}
-      </ul>
-    </section>
-
-    <!-- Involvement -->
-    <section class="section" id="involvement" aria-labelledby="involvementHeading">
-      <div class="section-head reveal">
-        <span class="section-index">04</span>
-        <h2 class="section-title" id="involvementHeading">Involvement</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-        <span class="section-count">{entries(involvement.length)}</span>
-      </div>
-      <ul class="exp-list">
-        {involvement.map((entry) => <ExpEntry entry={entry} />)}
-      </ul>
-    </section>
-
-    <!-- Moments -->
-    <section class="section section-strip" id="moments" aria-labelledby="momentsHeading">
-      <div class="section-head reveal">
-        <span class="section-index">05</span>
-        <h2 class="section-title" id="momentsHeading">Moments</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-        <span class="section-count">{moments.length} frames</span>
-      </div>
-
-      <div class="strip-top reveal">
-        <p class="section-note">
-          Pitch wins, podiums, and a lot of music. Drag the strip or use the arrows.
+    <section class="contact" id="contact" data-chunk="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <a class="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <p>I’m looking for a summer 2027 internship, and email is the best way to reach me. I’m in College Station, Texas.</p>
+        <p class="links">
+          <a class="link" href={GITHUB} target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <a class="link" href={LINKEDIN} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+          <a class="link" href={REPO} target="_blank" rel="noopener noreferrer">Code for this site</a>
         </p>
-        <div class="strip-controls">
-          <span class="strip-counter" id="stripCounter" aria-live="polite">01 / {String(moments.length).padStart(2, '0')}</span>
-          <button class="strip-btn" id="stripPrev" type="button" aria-label="Previous frames" aria-controls="strip">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </button>
-          <button class="strip-btn" id="stripNext" type="button" aria-label="Next frames" aria-controls="strip">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="strip reveal" id="strip" role="region" aria-label="Photo filmstrip, scrolls horizontally" tabindex="0">
-        {moments.map((moment) => <Moment moment={moment} />)}
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section" id="contact" data-chunk="contact" aria-labelledby="contactHeading">
-      <div class="section-head reveal">
-        <span class="section-index">06</span>
-        <h2 class="section-title" id="contactHeading">Contact</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-        <span class="section-count">Open to summer 2027</span>
-      </div>
-
-      <div class="contact reveal">
-        <p class="contact-lede">
-          I'm looking for a summer 2027 internship. Email is the best way to reach me.
-        </p>
-        <a class="contact-email" href="mailto:alizrad99@gmail.com">alizrad99@gmail.com</a>
-        <dl class="contact-spec">
-          <div class="spec-row">
-            <dt class="spec-key">GitHub</dt>
-            <dd class="spec-val"><a href="https://github.com/alirad1" target="_blank" rel="me noopener noreferrer">github.com/alirad1</a></dd>
-          </div>
-          <div class="spec-row">
-            <dt class="spec-key">LinkedIn</dt>
-            <dd class="spec-val"><a href="https://www.linkedin.com/in/alirad07/" target="_blank" rel="me noopener noreferrer">linkedin.com/in/alirad07</a></dd>
-          </div>
-          <div class="spec-row">
-            <dt class="spec-key">Location</dt>
-            <dd class="spec-val">College Station, Texas</dd>
-          </div>
-        </dl>
       </div>
     </section>
   </main>
