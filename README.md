@@ -1,26 +1,28 @@
 # alirad.dev
 
-The source for my personal portfolio. It is a static [Astro](https://astro.build) site
-built with Tailwind CSS and TypeScript, and it is where I keep my projects, my experience,
-and whatever I happen to be building at the moment.
+This is my personal site: [alirad.dev](https://alirad.dev). It has my projects, research,
+the jobs and clubs I've been in, some photos, and a chatbot that answers questions about
+all of it.
 
-**Live:** [https://alirad.dev](https://alirad.dev)
+It's one page, built with [Astro](https://astro.build) and TypeScript. The CSS is written
+by hand.
 
-## How it fits together
+## Where things are
 
-All of the content lives as data in `src/data/site.ts`. The page in `src/pages/index.astro`
-maps over those arrays and renders them through small components in `src/components/`, so
-adding a project or an experience entry is an edit to one file rather than a block of markup
-to copy out by hand. Styling is written by hand in `src/styles/`, and everything static (the
-images, the favicon, robots, sitemap) sits in `public/`.
+Everything the site says is in `src/data/site.ts`. To add a project or a club I add it to a
+list there, and the page puts it in the right place. I did it that way so I never have to
+touch the layout just to change some words, and so the chatbot can read the exact same text.
 
-Keeping the content apart from the presentation like this is really the whole idea. The site
-reads as one measured page, and the parts that repeat are described once and reused.
+- `src/pages/index.astro` is the page itself
+- `src/components/` has the parts that repeat, like a project or a list of clubs
+- `src/styles/site.css` is the design, with the light and dark colors at the top
+- `src/scripts/site.ts` runs dark mode, the phone menu and the photo arrows
+- `src/assets/` has the photos, which get resized when the site builds
 
 ## AliBot
 
-The assistant docked in the corner answers questions about my work by retrieving the site's
-own content rather than making anything up. The Cloudflare Worker behind it lives in
-[`alibot/`](alibot/) and has its own README that walks through the retrieval and generation
-logic. The widget you see on the page is `src/components/AliBot.astro` together with
-`src/scripts/alibot.ts`.
+AliBot is the chatbot behind the "Ask AliBot" button. It looks up what I've written here and
+in my project READMEs, answers only from that, and shows where each answer came from.
+
+It runs on a Cloudflare Worker in [`alibot/`](alibot/), which has its own README about how it
+works. The chat window is `src/components/AliBot.astro` and `src/scripts/alibot.ts`.

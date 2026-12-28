@@ -5,14 +5,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# The AliBot write-up moved to its README.
+# the alibot write-up lives in its readme now
 [[redirects]]
   from = "/alibot"
   to = "https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md"
   status = 302
   force = true
 
-# Pages from the old multi-page site.
+# pages from the old multi-page site
 [[redirects]]
   from = "/projects.html"
   to = "/#projects"
@@ -25,5 +25,5 @@
 
 [[redirects]]
   from = "/moments.html"
-  to = "/#moments"
+  to = "/#photos"
   status = 301
