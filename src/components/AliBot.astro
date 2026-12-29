@@ -21,6 +21,7 @@ import { ALIBOT_README } from '../data/site';
         Ask me about Ali’s projects, research or background. I only know what’s on this site and in his READMEs, and
         I’ll show you where each answer came from. <a class="link" href={ALIBOT_README} target="_blank" rel="noopener noreferrer">How it works</a>
       </p>
+      <p class="bot-note">I can get things wrong. Cloudflare runs me, so please don’t type anything private. <a class="link" href="/privacy">Privacy</a></p>
       <div class="bot-suggestions">
         {SUGGESTED_QUESTIONS.map((q) => <button class="bot-chip" type="button" data-ask={q}>{q}</button>)}
       </div>

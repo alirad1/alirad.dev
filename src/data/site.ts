@@ -17,6 +17,12 @@ export const intro = {
   looking: "I'm looking for a summer 2027 internship.",
 };
 
+// the plain facts, for alibot and llms.txt
+export const about =
+  'Ali Rad studies computer engineering at Texas A&M University in College Station, Texas, graduating in May 2029. ' +
+  'Ali is looking for a summer 2027 internship. Ali writes C++, Python, TypeScript, JavaScript, Java and SQL, has ' +
+  'designed FPGA circuits in Verilog, and is in the USACO Gold Division.';
+
 export const sections = [
   { id: 'projects', label: 'Projects' },
   { id: 'research', label: 'Research' },
@@ -36,7 +42,7 @@ export type Project = {
   stack: string;
   links: Link[];
   img: { file: string; alt: string };
-  more?: { file: string; alt: string }[]; // extra photos, the main one gets arrows if there are any
+  more?: { file: string; alt: string }[]; // extra photos, these get stacked up under the main one
   size: 'lead' | 'big' | 'small'; // how much room it gets on the page
 };
 
@@ -66,19 +72,14 @@ export const projects: Project[] = [
     slug: 'iris',
     repo: 'alirad1/IRIS',
     title: 'IRIS',
-    img: {
-      file: 'iris.jpg',
-      alt: 'The IRIS arm in the workshop: clear acrylic links and servos hanging from a wooden stand',
-    },
+    // best ones first, most people only look at the top one
+    img: { file: 'iris-expo-win.jpg', alt: 'The IRIS team with their trophies and a $1,000 first place check' },
     more: [
       { file: 'iris-demo.jpg', alt: 'Ali kneeling with a hand out while the IRIS arm follows it' },
-      { file: 'iris-parts.jpg', alt: 'A workbench covered in servos, wires, tools and brackets' },
       { file: 'iris-pitch.jpg', alt: 'Ali presenting next to the arm, with four teammates and slides behind them' },
-      { file: 'iris-pitch-close.jpg', alt: 'Ali holding a microphone behind the IRIS arm during the pitch' },
-      { file: 'iris-expo-win.jpg', alt: 'The IRIS team with their trophies and a $1,000 first place check' },
-      { file: 'iris-expo-team.jpg', alt: 'Six people from the IRIS team on stage with the $1,000 check' },
+      { file: 'iris.jpg', alt: 'The IRIS arm in the workshop: clear acrylic links and servos hanging from a wooden stand' },
       { file: 'iris-expo-booth.jpg', alt: 'The team giving a thumbs up around the IRIS poster and arm at the expo' },
-      { file: 'iris-good-bull.jpg', alt: 'The team with the $500 check from Good Bull Pitch' },
+      { file: 'iris-parts.jpg', alt: 'A workbench covered in servos, wires, tools and brackets' },
     ],
     size: 'lead',
     desc:

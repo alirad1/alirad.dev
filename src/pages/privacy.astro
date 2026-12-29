@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../data/site';
+---
+
+<Base title="Privacy | Ali Rad" description="What alirad.dev does and doesn't keep about you.">
+  <main id="top" class="wrap plain">
+    <h1>Privacy</h1>
+    <p>This is my personal site. I don’t run ads or analytics on it, I don’t set cookies, and I don’t sell anything about you.</p>
+
+    <h2>AliBot</h2>
+    <p>
+      What you type goes to my server on Cloudflare, which also runs the AI model that writes the answer. I don’t save
+      your questions. I log how long each answer took, which parts of the site it used, and a scrambled version of your
+      IP address, so I can spot problems. Cloudflare uses your IP address to limit how many questions you can ask per
+      minute. The chat stays in your browser until you close the tab.
+    </p>
+    <p>AliBot can be wrong, so check anything important with me. Please don’t type anything private.</p>
+
+    <h2>Other companies</h2>
+    <p>
+      Netlify hosts this site and Cloudflare hosts AliBot. Both keep normal server logs, which can include your IP
+      address. If you follow a broken link, that page plays a YouTube video, so YouTube can see that you loaded it.
+    </p>
+
+    <h2>Your browser</h2>
+    <p>If you switch between light and dark mode, your browser remembers it. That never gets sent to me.</p>
+
+    <h2>Photos</h2>
+    <p>If you’re in a photo here, or you took one, and you want it gone or credited, <a class="link" href={`mailto:${EMAIL}`}>email me</a> and I’ll fix it.</p>
+
+    <h2>About the projects</h2>
+    <p>
+      Texas A&amp;M, Houston Methodist and the other groups I mention don’t run or endorse this site. The brain scans shown
+      here are from public datasets, not from patients in my lab. IRIS is a student project, not a medical device.
+    </p>
+
+    <p class="soft" style="margin-top: 36px">Last updated December 28, 2026.</p>
+    <a class="btn" href="/">Go to the home page</a>
+  </main>
+</Base>

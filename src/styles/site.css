@@ -19,6 +19,7 @@
 
   --nav-h: 72px;
   --gap: clamp(20px, 4.5vw, 72px);
+  --page: max(1400px, 78vw); /* how wide the content gets */
   --round: 12px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -66,7 +67,7 @@ a, button { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 
 .soft { color: var(--soft); font-size: 15px; }
-.wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--gap); }
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gap); }
 .section { padding-block: clamp(72px, 9vw, 128px); }
 .section > h2 { margin-bottom: clamp(32px, 4vw, 56px); }
 .tint { background: var(--tint); }
@@ -196,14 +197,18 @@ a, button { touch-action: manipulation; }
 
 .hero {
   display: grid;
-  grid-template-columns: 47fr 53fr;
+  grid-template-columns: 46fr 54fr;
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
   min-height: calc(100svh - var(--nav-h));
+  /* lines up with .wrap even when the screen is wider than it */
+  padding-inline: max(var(--gap), calc((100vw - var(--page)) / 2 + var(--gap)));
   background: var(--block);
   color: var(--on-block);
 }
 /* the collage is one box that keeps its shape, so the photos overlap the same way on any screen */
-.hero-photos { order: 2; container-type: size; display: grid; place-items: center; min-height: 0; overflow: hidden; }
-.collage { position: relative; width: min(94cqw, 90cqh); aspect-ratio: 1 / 1.02; }
+.hero-photos { order: 2; align-self: stretch; container-type: size; display: grid; place-items: center; min-height: 0; }
+.collage { position: relative; width: min(100cqw, 90cqh); aspect-ratio: 1 / 1.02; }
 .print {
   position: absolute;
   left: var(--x);
@@ -223,16 +228,15 @@ a, button { touch-action: manipulation; }
 .print:nth-child(5) { --x: 67%; --y: 60%; --w: 32%; --r: -3deg; --shape: 4 / 5; }
 .print:nth-child(6) { --x: 15%; --y: 23%; --w: 65%; --r: 1deg; --shape: 3 / 2; }
 .hero-text {
+  container-type: inline-size;
   display: grid;
-  align-content: end;
   gap: 18px;
-  /* lines up with .wrap even when the screen is wider than it */
-  padding: 48px clamp(28px, 4vw, 64px) clamp(36px, 7vh, 72px) max(var(--gap), calc((100vw - 1400px) / 2 + var(--gap)));
-  font-size: clamp(18px, 1.35vw, 21px);
+  padding-block: 32px;
+  font-size: clamp(17px, min(1.35vw, 2.5svh), 23px);
   line-height: 1.5;
 }
 .hero-text p { max-width: 32em; }
-.hero h1 { color: var(--loud); font-size: clamp(38px, 4.6vw, 74px); line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 10px; }
+.hero h1 { color: var(--loud); font-size: clamp(36px, min(11.6cqi, 8.6svh), 96px); max-width: 8.8em; line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 10px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .hero :focus-visible, .contact :focus-visible { outline-color: #fff; }
 
@@ -268,19 +272,36 @@ a.frame:hover img { transform: scale(1.025); }
   align-items: center;
   margin-bottom: clamp(56px, 7vw, 104px);
 }
-.project-lead .frame { aspect-ratio: 4 / 3; }
 .project-lead h3 { font-size: clamp(48px, 7vw, 100px); line-height: 1; letter-spacing: -0.05em; }
 .project-lead .project-text { gap: 18px; font-size: 19px; }
 
-/* arrows and little previews for a project with more than one photo */
-.gallery { min-width: 0; } /* or the row of photos stretches the grid */
-.shots { position: relative; }
-.shots-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.shots-track::-webkit-scrollbar { display: none; }
-.shots-track img { flex: 0 0 100%; scroll-snap-align: start; }
-.shots-arrow {
+/* a pile of photos you can flip through, same white borders as the hero */
+.gallery { min-width: 0; }
+.stack { position: relative; isolation: isolate; aspect-ratio: 4 / 3; margin: 14px 18px 0; cursor: grab; touch-action: pan-y; user-select: none; }
+.stack.is-held { cursor: grabbing; }
+.card {
   position: absolute;
-  top: calc(50% - 24px);
+  inset: 0;
+  padding: clamp(7px, 0.8vw, 12px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgb(30 0 6 / 0.2), 0 12px 28px -14px rgb(30 0 6 / 0.5);
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.card img { height: 100%; object-fit: cover; border-radius: 4px; }
+.card[data-at='0'] { z-index: 4; }
+.card[data-at='1'] { z-index: 3; transform: translate(1.2%, 0.8%) rotate(2.6deg); }
+.card[data-at='2'] { z-index: 2; transform: translate(-1%, 1.4%) rotate(-2.8deg); }
+.card[data-at='3'] { z-index: 1; transform: translate(0.6%, 2%) rotate(4.6deg); }
+.is-held .card[data-at='0'] { transition: none; }
+.stack.is-neat .card { transform: none; }
+@media (hover: hover) {
+  .stack:hover .card[data-at='1'] { transform: translate(2.4%, 0.6%) rotate(4deg); }
+  .stack:hover .card[data-at='2'] { transform: translate(-2.2%, 1.2%) rotate(-4.2deg); }
+}
+.stack-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 40px; }
+.stack-nav p { min-width: 3.6em; color: var(--soft); font-size: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+.arrow {
   display: grid;
   place-items: center;
   width: 48px;
@@ -292,17 +313,14 @@ a.frame:hover img { transform: scale(1.025); }
   color: var(--on-btn);
   transition: background-color 0.15s, transform 0.15s var(--ease);
 }
-.shots-arrow:hover { background: var(--btn-hover); }
-.shots-arrow:active { transform: scale(0.94); }
-.shots-arrow:focus-visible { outline-color: #fff; outline-offset: -5px; }
-.shots-prev { left: 14px; }
-.shots-next { right: 14px; }
-.shots-count { display: none; margin-top: 10px; color: var(--soft); font-size: 15px; text-align: center; }
-.shots-thumbs { display: grid; grid-template-columns: repeat(var(--count), 1fr); gap: 8px; margin-top: 8px; }
-.shots-thumbs button { min-width: 0; padding: 0; border: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 1; background: var(--tint); }
-.shots-thumbs img { height: 100%; object-fit: cover; opacity: 0.6; transition: opacity 0.2s; }
-.shots-thumbs button:hover img, .shots-thumbs [aria-current] img { opacity: 1; }
-.shots-thumbs [aria-current] { outline: 3px solid var(--link); outline-offset: -3px; }
+.arrow:hover { background: var(--btn-hover); }
+.arrow:active { transform: scale(0.94); }
+/* no js, so just let it scroll sideways */
+@media (scripting: none) {
+  .stack { display: flex; overflow-x: auto; }
+  .card { position: static; flex: 0 0 100%; transform: none !important; }
+  .stack-nav { display: none; }
+}
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(44px, 5vw, 72px) clamp(24px, 3vw, 44px); }
 .project-big .frame { aspect-ratio: 16 / 10; margin-bottom: 22px; }
@@ -365,10 +383,11 @@ a.frame:hover img { transform: scale(1.025); }
   justify-items: start;
   gap: 22px;
   min-width: 0;
-  padding: 64px max(var(--gap), calc((100vw - 1400px) / 2 + var(--gap))) 64px clamp(28px, 4vw, 64px);
+  padding: 64px max(var(--gap), calc((100vw - var(--page)) / 2 + var(--gap))) 64px clamp(28px, 4vw, 64px);
 }
 .contact h2 { color: var(--loud); font-size: clamp(44px, 6.2vw, 100px); line-height: 1; letter-spacing: -0.045em; }
 .contact p { max-width: 26em; font-size: 19px; line-height: 1.5; }
+.contact-privacy { padding-block: 10px; color: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
 .contact-email {
   color: inherit;
   font-size: clamp(22px, 2.5vw, 38px);
@@ -416,6 +435,7 @@ a.frame:hover img { transform: scale(1.025); }
 
 .bot-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px; font-size: 16px; line-height: 1.55; }
 .bot-intro { display: grid; gap: 18px; }
+.bot-note { margin-top: 10px; color: var(--soft); font-size: 14px; }
 .bot-suggestions, .bot-cites { display: flex; flex-wrap: wrap; gap: 8px; }
 .bot-chip {
   min-height: 40px;
@@ -458,6 +478,13 @@ a.frame:hover img { transform: scale(1.025); }
 .hero .chunk-hit { outline-color: #fff; outline-offset: -8px; }
 .contact.chunk-hit { outline-color: #fff; outline-offset: -8px; }
 
+/* privacy */
+
+.plain { max-width: 720px; padding-block: clamp(48px, 7vw, 96px); font-size: 18px; }
+.plain h1 { margin-bottom: 24px; font-size: clamp(40px, 5vw, 64px); }
+.plain h2 { margin: 36px 0 8px; font-size: 24px; letter-spacing: -0.02em; }
+.plain .btn { margin-top: 36px; }
+
 /* 404 */
 
 .lost { display: grid; gap: 26px; align-content: center; justify-items: center; min-height: calc(100svh - var(--nav-h)); padding-block: 40px; text-align: center; }
@@ -497,24 +524,24 @@ a.frame:hover img { transform: scale(1.025); }
   .is-open .line-a { transform: translateY(3.5px) rotate(45deg); }
   .is-open .line-b { transform: translateY(-3.5px) rotate(-45deg); }
   .side { grid-template-columns: 1fr; }
-  .hero { min-height: 0; }
+  .hero { min-height: 0; padding-block: 24px; }
 }
 
 @media (max-width: 760px) {
   :root { --nav-h: 64px; }
-  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero { grid-template-columns: 1fr; gap: 0; padding-block: 0; }
   .hero-photos { order: 0; height: 80vw; }
-  .collage { width: 74cqw; }
+  .collage { width: 74vw; }
   .contact { grid-template-columns: 1fr; min-height: 0; }
   .contact-photo { height: auto; aspect-ratio: 16 / 10; }
   .contact-text { padding: 36px var(--gap) 48px; gap: 18px; }
-  .hero-text { padding: 0 var(--gap) 36px; gap: 14px; }
+  .hero-text { padding-block: 0 36px; gap: 14px; }
   .hero h1 { font-size: clamp(31px, 9vw, 44px); margin-bottom: 4px; }
   .hero-actions { margin-top: 6px; }
   .hero-actions .btn { flex: 1 1 auto; }
   .project-lead, .pair, .study { grid-template-columns: 1fr; }
-  .shots-thumbs { display: none; }
-  .shots-count { display: block; }
+  .stack { margin: 6px 10px 0; }
+  .stack-nav { margin-top: 26px; }
   .project-lead .project-text { font-size: 17px; gap: 12px; }
   .project-small { grid-template-columns: 1fr; gap: 16px; }
   .entry-head { flex-direction: column; gap: 2px; }

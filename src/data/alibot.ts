@@ -1,10 +1,7 @@
-/* AliBot's configuration and its own write-up. The prose in `alibotSections`
-   is ingested as corpus chunks, so asking the bot how it works retrieves it. */
+// alibot's settings, plus what it says when you ask how it works (these become part of its corpus)
 
-/* The deployed Worker. Override at build time with PUBLIC_ALIBOT_URL when
-   pointing the widget at a local `wrangler dev` instance. Read defensively so
-   this module also imports cleanly under plain Node, where the corpus builder
-   runs it outside Astro. */
+// set PUBLIC_ALIBOT_URL to use a local `wrangler dev`. the odd cast is because the corpus
+// builder imports this in plain node, where import.meta.env doesn't exist
 const buildEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
 
 export const ALIBOT_URL: string =
@@ -23,69 +20,55 @@ export const alibotSections: AliBotSection[] = [
     id: 'what',
     title: 'What it is',
     body:
-      'AliBot is a small chat assistant docked in the corner of this site. It answers questions about ' +
-      "Ali's projects and experience using only the content on alirad.dev and the README of each project " +
-      'repository. Every answer carries citations, and clicking one scrolls to the exact card or entry the ' +
-      'sentence came from. If the retrieved sources do not answer a question, AliBot says so instead of ' +
-      'guessing. It was built to practise retrieval-augmented generation end to end rather than to wire up ' +
-      'a chat box around a general-purpose model.',
+      "AliBot is the chatbot on alirad.dev. It answers questions about Ali's projects and experience, using only " +
+      'what is on the site and in the README of each project. Every answer links to its sources, and clicking one ' +
+      "jumps to that part of the page. If the sources don't answer a question, AliBot says so instead of guessing. " +
+      'Ali built it to learn retrieval-augmented generation from start to finish.',
   },
   {
     id: 'retrieval',
-    title: 'How retrieval works',
+    title: 'How it finds sources',
     body:
-      'The corpus is generated from the same data file the site renders, so a chunk id always matches an ' +
-      'element on the page. A question is embedded with bge-base-en-v1.5 into a 768-dimension vector and ' +
-      'searched against Cloudflare Vectorize for the twelve nearest chunks. In parallel the Worker runs BM25 ' +
-      'keyword scoring over the bundled corpus for its own top twelve. The two ranked lists are combined with ' +
-      'reciprocal rank fusion, which rewards chunks that both methods rank highly without needing the two ' +
-      'score scales to be comparable. The fused top eight then go through a cross-encoder reranker, ' +
-      'bge-reranker-base, which reads the question and each chunk together and scores real relevance rather ' +
-      'than vector proximity. The best four become the sources for the answer.',
+      'AliBot searches in two ways at once. It turns the question into a 768-number vector with bge-base-en-v1.5 and ' +
+      'gets the twelve closest pieces of text from Cloudflare Vectorize, and it also runs a BM25 keyword search for ' +
+      'another twelve. Reciprocal rank fusion merges the two lists and keeps the top eight. A reranker, ' +
+      'bge-reranker-base, then reads the question next to each one and scores how relevant it is. The best four ' +
+      'become the sources for the answer.',
   },
   {
     id: 'generation',
-    title: 'How answers are generated',
+    title: 'How it writes an answer',
     body:
-      'The four reranked chunks are numbered and placed in the system prompt, and the model is instructed to ' +
-      'answer only from them and to mark each sentence with the number of the source it used. Generation runs ' +
-      'on Llama 3.3 70B through Workers AI with streaming enabled, so tokens reach the browser over server-sent ' +
-      'events as they are produced. The bracketed numbers in the finished answer are swapped for citation chips ' +
-      'in the widget. Answers are capped at 400 tokens and run at a low temperature, because the job is to ' +
-      'report what the sources say, not to write freely.',
+      'The four sources are numbered and given to Llama 3.3 70B on Cloudflare Workers AI, which is told to answer only ' +
+      'from them and to mark each sentence with the source it used. The answer streams to the page as it is ' +
+      'written, and the numbers turn into links. Answers are limited to 400 tokens, and the temperature is low so ' +
+      'it sticks to what the sources say.',
   },
   {
     id: 'guardrails',
-    title: 'Guardrails',
+    title: 'How it avoids making things up',
     body:
-      'A grounding gate sits between retrieval and generation: if the best reranker score falls below a ' +
-      'threshold tuned against the eval set, AliBot declines without calling the model at all, which makes an ' +
-      'off-topic question both safer and free. The question is capped at 500 characters and the history at six ' +
-      'turns. Visitor text only ever appears in the user turn of the prompt, never spliced into the system ' +
-      'instructions, and the sources are Ali’s own content rather than arbitrary web pages. Model output is ' +
-      'rendered as text nodes, never as HTML, so nothing it produces can execute in the page. A rate-limit ' +
-      'binding allows ten questions per minute per address.',
+      "If none of the sources score high enough for a question, AliBot turns it down without calling the model at " +
+      'all, so off-topic questions cost almost nothing. Questions are limited to 500 characters, it only looks back ' +
+      'six messages, and each address gets ten questions a minute. What a visitor types never goes into the ' +
+      'instructions, and answers are shown as plain text, so nothing in them can run on the page.',
   },
   {
     id: 'evals',
-    title: 'Evaluation',
+    title: 'How it was tested',
     body:
-      'A thirty-question golden set runs against the deployed Worker: twenty questions that the site can ' +
-      'answer, each labelled with the chunk that should be retrieved, six that it should refuse as out of ' +
-      'scope, and four prompt-injection attempts. The harness records recall at four, the share of answers ' +
-      'that cite a real source, how reliably out-of-scope questions are declined, resistance to injection, and ' +
-      'the latency and neuron cost of every turn. Choosing between the 70B and 8B models was settled by ' +
-      'running the same set against both rather than by preference.',
+      'Ali tests it with 33 questions: 23 the site can answer, each marked with the source it should find, six it should turn ' +
+      'down, and four that try to trick it into breaking its rules. The test checks whether it found the right source, linked to ' +
+      'a real one, turned down what it should and ignored the tricks, and it records the time and cost of every ' +
+      'answer. Ali also used those questions to choose between the 70B and 8B versions of Llama.',
   },
   {
     id: 'cost',
     title: 'What it costs',
     body:
-      'Nothing, structurally. The Worker, the Vectorize index and the inference all sit on Cloudflare free ' +
-      'tiers, and there is no payment method on the account, so exceeding the daily allowance of ten thousand ' +
-      'neurons returns an error rather than a bill. When that happens AliBot falls back to returning the ' +
-      'retrieved sections verbatim with their citations, which needs no model call. The widget still reports ' +
-      'what each answer would have cost at the paid rate, because an assistant whose price you cannot see is ' +
-      'an assistant you cannot reason about.',
+      'Nothing. The server, the search index and the model all run on Cloudflare free tiers, and the account has no ' +
+      'payment method, so going over the daily limit of ten thousand neurons gives an error and never a bill. When that ' +
+      'happens, AliBot shows the sources it found instead of writing an answer. The chat still shows what each ' +
+      'answer would have cost at the paid rate.',
   },
 ];
