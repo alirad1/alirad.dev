@@ -59,6 +59,14 @@ function add(list: Chunk[], chunk: Chunk): void {
 const urls = (links: Link[] = []) =>
   links.length ? ` Links: ${links.map((l) => `${l.label} (${l.href})`).join(', ')}.` : '';
 
+// "what does ali use python for" needs one place that says so
+const languages = ['Python', 'TypeScript', 'JavaScript', 'Java']
+  .map((lang) => {
+    const used = projects.filter((p) => p.stack.split(', ').includes(lang)).map((p) => p.title);
+    return `Ali uses ${lang} for ${used.join(', ')}.`;
+  })
+  .join(' ');
+
 function siteChunks(): Chunk[] {
   const out: Chunk[] = [];
 
@@ -69,7 +77,7 @@ function siteChunks(): Chunk[] {
     url: `${SITE}/`,
     onPage: true,
     text: plain(
-      `${about} In Ali's words: ${intro.study} ${intro.body} ${intro.looking}`,
+      `${about} In Ali's words: ${intro.study} ${intro.body} ${intro.looking} ${languages}`,
     ),
   });
 
@@ -125,7 +133,7 @@ function siteChunks(): Chunk[] {
     onPage: true,
     text:
       `The best way to reach Ali is email: ${EMAIL}. Ali is looking for a summer 2027 internship. ` +
-      `GitHub: ${GITHUB}. LinkedIn: ${LINKEDIN}.`,
+      `Ali's GitHub profile is ${GITHUB} and Ali's LinkedIn profile is ${LINKEDIN}.`,
   });
 
   for (const s of alibotSections) {

@@ -97,9 +97,9 @@ export const projects: Project[] = [
     img: { file: 'lapsecam.png', alt: 'The LapseCam window recording a study session, with a webcam overlay' },
     size: 'big',
     desc:
-      'A free Windows and Mac app that turns a study session into a time-lapse. It takes a photo of your screen, ' +
-      'your webcam or both every few seconds, and FFmpeg joins them into a video when you press stop. Nothing ' +
-      'gets uploaded.',
+      'A free Windows and Mac app that records your screen, your webcam or both and turns a study session into a ' +
+      'time-lapse. It takes a photo every few seconds, and FFmpeg joins them into a video when you press stop. ' +
+      'Nothing gets uploaded.',
     stack: 'Electron, JavaScript, FFmpeg',
     links: [
       { href: 'https://lapsecam.alirad.dev', label: 'Website' },

@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-29T04:07:04.612Z",
+  "builtAt": "2026-12-29T04:34:37.724Z",
   "chunks": [
     {
       "id": "about",
@@ -7,7 +7,7 @@
       "title": "About Ali Rad",
       "url": "https://alirad.dev/",
       "onPage": true,
-      "text": "Ali Rad studies computer engineering at Texas A&M University in College Station, Texas, graduating in May 2029. Ali is looking for a summer 2027 internship. Ali writes C++, Python, TypeScript, JavaScript, Java and SQL, has designed FPGA circuits in Verilog, and is in the USACO Gold Division. In Ali's words: I study computer engineering at Texas A&M. I lead the team building IRIS, a robot arm that follows a surgeon's hand with a light. At Houston Methodist I study how MS changes the brain's white matter. I'm also a musician, and have been playing the piano for 15 years. I'm looking for a summer 2027 internship."
+      "text": "Ali Rad studies computer engineering at Texas A&M University in College Station, Texas, graduating in May 2029. Ali is looking for a summer 2027 internship. Ali writes C++, Python, TypeScript, JavaScript, Java and SQL, has designed FPGA circuits in Verilog, and is in the USACO Gold Division. In Ali's words: I study computer engineering at Texas A&M. I lead the team building IRIS, a robot arm that follows a surgeon's hand with a light. At Houston Methodist I study how MS changes the brain's white matter. I'm also a musician, and have been playing the piano for 15 years. I'm looking for a summer 2027 internship. Ali uses Python for IRIS, TMS-Nav, MS-WhiteMatter, MarketScope, AggieQuest. Ali uses TypeScript for AliBot, Dynamic Wallpapers. Ali uses JavaScript for LapseCam, MS-WhiteMatter, AliChart, Milo. Ali uses Java for RadGame."
     },
     {
       "id": "proj-iris",
@@ -23,7 +23,7 @@
       "title": "LapseCam",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "LapseCam is a project by Ali Rad. In Ali's words: A free Windows and Mac app that turns a study session into a time-lapse. It takes a photo of your screen, your webcam or both every few seconds, and FFmpeg joins them into a video when you press stop. Nothing gets uploaded. Built with Electron, JavaScript, FFmpeg. Links: Website (https://lapsecam.alirad.dev), Code (https://github.com/alirad1/LapseCam)."
+      "text": "LapseCam is a project by Ali Rad. In Ali's words: A free Windows and Mac app that records your screen, your webcam or both and turns a study session into a time-lapse. It takes a photo every few seconds, and FFmpeg joins them into a video when you press stop. Nothing gets uploaded. Built with Electron, JavaScript, FFmpeg. Links: Website (https://lapsecam.alirad.dev), Code (https://github.com/alirad1/LapseCam)."
     },
     {
       "id": "proj-tms-nav",
@@ -295,7 +295,7 @@
       "title": "Contact Ali",
       "url": "https://alirad.dev/#contact",
       "onPage": true,
-      "text": "The best way to reach Ali is email: alizrad07@gmail.com. Ali is looking for a summer 2027 internship. GitHub: https://github.com/alirad1. LinkedIn: https://www.linkedin.com/in/alirad07/."
+      "text": "The best way to reach Ali is email: alizrad07@gmail.com. Ali is looking for a summer 2027 internship. Ali's GitHub profile is https://github.com/alirad1 and Ali's LinkedIn profile is https://www.linkedin.com/in/alirad07/."
     },
     {
       "id": "alibot-what",
