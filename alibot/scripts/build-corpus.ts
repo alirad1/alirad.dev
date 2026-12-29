@@ -1,16 +1,16 @@
-/* Builds the AliBot retrieval corpus from the site's own content.
-   Run with `npm run corpus` (from alibot/) or `npm run alibot:corpus` (root).
+// turns the site into what alibot is allowed to know. run it with `npm run alibot:corpus`.
+// it reads src/data/site.ts, src/data/alibot.ts and the readme of every project, and writes
+// alibot/src/corpus.json, which is committed and bundled into the worker.
 
-   Sources: src/data/site.ts (projects, experience, moments, hero, contact),
-   src/data/alibot.ts (the AliBot write-up), and the README of every project
-   repository. Output: alibot/src/corpus.json, which is committed and bundled
-   into the Worker. */
-
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
-import { projects, research, experience, involvement, moments, chunkId } from '../../src/data/site.ts';
+import {
+  projects, research, experience, involvement, photos, about, intro, chunkId, EMAIL, GITHUB, LINKEDIN,
+  ALIBOT_README,
+  type Entry, type Link,
+} from '../../src/data/site.ts';
 import { alibotSections } from '../../src/data/alibot.ts';
 import type { Chunk, ChunkKind, Corpus } from '../src/corpus.ts';
 
@@ -21,8 +21,6 @@ const SITE = 'https://alirad.dev';
 const MAX_CHARS = 1500;
 const MIN_CHARS = 80;
 
-/* ── Text helpers ──────────────────────────────────────────────────────── */
-
 const ENTITIES: Record<string, string> = {
   '&amp;': '&',
   '&lt;': '<',
@@ -30,11 +28,11 @@ const ENTITIES: Record<string, string> = {
   '&quot;': '"',
   '&#39;': "'",
   '&nbsp;': ' ',
-  '&mdash;': '—',
-  '&ndash;': '–',
+  '&mdash;': ',',
+  '&ndash;': '-',
 };
 
-/** Strips the inline <strong> emphasis the site renders and decodes entities. */
+// no tags, no entities, no line breaks
 function plain(html: string): string {
   let out = html.replace(/<[^>]+>/g, '');
   for (const [entity, char] of Object.entries(ENTITIES)) {
@@ -58,7 +56,8 @@ function add(list: Chunk[], chunk: Chunk): void {
   list.push({ ...chunk, text: clamp(chunk.text) });
 }
 
-/* ── Site chunks ───────────────────────────────────────────────────────── */
+const urls = (links: Link[] = []) =>
+  links.length ? ` Links: ${links.map((l) => `${l.label} (${l.href})`).join(', ')}.` : '';
 
 function siteChunks(): Chunk[] {
   const out: Chunk[] = [];
@@ -70,64 +69,51 @@ function siteChunks(): Chunk[] {
     url: `${SITE}/`,
     onPage: true,
     text: plain(
-      'Ali Rad is a Computer Engineering student at Texas A&M University in College Station, Texas, ' +
-        'graduating in December 2028. He researches TMS neuronavigation in the Khavari Lab at Houston Methodist ' +
-        'and viral genome annotation in the Neuman Lab, and builds embedded systems, computer vision, and ' +
-        'full-stack software. He works in C++, Python, TypeScript, JavaScript, Java and SQL. ' +
-        'He is seeking summer 2027 internships.',
+      `${about} In Ali's words: ${intro.study} ${intro.body} ${intro.looking}`,
     ),
   });
 
   for (const p of projects) {
-    const links = p.links.map((l) => `${l.label}: ${l.href}`).join(', ');
     add(out, {
       id: chunkId('proj', p.slug),
       kind: 'project',
       title: p.title,
       url: `${SITE}/#projects`,
       onPage: true,
-      text: plain(
-        `${p.title}${p.titleSub ? ` (${p.titleSub})` : ''} is a project by Ali Rad. ` +
-          `Status: ${p.state.label}. ${p.desc} Stack: ${p.stack}. ` +
-          `Tags: ${p.tags.split(',').join(', ')}. Links: ${links}.`,
-      ),
+      text: plain(`${p.title} is a project by Ali Rad. In Ali's words: ${p.desc} Built with ${p.stack}.${urls(p.links)}`),
     });
   }
 
-  for (const [group, entries] of [
-    ['research and work', [...research, ...experience]],
-    ['clubs and organizations', involvement],
-  ] as const) {
+  const groups: [string, string, Entry[]][] = [
+    ['research', 'research', research],
+    ['experience', 'education, work and training', experience],
+    ['involvement', 'clubs, organizations and leadership', involvement],
+  ];
+  for (const [section, topic, entries] of groups) {
     for (const e of entries) {
       add(out, {
         id: chunkId('exp', e.slug),
         kind: 'experience',
-        title: `${plain(e.org)} — ${e.role}`,
-        url: `${SITE}/#experience`,
+        title: `${e.org}: ${e.role}`,
+        url: `${SITE}/#${section}`,
         onPage: true,
-        // Naming Ali matters: a cross-encoder scoring "where does Ali do
-        // research" against a chunk that never mentions him will lose to one
-        // that does, however relevant the subject matter.
+        // the reranker scores a chunk much lower if it never says ali's name
         text: plain(
-          `Ali Rad — ${e.role} at ${e.org}, ${e.when}, ${e.where}. ` +
-            `This is part of Ali's ${group} experience. ${e.desc} ` +
-            `Topics: ${e.tags.join(', ')}.${e.link ? ` More: ${e.link.href}.` : ''}`,
+          `Ali Rad, ${e.role} at ${e.org}. When: ${e.when}. This is part of Ali's ${topic}.` +
+            `${e.desc ? ` In Ali's words: ${e.desc}` : ''}${urls(e.links)}`,
         ),
       });
     }
   }
 
-  for (const m of moments) {
+  for (const p of photos) {
     add(out, {
-      id: chunkId('moment', m.num),
+      id: chunkId('moment', p.id),
       kind: 'moment',
-      title: `Moment ${m.num}: ${m.label}`,
-      url: `${SITE}/#moments`,
+      title: `Photo: ${p.label}`,
+      url: `${SITE}/#photos`,
       onPage: true,
-      text: plain(
-        `A photo of Ali Rad, captioned "${m.label}". ${m.cap} ` +
-          'This is one of the moments Ali keeps on his site.',
-      ),
+      text: plain(`A photo on Ali Rad's site. It shows this: ${p.alt}. Ali's caption: "${p.cap}"`),
     });
   }
 
@@ -138,17 +124,16 @@ function siteChunks(): Chunk[] {
     url: `${SITE}/#contact`,
     onPage: true,
     text:
-      'Ali answers every email, about a role, a project on the site, or something you are building. ' +
-      'Email: alizrad99@gmail.com. GitHub: github.com/alirad1. LinkedIn: linkedin.com/in/alirad07. ' +
-      'Location: College Station, Texas. He is open to summer 2026 internships.',
+      `The best way to reach Ali is email: ${EMAIL}. Ali is looking for a summer 2027 internship. ` +
+      `GitHub: ${GITHUB}. LinkedIn: ${LINKEDIN}.`,
   });
 
   for (const s of alibotSections) {
     add(out, {
       id: `alibot-${s.id}`,
       kind: 'alibot',
-      title: `AliBot — ${s.title}`,
-      url: `${SITE}/alibot`,
+      title: `AliBot: ${s.title}`,
+      url: ALIBOT_README,
       onPage: false,
       text: plain(s.body),
     });
@@ -157,11 +142,12 @@ function siteChunks(): Chunk[] {
   return out;
 }
 
-/* ── README chunks ─────────────────────────────────────────────────────── */
-
 const README_NAMES = ['README.md', 'readme.md', 'README.MD'];
+const THIS_REPO = 'alirad1/alirad.dev';
 
 async function fetchReadme(repo: string): Promise<string | null> {
+  // github only has whatever was pushed last, so read this repo's own from disk
+  if (repo === THIS_REPO) return readFileSync(resolve(HERE, '../README.md'), 'utf8');
   for (const name of README_NAMES) {
     const url = `https://raw.githubusercontent.com/${repo}/HEAD/${name}`;
     try {
@@ -174,7 +160,7 @@ async function fetchReadme(repo: string): Promise<string | null> {
   return null;
 }
 
-/** Markdown to plain prose: drops badges, images, links-as-markup and long code. */
+// markdown to plain text. drops badges, images, link markup and long code blocks
 function cleanMarkdown(md: string): string {
   return md
     .replace(/```[\s\S]*?```/g, (block) => (block.split('\n').length > 10 ? '' : block.replace(/```/g, '')))
@@ -188,7 +174,7 @@ function cleanMarkdown(md: string): string {
     .trim();
 }
 
-/** Splits on headings, then on blank lines when a section is still too long. */
+// one chunk per heading, split again on blank lines if it's still too long
 function splitReadme(md: string): { heading: string; body: string }[] {
   const out: { heading: string; body: string }[] = [];
   const sections = md.split(/^#{1,6}\s+/m);
@@ -223,7 +209,6 @@ async function readmeChunks(): Promise<Chunk[]> {
   const fetched = new Set<string>();
 
   for (const p of projects) {
-    // Two cards can share a repository; its README is worth ingesting once.
     if (!p.repo || fetched.has(p.repo)) continue;
     fetched.add(p.repo);
 
@@ -236,7 +221,7 @@ async function readmeChunks(): Promise<Chunk[]> {
     const sections = splitReadme(cleanMarkdown(raw));
     let n = 0;
     for (const { heading, body } of sections) {
-      const text = plain(`${p.title} README — ${heading}. ${body}`);
+      const text = plain(`${p.title} README, ${heading}. ${body}`);
       if (text.length < MIN_CHARS) continue;
       n += 1;
       out.push({
@@ -253,8 +238,6 @@ async function readmeChunks(): Promise<Chunk[]> {
 
   return out;
 }
-
-/* ── Main ──────────────────────────────────────────────────────────────── */
 
 const site = siteChunks();
 console.log(`site: ${site.length} chunk(s)`);

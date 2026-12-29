@@ -1,6 +1,6 @@
 # AliBot
 
-AliBot is the small assistant docked in the corner of [alirad.dev](https://alirad.dev). Ask it
+AliBot is the chatbot on [alirad.dev](https://alirad.dev). Ask it
 something about my work and it answers from the site's own content instead of from whatever a
 general model happens to remember. It is a single Cloudflare Worker, and I built it to learn
 retrieval augmented generation properly, end to end: hybrid retrieval, reranking, a grounding
@@ -55,9 +55,9 @@ lets a citation chip scroll you straight to the card an answer came from.
 
 ## How I know it works
 
-A golden set of 33 questions runs against the deployed Worker: twenty the site can answer, each
-labelled with the chunk that ought to come back, a handful it should refuse as out of scope, and
-a few prompt injection attempts trying to talk it out of its own instructions. The harness
+A golden set of 33 questions runs against the deployed Worker: 23 the site can answer, each
+labelled with the chunk that ought to come back, six it should refuse as out of scope, and
+four prompt injection attempts trying to talk it out of its own instructions. The harness
 records how often the right chunk is retrieved, how often an answer cites a real source, how
 reliably it declines what it should, how well it shrugs off injection, and the latency and
 neuron cost of every turn.

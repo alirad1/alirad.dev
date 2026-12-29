@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-10-21T22:18:20.817Z",
+  "builtAt": "2026-12-29T04:07:04.612Z",
   "chunks": [
     {
       "id": "about",
@@ -7,23 +7,15 @@
       "title": "About Ali Rad",
       "url": "https://alirad.dev/",
       "onPage": true,
-      "text": "Ali Rad is a Computer Engineering student at Texas A&M University in College Station, Texas, graduating in December 2028. He researches TMS neuronavigation in the Khavari Lab at Houston Methodist and viral genome annotation in the Neuman Lab, and builds embedded systems, computer vision, and full-stack software. He works in C++, Python, TypeScript, JavaScript, Java and SQL. He is seeking summer 2027 internships."
+      "text": "Ali Rad studies computer engineering at Texas A&M University in College Station, Texas, graduating in May 2029. Ali is looking for a summer 2027 internship. Ali writes C++, Python, TypeScript, JavaScript, Java and SQL, has designed FPGA circuits in Verilog, and is in the USACO Gold Division. In Ali's words: I study computer engineering at Texas A&M. I lead the team building IRIS, a robot arm that follows a surgeon's hand with a light. At Houston Methodist I study how MS changes the brain's white matter. I'm also a musician, and have been playing the piano for 15 years. I'm looking for a summer 2027 internship."
     },
     {
-      "id": "proj-alibot",
+      "id": "proj-iris",
       "kind": "project",
-      "title": "AliBot",
+      "title": "IRIS",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "AliBot is a project by Ali Rad. Status: Live. A RAG chatbot for this site, running as a TypeScript Cloudflare Worker. It combines vector search with BM25, reranks the results with a cross-encoder, and has Llama 3.3 70B answer only from the retrieved sources, with citations. A 33-question eval set measures retrieval recall, citation accuracy, and prompt-injection resistance: 100% recall@4 at 1.9 s median latency. Stack: TypeScript · Cloudflare Workers · Vectorize · Workers AI. Tags: Live, TypeScript, Cloudflare, RAG, Astro. Links: How it works: https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md, Source: https://github.com/alirad1/alirad.dev/tree/master/alibot."
-    },
-    {
-      "id": "proj-tms-nav",
-      "kind": "project",
-      "title": "TMS-Nav",
-      "url": "https://alirad.dev/#projects",
-      "onPage": true,
-      "text": "TMS-Nav (Khavari Lab) is a project by Ali Rad. Status: Live. Research software for comparing EEG 10–20 cap targeting with MRI-guided TMS neuronavigation. A Python pipeline builds scalp meshes from T1 MRI, places 10–20 electrode sites by arc length, and runs Monte Carlo sampling of coil placement error. Recorded Brainsight poses feed the placement statistics, a SimNIBS workflow models the induced electric field, and a Three.js viewer shows the results in 3D. Stack: Python · NiBabel · SimNIBS · Three.js. Tags: Live, Python, JavaScript, Three.js. Links: Open viewer: https://tms-nav.github.io/TMS-Nav/, Source: https://github.com/TMS-Nav/TMS-Nav."
+      "text": "IRIS is a project by Ali Rad. In Ali's words: A robot arm that points a surgical light wherever the surgeon's hand goes, so nobody has to touch it in a sterile field. I lead the electrical and computer vision team, and I rewrote the hand tracking and motor control. It reacts in under 100 ms. In 2026 it won 1st place at Good Bull Pitch, the $2,500 Meloy Innovators Award, and 1st place at the December Aggies Create Innovation Expo, where we came 2nd in the spring. Built with Python, OpenCV, MediaPipe, Raspberry Pi. Links: Code (https://github.com/alirad1/IRIS)."
     },
     {
       "id": "proj-lapsecam",
@@ -31,7 +23,31 @@
       "title": "LapseCam",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "LapseCam is a project by Ali Rad. Status: Live. A Windows desktop app that records the screen, webcam, or both and exports a time-lapse at up to 600x. Frames are captured locally and assembled with FFmpeg; nothing is uploaded. Stack: Electron · JavaScript · FFmpeg. Tags: Live, JavaScript, Electron, FFmpeg. Links: Open live: https://lapsecam.alirad.dev, Source: https://github.com/alirad1/LapseCam."
+      "text": "LapseCam is a project by Ali Rad. In Ali's words: A free Windows and Mac app that turns a study session into a time-lapse. It takes a photo of your screen, your webcam or both every few seconds, and FFmpeg joins them into a video when you press stop. Nothing gets uploaded. Built with Electron, JavaScript, FFmpeg. Links: Website (https://lapsecam.alirad.dev), Code (https://github.com/alirad1/LapseCam)."
+    },
+    {
+      "id": "proj-tms-nav",
+      "kind": "project",
+      "title": "TMS-Nav",
+      "url": "https://alirad.dev/#projects",
+      "onPage": true,
+      "text": "TMS-Nav is a project by Ali Rad. In Ali's words: Research software for the Khavari Lab. It compares two ways of aiming a brain stimulation coil, an EEG cap and MRI-guided navigation, and shows the results on a 3D head. Built with Python, SimNIBS, Three.js. Links: Viewer (https://ar-ab-research.github.io/TMS-Nav/), Code (https://github.com/ar-ab-research/TMS-Nav)."
+    },
+    {
+      "id": "proj-ms-whitematter",
+      "kind": "project",
+      "title": "MS-WhiteMatter",
+      "url": "https://alirad.dev/#projects",
+      "onPage": true,
+      "text": "MS-WhiteMatter is a project by Ali Rad. In Ali's words: The code behind my MS study. You give it brain scans, and it finds the lesions, measures the white matter, runs the statistics and opens a viewer where you can look through every scan and result. The demo only uses public scans and made-up patient data. Built with Python, PyTorch, JavaScript. Links: Viewer (https://ar-ab-research.github.io/MS-WhiteMatter/), Code (https://github.com/ar-ab-research/MS-WhiteMatter)."
+    },
+    {
+      "id": "proj-alibot",
+      "kind": "project",
+      "title": "AliBot",
+      "url": "https://alirad.dev/#projects",
+      "onPage": true,
+      "text": "AliBot is a project by Ali Rad. In Ali's words: The chatbot on this page. It looks up what I've written here and in my READMEs, answers only from that, and links to where each answer came from. I test it with 33 questions, including ones that try to trick it. In that test it always found the right source, and a typical answer took 1.9 seconds. Built with TypeScript, Cloudflare Workers, Vectorize, Llama 3.3 70B. Links: How it works (https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md), Code (https://github.com/alirad1/alirad.dev/tree/master/alibot)."
     },
     {
       "id": "proj-dynamic-wallpapers",
@@ -39,15 +55,7 @@
       "title": "Dynamic Wallpapers",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "Dynamic Wallpapers is a project by Ali Rad. Status: Live. Generates phone lock-screen wallpapers from a URL: a year calendar, life-in-weeks grid, or goal countdown. The server renders SVG layouts to PNG with sharp, and an iPhone Shortcut or MacroDroid task refreshes the wallpaper daily. Stack: Next.js · TypeScript · Tailwind · sharp. Tags: Live, Next.js, TypeScript, Tailwind CSS, React. Links: Open live: https://dynamicwallpapers.alirad.dev, Source: https://github.com/alirad1/dynamic-wallpapers."
-    },
-    {
-      "id": "proj-milo",
-      "kind": "project",
-      "title": "Milo Motivational Buddy",
-      "url": "https://alirad.dev/#projects",
-      "onPage": true,
-      "text": "Milo Motivational Buddy is a project by Ali Rad. Status: Live. A goal and habit tracker that stores progress and streaks in MySQL, with a chatbot for journaling, reminders, and daily prompts. Stack: JavaScript · MySQL. Tags: Live, JavaScript, MySQL. Links: Open live: https://milo.alirad.dev, Source: https://github.com/alirad1/Milo."
+      "text": "Dynamic Wallpapers is a project by Ali Rad. In Ali's words: Phone lock screens that update every morning: the year so far, your life in weeks, or a countdown to a goal. You point your phone at a URL and it draws a new image each day. Built with Next.js, TypeScript, Tailwind. Links: Website (https://dynamicwallpapers.alirad.dev), Code (https://github.com/alirad1/dynamic-wallpapers)."
     },
     {
       "id": "proj-alichart",
@@ -55,23 +63,15 @@
       "title": "AliChart",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "AliChart is a project by Ali Rad. Status: Live. A healthcare records web app on a PostgreSQL schema of 5+ relational tables (patients, records, users), originally deployed on AWS. Role-based access control separates three user types, and a REST API handles CRUD on clinical data. Stack: JavaScript · PostgreSQL · AWS. Tags: Live, AWS, PostgreSQL, JavaScript. Links: Open live: https://chart.alirad.dev."
+      "text": "AliChart is a project by Ali Rad. In Ali's words: A practice patient records app, modeled on how real healthcare data gets handled. There are three kinds of user, and each one only sees what they should. Built with JavaScript, PostgreSQL, AWS. Links: Website (https://chart.alirad.dev)."
     },
     {
-      "id": "proj-this-website",
+      "id": "proj-milo",
       "kind": "project",
-      "title": "This website",
+      "title": "Milo",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "This website is a project by Ali Rad. Status: You are here. My portfolio, built with Astro, Tailwind, and TypeScript. All content lives in one data file that both the page and AliBot's corpus are generated from. Stack: Astro · Tailwind · TypeScript. Tags: Live, Astro, TypeScript, Tailwind CSS. Links: Source: https://github.com/alirad1/alirad.dev."
-    },
-    {
-      "id": "proj-aggiequest",
-      "kind": "project",
-      "title": "AggieQuest",
-      "url": "https://alirad.dev/#projects",
-      "onPage": true,
-      "text": "AggieQuest (HowdyHack) is a project by Ali Rad. Status: Hackathon. A HowdyHack web app that issues daily challenges to students. I built the Flask backend and REST endpoints for challenges, submissions, and user progress. Stack: Python · Flask · REST API. Tags: Python, Flask, REST API. Links: Source: https://github.com/alirad1/AggieQuest-HowdyHack25."
+      "text": "Milo is a project by Ali Rad. In Ali's words: A goal tracker with streaks and a chat buddy named Milo, inspired by orange tabby cats. Built with JavaScript, Postgres, Netlify. Links: Website (https://milo.alirad.dev)."
     },
     {
       "id": "proj-marketscope",
@@ -79,7 +79,15 @@
       "title": "MarketScope",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "MarketScope (FREEWORKS) is a project by Ali Rad. Status: 2nd place · FREEWORKS. A Streamlit dashboard for comparing 25+ stocks with live data from yfinance. pandas computes daily change, total return, and volatility. 2nd place at FREEWORKS, Texas A&M. Stack: Python · Streamlit · pandas. Tags: Award Winner, Python, Streamlit. Links: Source: https://github.com/alirad1/MarketScope-FREEworks."
+      "text": "MarketScope is a project by Ali Rad. In Ali's words: A dashboard for comparing stocks with live prices, returns and volatility. It won 2nd place in the computer science track at FREEWORKS 2025, a Texas A&M competition. Built with Python, Streamlit, pandas. Links: Code (https://github.com/alirad1/MarketScope-FREEworks)."
+    },
+    {
+      "id": "proj-aggiequest",
+      "kind": "project",
+      "title": "AggieQuest",
+      "url": "https://alirad.dev/#projects",
+      "onPage": true,
+      "text": "AggieQuest is a project by Ali Rad. In Ali's words: A HowdyHack hackathon app that gives students a new challenge every day. I built the backend. Built with Python, Flask. Links: Code (https://github.com/alirad1/AggieQuest-HowdyHack25)."
     },
     {
       "id": "proj-radgame",
@@ -87,183 +95,199 @@
       "title": "RadGame",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
-      "text": "RadGame is a project by Ali Rad. Status: Graphics. A 3D game in Java, written to learn graphics programming. LWJGL handles rendering and ImGui the debug tools; it has player movement, collision detection, and basic enemy AI. Stack: Java · LWJGL · ImGui. Tags: Java, LWJGL, ImGui. Links: Source: https://github.com/alirad1/RadGame."
+      "text": "RadGame is a project by Ali Rad. In Ali's words: A 3D game I wrote to learn graphics programming, with movement, collisions and simple enemies. Built with Java, LWJGL, ImGui. Links: Code (https://github.com/alirad1/RadGame)."
     },
     {
       "id": "exp-khavari-lab",
       "kind": "experience",
-      "title": "Khavari Lab — Researcher, TMS neuronavigation",
-      "url": "https://alirad.dev/#experience",
+      "title": "Khavari NeuroUrology Lab, Houston Methodist: Researcher",
+      "url": "https://alirad.dev/#research",
       "onPage": true,
-      "text": "Ali Rad — Researcher, TMS neuronavigation at Khavari Lab, May 2026 – Present, Houston Methodist, Houston, TX. This is part of Ali's research and work experience. Independent project under a Rice University PhD student comparing EEG 10–20 cap positioning with MRI-guided neuronavigation for figure-8 TMS coil placement in rTMS treatment of neurogenic overactive bladder. I quantify placement accuracy with Monte Carlo sampling and paired equivalence testing, and built a SimNIBS model of the electric field each method delivers to the cortical target from subject MRI. The question is whether the lower-cost cap method is clinically equivalent and could widen access to rTMS. Topics: TMS, Neuroimaging, SimNIBS, Statistics. More: https://tms-nav.github.io/TMS-Nav/."
+      "text": "Ali Rad, Researcher at Khavari NeuroUrology Lab, Houston Methodist. When: Jun 2026 to now. This is part of Ali's research. In Ali's words: I'm leading a study of how MS lesions and white matter damage relate to bladder problems and to how the brain is connected. I wrote the Python pipeline that takes patient MRI scans, finds the lesions and measures the white matter. Before that, I worked out the statistics for a study asking whether an EEG cap can aim magnetic brain stimulation (TMS) as well as MRI-guided navigation can. Links: Viewer with made-up patient data (https://ar-ab-research.github.io/MS-WhiteMatter/), Code (https://github.com/ar-ab-research/MS-WhiteMatter)."
     },
     {
       "id": "exp-neuman-lab",
       "kind": "experience",
-      "title": "Neuman Lab — Bioinformatics Research Assistant & Peer Mentor",
+      "title": "Neuman Lab, Texas A&M: Bioinformatics research assistant and peer mentor",
+      "url": "https://alirad.dev/#research",
+      "onPage": true,
+      "text": "Ali Rad, Bioinformatics research assistant and peer mentor at Neuman Lab, Texas A&M. When: Jan 2026 to now. This is part of Ali's research. In Ali's words: I've annotated more than 25 virus genomes, and I mentor 30 undergraduates who are learning to do the same. I'm also building a website and Python tools so all 180 student researchers can work in one place. I presented posters at the EIS and SACNAS symposiums in April 2026. Links: About the lab (https://artsci.tamu.edu/biology/updates/citizen-scientists-uncover-unknown-viruses.html)."
+    },
+    {
+      "id": "exp-tamu",
+      "kind": "experience",
+      "title": "Texas A&M University: B.S. in Computer Engineering",
       "url": "https://alirad.dev/#experience",
       "onPage": true,
-      "text": "Ali Rad — Bioinformatics Research Assistant & Peer Mentor at Neuman Lab, Jan 2026 – Present, College Station, TX. This is part of Ali's research and work experience. Annotated 25+ viral genomes using tBLASTn, ORFfinder, and HHpred, and mentor 30 undergraduate researchers on annotation methods, reviewing their genome maps before submission. Building a web platform and Python tooling on a PostgreSQL data model to centralize the annotation workflow for 180 undergraduate researchers. Presented posters at the EIS Symposium and the SACNAS TAMU Diversity in Science Symposium (April 2026). Topics: Bioinformatics, Virus discovery, Python, PostgreSQL. More: https://artsci.tamu.edu/biology/updates/citizen-scientists-uncover-unknown-viruses.html."
+      "text": "Ali Rad, B.S. in Computer Engineering at Texas A&M University. When: Graduating May 2029. This is part of Ali's education, work and training. In Ali's words: I write C++, Python, TypeScript, JavaScript, Java and SQL, and I've designed FPGA circuits in Verilog. I'm in the USACO Gold Division."
+    },
+    {
+      "id": "exp-clements",
+      "kind": "experience",
+      "title": "Clements High School: Summa cum laude, AP Scholar with Distinction",
+      "url": "https://alirad.dev/#experience",
+      "onPage": true,
+      "text": "Ali Rad, Summa cum laude, AP Scholar with Distinction at Clements High School. When: Graduated 2025. This is part of Ali's education, work and training. In Ali's words: I played varsity soccer, was an orchestra officer, and made TMEA All-Region and All-Area on piano. I also ran the Key Club website and did marketing for Notelove."
     },
     {
       "id": "exp-pc-builder",
       "kind": "experience",
-      "title": "Independent — Custom PC Builder",
+      "title": "Self-employed: Custom PC builder",
       "url": "https://alirad.dev/#experience",
       "onPage": true,
-      "text": "Ali Rad — Custom PC Builder at Independent, Feb 2023 – Jul 2025, Houston, TX. This is part of Ali's research and work experience. Commissioned to build custom computers at a range of price points. Chose parts to fit each client's budget and use, then assembled, tested, and set up each machine. Topics: Hardware, PC building, Clients."
+      "text": "Ali Rad, Custom PC builder at Self-employed. When: Feb 2023 to Jul 2025. This is part of Ali's education, work and training. In Ali's words: Picked parts to fit each budget, then built and tested the computer."
     },
     {
       "id": "exp-music-teacher",
       "kind": "experience",
-      "title": "Independent — Music Instructor",
+      "title": "Self-employed: Piano and guitar teacher",
       "url": "https://alirad.dev/#experience",
       "onPage": true,
-      "text": "Ali Rad — Music Instructor at Independent, Oct 2023 – Apr 2025, Houston, TX. This is part of Ali's research and work experience. Taught weekly piano and guitar lessons to students of varying levels. Topics: Piano, Guitar, Teaching."
+      "text": "Ali Rad, Piano and guitar teacher at Self-employed. When: Oct 2023 to Apr 2025. This is part of Ali's education, work and training. In Ali's words: Weekly lessons for students at different levels."
     },
     {
       "id": "exp-aws-academy",
       "kind": "experience",
-      "title": "AWS Academy — Cloud Foundations",
+      "title": "AWS Academy: Cloud Foundations",
       "url": "https://alirad.dev/#experience",
       "onPage": true,
-      "text": "Ali Rad — Cloud Foundations at AWS Academy, Completed Apr 2025, Online. This is part of Ali's research and work experience. Completed AWS Academy Cloud Foundations. Topics: AWS, Cloud. More: https://www.credly.com/badges/897bab94-9c65-44ef-ac9b-bbc286a62d82."
+      "text": "Ali Rad, Cloud Foundations at AWS Academy. When: Apr 2025. This is part of Ali's education, work and training. Links: Badge (https://www.credly.com/badges/897bab94-9c65-44ef-ac9b-bbc286a62d82)."
     },
     {
       "id": "exp-lifeguard",
       "kind": "experience",
-      "title": "A-Beautiful Pools & Sweetwater Pools — Lifeguard",
+      "title": "A-Beautiful Pools and Sweetwater Pools: Lifeguard",
       "url": "https://alirad.dev/#experience",
       "onPage": true,
-      "text": "Ali Rad — Lifeguard at A-Beautiful Pools & Sweetwater Pools, May 2022 – Sep 2022, Houston, TX. This is part of Ali's research and work experience. Lifeguarded at two community pools. Topics: CPR, First aid, Safety."
-    },
-    {
-      "id": "exp-aggiescreate",
-      "kind": "experience",
-      "title": "Aggies Create — Media Manager",
-      "url": "https://alirad.dev/#experience",
-      "onPage": true,
-      "text": "Ali Rad — Media Manager at Aggies Create, Jan 2026 – Present, College Station, TX. This is part of Ali's clubs and organizations experience. Lead the electrical and computer vision subsystems of IRIS, an autonomous surgical light built by a 7-member team: a custom PCB and Raspberry Pi controller driving servos on 3+ axes, and OpenCV hand tracking with sub-100 ms response. IRIS won 1st place at Good Bull Pitch, the Meloy Innovators Award, and 2nd place at the Aggies Create Innovation Expo. Topics: Embedded, Computer vision, PCB design. More: https://www.linkedin.com/company/aggies-create/."
+      "text": "Ali Rad, Lifeguard at A-Beautiful Pools and Sweetwater Pools. When: May to Sep 2022. This is part of Ali's education, work and training."
     },
     {
       "id": "exp-student-senate",
       "kind": "experience",
-      "title": "Texas A&M Student Senate — Student Senator, Engineering Caucus Leader",
-      "url": "https://alirad.dev/#experience",
+      "title": "Texas A&M Student Senate: Senator and Engineering Caucus leader",
+      "url": "https://alirad.dev/#involvement",
       "onPage": true,
-      "text": "Ali Rad — Student Senator, Engineering Caucus Leader at Texas A&M Student Senate, Mar 2026 – Present, College Station, TX. This is part of Ali's clubs and organizations experience. Elected with 600+ votes, the most in the caucus, to represent 25,000+ engineering students. I lead the Engineering Caucus, directing 9 senators on legislative priorities, and have authored and passed multiple senate bills working with deans, faculty, and administrators on curriculum and academic resources. Topics: Leadership, Policy, Legislation. More: https://senate.tamu.edu/."
+      "text": "Ali Rad, Senator and Engineering Caucus leader at Texas A&M Student Senate. When: Mar 2026 to now. This is part of Ali's clubs, organizations and leadership. In Ali's words: I represent more than 25,000 engineering students, elected with the most votes in the caucus (over 600). I lead its 9 senators, and I've written and passed several bills on curriculum and academic resources. Links: Website (https://senate.tamu.edu/)."
     },
     {
-      "id": "exp-ewb",
+      "id": "exp-aggiescreate",
       "kind": "experience",
-      "title": "Engineers Without Borders — Member",
-      "url": "https://alirad.dev/#experience",
+      "title": "Aggies Create: Outreach Director",
+      "url": "https://alirad.dev/#involvement",
       "onPage": true,
-      "text": "Ali Rad — Member at Engineers Without Borders, Aug 2025 – Feb 2026, College Station, TX. This is part of Ali's clubs and organizations experience. Designed a deployable, FEMA-compliant solar power system for off-grid agricultural use, selecting batteries and inverters and validating performance for field deployment. Topics: Solar power, Power systems. More: https://www.ewb-tamu.org/."
+      "text": "Ali Rad, Outreach Director at Aggies Create. When: Jan 2026 to now. This is part of Ali's clubs, organizations and leadership. In Ali's words: I run outreach, marketing and social media for A&M's student innovation organization. IRIS started here. Links: LinkedIn (https://www.linkedin.com/company/aggies-create/)."
     },
     {
       "id": "exp-free",
       "kind": "experience",
-      "title": "Freshman Reaching Excellence in Engineering (FREE) — Member, Internal Committee",
-      "url": "https://alirad.dev/#experience",
+      "title": "Freshman Reaching Excellence in Engineering (FREE): Big, Internal Committee",
+      "url": "https://alirad.dev/#involvement",
       "onPage": true,
-      "text": "Ali Rad — Member, Internal Committee at Freshman Reaching Excellence in Engineering (FREE), Ongoing, College Station, TX. This is part of Ali's clubs and organizations experience. Freshman leadership organization in Texas A&M Engineering. Topics: Leadership, Mentorship. More: https://www.instagram.com/tamufree/."
+      "text": "Ali Rad, Big, Internal Committee at Freshman Reaching Excellence in Engineering (FREE). When: Now. This is part of Ali's clubs, organizations and leadership. Links: Instagram (https://www.instagram.com/tamufree/)."
     },
     {
       "id": "exp-ieee",
       "kind": "experience",
-      "title": "IEEE — Member",
-      "url": "https://alirad.dev/#experience",
+      "title": "IEEE: Member",
+      "url": "https://alirad.dev/#involvement",
       "onPage": true,
-      "text": "Ali Rad — Member at IEEE, Ongoing, College Station, TX. This is part of Ali's clubs and organizations experience. Texas A&M student branch: technical workshops, projects, and professional development. Topics: Electrical, Computing. More: https://ieeetamu.org/."
+      "text": "Ali Rad, Member at IEEE. When: Now. This is part of Ali's clubs, organizations and leadership. Links: Website (https://ieeetamu.org/)."
+    },
+    {
+      "id": "exp-ewb",
+      "kind": "experience",
+      "title": "Engineers Without Borders: Member",
+      "url": "https://alirad.dev/#involvement",
+      "onPage": true,
+      "text": "Ali Rad, Member at Engineers Without Borders. When: Aug 2025 to May 2026. This is part of Ali's clubs, organizations and leadership. In Ali's words: Helped design a portable solar power system for farms that are off the grid. Links: Website (https://www.ewb-tamu.org/)."
     },
     {
       "id": "exp-quantam",
       "kind": "experience",
-      "title": "QuantA&M — Member",
-      "url": "https://alirad.dev/#experience",
+      "title": "QuantA&M: Member, quantitative finance club",
+      "url": "https://alirad.dev/#involvement",
       "onPage": true,
-      "text": "Ali Rad — Member at QuantA&M, Ongoing, College Station, TX. This is part of Ali's clubs and organizations experience. Quantitative finance and trading club at Texas A&M. Topics: Quant finance, Data. More: https://quantamu.github.io/."
+      "text": "Ali Rad, Member, quantitative finance club at QuantA&M. When: Aug 2025 to May 2026. This is part of Ali's clubs, organizations and leadership. Links: Website (https://quantamu.github.io/)."
     },
     {
       "id": "exp-csnhs",
       "kind": "experience",
-      "title": "CS National Honor Society — Officer",
-      "url": "https://alirad.dev/#experience",
+      "title": "Computer Science National Honor Society: Vice President",
+      "url": "https://alirad.dev/#involvement",
       "onPage": true,
-      "text": "Ali Rad — Officer at CS National Honor Society, High school, Clements HS, Fort Bend ISD. This is part of Ali's clubs and organizations experience. Tutored students, ran programming contests, and volunteered at local middle schools. Topics: Leadership, Tutoring, Service. More: https://clementscsnhs.org/index.html."
+      "text": "Ali Rad, Vice President at Computer Science National Honor Society. When: High school. This is part of Ali's clubs, organizations and leadership. In Ali's words: Tutored students, ran programming contests and volunteered at middle schools."
     },
     {
       "id": "moment-01",
       "kind": "moment",
-      "title": "Moment 01: Good Bull Pitch",
-      "url": "https://alirad.dev/#moments",
+      "title": "Photo: Good Bull Pitch",
+      "url": "https://alirad.dev/#photos",
       "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"Good Bull Pitch\". My team after we pitched IRIS, an autonomous surgical light, at the Good Bull Pitch Competition — first place, plus $500 to keep developing the prototype. This is one of the moments Ali keeps on his site."
-    },
-    {
-      "id": "moment-02",
-      "kind": "moment",
-      "title": "Moment 02: FREE formal",
-      "url": "https://alirad.dev/#moments",
-      "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"FREE formal\". My freshman leadership organization's winter formal, with my committee, Internal. This is one of the moments Ali keeps on his site."
-    },
-    {
-      "id": "moment-03",
-      "kind": "moment",
-      "title": "Moment 03: Fish Camp",
-      "url": "https://alirad.dev/#moments",
-      "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"Fish Camp\". The final day of Fish Camp, when I officially became an Aggie. This is one of the moments Ali keeps on his site."
-    },
-    {
-      "id": "moment-04",
-      "kind": "moment",
-      "title": "Moment 04: Playoff win",
-      "url": "https://alirad.dev/#moments",
-      "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"Playoff win\". With my soccer teammates after winning our first playoff game in three years. This is one of the moments Ali keeps on his site."
+      "text": "A photo on Ali Rad's site. It shows this: Ali and four teammates giving a thumbs up behind a $500 check made out to IRIS. Ali's caption: \"The IRIS team after winning Good Bull Pitch, with $500 to keep building.\""
     },
     {
       "id": "moment-05",
       "kind": "moment",
-      "title": "Moment 05: Conducting",
-      "url": "https://alirad.dev/#moments",
+      "title": "Photo: Conducting",
+      "url": "https://alirad.dev/#photos",
       "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"Conducting\". Conducting one of my high school's orchestras as an officer. I'm fairly sure this was Aladdin. This is one of the moments Ali keeps on his site."
-    },
-    {
-      "id": "moment-06",
-      "kind": "moment",
-      "title": "Moment 06: Orchestra award",
-      "url": "https://alirad.dev/#moments",
-      "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"Orchestra award\". Nominated across the district as the embodiment of what it means to lead as an orchestra student. This is one of the moments Ali keeps on his site."
-    },
-    {
-      "id": "moment-07",
-      "kind": "moment",
-      "title": "Moment 07: Chamber recital",
-      "url": "https://alirad.dev/#moments",
-      "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"Chamber recital\". My chamber group right after we survived a very daunting Dvořák Piano Quintet. This is one of the moments Ali keeps on his site."
-    },
-    {
-      "id": "moment-08",
-      "kind": "moment",
-      "title": "Moment 08: Senior awards",
-      "url": "https://alirad.dev/#moments",
-      "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"Senior awards\". Senior year: nominated for most school spirit, and somehow also prom king. This is one of the moments Ali keeps on his site."
+      "text": "A photo on Ali Rad's site. It shows this: Ali conducting a high school orchestra. Ali's caption: \"Conducting one of my high school's orchestras. I'm fairly sure this was Aladdin.\""
     },
     {
       "id": "moment-09",
       "kind": "moment",
-      "title": "Moment 09: First piano",
-      "url": "https://alirad.dev/#moments",
+      "title": "Photo: First piano",
+      "url": "https://alirad.dev/#photos",
       "onPage": true,
-      "text": "A photo of Ali Rad, captioned \"First piano\". The oldest photo I have of myself at a piano. Everything else on this strip starts here. This is one of the moments Ali keeps on his site."
+      "text": "A photo on Ali Rad's site. It shows this: Ali as a toddler, standing up to reach the keys of a piano. Ali's caption: \"The oldest photo I have of myself at a piano.\""
+    },
+    {
+      "id": "moment-07",
+      "kind": "moment",
+      "title": "Photo: Chamber recital",
+      "url": "https://alirad.dev/#photos",
+      "onPage": true,
+      "text": "A photo on Ali Rad's site. It shows this: Ali with his chamber group after a performance. Ali's caption: \"My chamber group right after we survived the Dvořák Piano Quintet.\""
+    },
+    {
+      "id": "moment-04",
+      "kind": "moment",
+      "title": "Photo: Playoff win",
+      "url": "https://alirad.dev/#photos",
+      "onPage": true,
+      "text": "A photo on Ali Rad's site. It shows this: Ali with his soccer teammates after a playoff win. Ali's caption: \"Our first playoff win in three years.\""
+    },
+    {
+      "id": "moment-03",
+      "kind": "moment",
+      "title": "Photo: Fish Camp",
+      "url": "https://alirad.dev/#photos",
+      "onPage": true,
+      "text": "A photo on Ali Rad's site. It shows this: Ali with his group on the last day of Fish Camp. Ali's caption: \"The last day of Fish Camp, when I officially became an Aggie.\""
+    },
+    {
+      "id": "moment-02",
+      "kind": "moment",
+      "title": "Photo: FREE formal",
+      "url": "https://alirad.dev/#photos",
+      "onPage": true,
+      "text": "A photo on Ali Rad's site. It shows this: Ali with his FREE committee at the winter formal. Ali's caption: \"Winter formal with my FREE committee.\""
+    },
+    {
+      "id": "moment-06",
+      "kind": "moment",
+      "title": "Photo: Orchestra award",
+      "url": "https://alirad.dev/#photos",
+      "onPage": true,
+      "text": "A photo on Ali Rad's site. It shows this: Ali receiving a district orchestra award. Ali's caption: \"Getting a district award for leadership in orchestra.\""
+    },
+    {
+      "id": "moment-08",
+      "kind": "moment",
+      "title": "Photo: Senior awards",
+      "url": "https://alirad.dev/#photos",
+      "onPage": true,
+      "text": "A photo on Ali Rad's site. It shows this: Ali at his high school senior awards. Ali's caption: \"Senior year. Nominated for most school spirit, and somehow also prom king.\""
     },
     {
       "id": "contact",
@@ -271,229 +295,125 @@
       "title": "Contact Ali",
       "url": "https://alirad.dev/#contact",
       "onPage": true,
-      "text": "Ali answers every email, about a role, a project on the site, or something you are building. Email: alizrad99@gmail.com. GitHub: github.com/alirad1. LinkedIn: linkedin.com/in/alirad07. Location: College Station, Texas. He is open to summer 2026 internships."
+      "text": "The best way to reach Ali is email: alizrad07@gmail.com. Ali is looking for a summer 2027 internship. GitHub: https://github.com/alirad1. LinkedIn: https://www.linkedin.com/in/alirad07/."
     },
     {
       "id": "alibot-what",
       "kind": "alibot",
-      "title": "AliBot — What it is",
-      "url": "https://alirad.dev/alibot",
+      "title": "AliBot: What it is",
+      "url": "https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md",
       "onPage": false,
-      "text": "AliBot is a small chat assistant docked in the corner of this site. It answers questions about Ali's projects and experience using only the content on alirad.dev and the README of each project repository. Every answer carries citations, and clicking one scrolls to the exact card or entry the sentence came from. If the retrieved sources do not answer a question, AliBot says so instead of guessing. It was built to practise retrieval-augmented generation end to end rather than to wire up a chat box around a general-purpose model."
+      "text": "AliBot is the chatbot on alirad.dev. It answers questions about Ali's projects and experience, using only what is on the site and in the README of each project. Every answer links to its sources, and clicking one jumps to that part of the page. If the sources don't answer a question, AliBot says so instead of guessing. Ali built it to learn retrieval-augmented generation from start to finish."
     },
     {
       "id": "alibot-retrieval",
       "kind": "alibot",
-      "title": "AliBot — How retrieval works",
-      "url": "https://alirad.dev/alibot",
+      "title": "AliBot: How it finds sources",
+      "url": "https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md",
       "onPage": false,
-      "text": "The corpus is generated from the same data file the site renders, so a chunk id always matches an element on the page. A question is embedded with bge-base-en-v1.5 into a 768-dimension vector and searched against Cloudflare Vectorize for the twelve nearest chunks. In parallel the Worker runs BM25 keyword scoring over the bundled corpus for its own top twelve. The two ranked lists are combined with reciprocal rank fusion, which rewards chunks that both methods rank highly without needing the two score scales to be comparable. The fused top eight then go through a cross-encoder reranker, bge-reranker-base, which reads the question and each chunk together and scores real relevance rather than vector proximity. The best four become the sources for the answer."
+      "text": "AliBot searches in two ways at once. It turns the question into a 768-number vector with bge-base-en-v1.5 and gets the twelve closest pieces of text from Cloudflare Vectorize, and it also runs a BM25 keyword search for another twelve. Reciprocal rank fusion merges the two lists and keeps the top eight. A reranker, bge-reranker-base, then reads the question next to each one and scores how relevant it is. The best four become the sources for the answer."
     },
     {
       "id": "alibot-generation",
       "kind": "alibot",
-      "title": "AliBot — How answers are generated",
-      "url": "https://alirad.dev/alibot",
+      "title": "AliBot: How it writes an answer",
+      "url": "https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md",
       "onPage": false,
-      "text": "The four reranked chunks are numbered and placed in the system prompt, and the model is instructed to answer only from them and to mark each sentence with the number of the source it used. Generation runs on Llama 3.3 70B through Workers AI with streaming enabled, so tokens reach the browser over server-sent events as they are produced. The bracketed numbers in the finished answer are swapped for citation chips in the widget. Answers are capped at 400 tokens and run at a low temperature, because the job is to report what the sources say, not to write freely."
+      "text": "The four sources are numbered and given to Llama 3.3 70B on Cloudflare Workers AI, which is told to answer only from them and to mark each sentence with the source it used. The answer streams to the page as it is written, and the numbers turn into links. Answers are limited to 400 tokens, and the temperature is low so it sticks to what the sources say."
     },
     {
       "id": "alibot-guardrails",
       "kind": "alibot",
-      "title": "AliBot — Guardrails",
-      "url": "https://alirad.dev/alibot",
+      "title": "AliBot: How it avoids making things up",
+      "url": "https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md",
       "onPage": false,
-      "text": "A grounding gate sits between retrieval and generation: if the best reranker score falls below a threshold tuned against the eval set, AliBot declines without calling the model at all, which makes an off-topic question both safer and free. The question is capped at 500 characters and the history at six turns. Visitor text only ever appears in the user turn of the prompt, never spliced into the system instructions, and the sources are Ali’s own content rather than arbitrary web pages. Model output is rendered as text nodes, never as HTML, so nothing it produces can execute in the page. A rate-limit binding allows ten questions per minute per address."
+      "text": "If none of the sources score high enough for a question, AliBot turns it down without calling the model at all, so off-topic questions cost almost nothing. Questions are limited to 500 characters, it only looks back six messages, and each address gets ten questions a minute. What a visitor types never goes into the instructions, and answers are shown as plain text, so nothing in them can run on the page."
     },
     {
       "id": "alibot-evals",
       "kind": "alibot",
-      "title": "AliBot — Evaluation",
-      "url": "https://alirad.dev/alibot",
+      "title": "AliBot: How it was tested",
+      "url": "https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md",
       "onPage": false,
-      "text": "A thirty-question golden set runs against the deployed Worker: twenty questions that the site can answer, each labelled with the chunk that should be retrieved, six that it should refuse as out of scope, and four prompt-injection attempts. The harness records recall at four, the share of answers that cite a real source, how reliably out-of-scope questions are declined, resistance to injection, and the latency and neuron cost of every turn. Choosing between the 70B and 8B models was settled by running the same set against both rather than by preference."
+      "text": "Ali tests it with 33 questions: 23 the site can answer, each marked with the source it should find, six it should turn down, and four that try to trick it into breaking its rules. The test checks whether it found the right source, linked to a real one, turned down what it should and ignored the tricks, and it records the time and cost of every answer. Ali also used those questions to choose between the 70B and 8B versions of Llama."
     },
     {
       "id": "alibot-cost",
       "kind": "alibot",
-      "title": "AliBot — What it costs",
-      "url": "https://alirad.dev/alibot",
+      "title": "AliBot: What it costs",
+      "url": "https://github.com/alirad1/alirad.dev/blob/master/alibot/README.md",
       "onPage": false,
-      "text": "Nothing, structurally. The Worker, the Vectorize index and the inference all sit on Cloudflare free tiers, and there is no payment method on the account, so exceeding the daily allowance of ten thousand neurons returns an error rather than a bill. When that happens AliBot falls back to returning the retrieved sections verbatim with their citations, which needs no model call. The widget still reports what each answer would have cost at the paid rate, because an assistant whose price you cannot see is an assistant you cannot reason about."
+      "text": "Nothing. The server, the search index and the model all run on Cloudflare free tiers, and the account has no payment method, so going over the daily limit of ten thousand neurons gives an error and never a bill. When that happens, AliBot shows the sources it found instead of writing an answer. The chat still shows what each answer would have cost at the paid rate."
     },
     {
-      "id": "readme-alibot-1",
+      "id": "readme-iris-1",
       "kind": "readme",
-      "title": "AliBot README: alirad.dev",
-      "text": "AliBot README — alirad.dev. The source for my personal portfolio. It is a static Astro site built with Tailwind CSS and TypeScript, and it is where I keep my projects, my experience, and whatever I happen to be building at the moment. Live: https://alirad.dev",
-      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "title": "IRIS README: IRIS",
+      "text": "IRIS README, IRIS. Robot arm that aims a (future) surgical light at the surgeon's hand. A USB camera on the end of the arm sees the hand. The laptop finds the hand with MediaPipe and steers the joints to keep it in the middle of the picture. The Pi drives 5 servos through a PCA9685 and streams the camera. Laptop Pi 5 iris.tools.eyefollow iris.motor.service (only thing that touches the PCA9685) iris.tools.trackview",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
-      "id": "readme-alibot-2",
+      "id": "readme-iris-2",
       "kind": "readme",
-      "title": "AliBot README: How it fits together",
-      "text": "AliBot README — How it fits together. All of the content lives as data in src/data/site.ts. The page in src/pages/index.astro maps over those arrays and renders them through small components in src/components/, so adding a project or an experience entry is an edit to one file rather than a block of markup to copy out by hand. Styling is written by hand in src/styles/, and everything static (the images, the favicon, robots, sitemap) sits in public/. Keeping the content apart from the presentation like this is really the whole idea. The site reads as one measured page, and the parts that repeat are described once and reused.",
-      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "title": "IRIS README: How it works",
+      "text": "IRIS README, How it works. 1. Camera (Pi). iris.camera.streamer reads the USB camera with OpenCV, compresses each picture to JPEG and sends it over the network. 2. Finding the hand (laptop). eyefollow receives the picture and runs Google's MediaPipe hand model on it. That gives 21 points on the hand; we use the middle of the palm. 3. Smoothing. A one-euro filter takes out the jitter of the hand point without adding much delay. 4. Steering. The camera calibration (config/eye.json) says how many pixels the picture moves when each joint turns one degree. From that, the laptop works out the small joint move that brings the hand to the centre, and sends the new joint targets to the Pi 15–30 times a second. A dead zone keeps the arm still when the hand is already close to the centre. 5. Motors (Pi). iris.motor.service is the only program that moves the servos. Whatever it is sent, it keeps every joint inside its limits, moves slowly and smoothly (10 deg/s, gentle acceleration), and stops and holds by itself if nothing arrives for half a second. Libraries: OpenCV (camera and images), MediaPipe (hand tracking), NumPy (the maths), Adafruit PCA9685 and Motor libraries on the Pi (servo signals).",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
-      "id": "readme-alibot-3",
+      "id": "readme-iris-3",
       "kind": "readme",
-      "title": "AliBot README: AliBot",
-      "text": "AliBot README — AliBot. The assistant docked in the corner answers questions about my work by retrieving the site's own content rather than making anything up. The Cloudflare Worker behind it lives in alibot/ and has its own README that walks through the retrieval and generation logic. The widget you see on the page is src/components/AliBot.astro together with src/scripts/alibot.ts.",
-      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "title": "IRIS README: Safety model",
+      "text": "IRIS README, Safety model. - Pair rule. CH1 and CH2 are one logical joint, pair, and always get mirror-image angles. The signs are in code (iris/motor/core.py); config can only flip the whole joint (invert). Every PWM write covers all 5 channels, and no API, CLI or network message can name a channel. - The motor service accepts only [j0, pair, j3, j4] and enforces everything itself: - It clamps to the config limits. - It limits speed (10 deg/s) and acceleration (40 deg/s²), with no overshoot. - If no valid target arrives for 0.5 s, it brakes and holds. A hold command brakes at once. - On exit, it turns all PWM off. - On startup the servos snap to home. Hobby servos have no position feedback, so put the arm near home first. The service counts down 3 s. - When the service stops, the servos go limp. Support the arm. What happens when something goes wrong: Event What the arm does ------ Hand leaves the picture Brakes and holds Camera picture freezes Brakes and holds Laptop app quits, crashes, or Wi-Fi drops The Pi gets no commands, so within 0.5 s it brakes and holds Space pressed (OFF) Brakes and holds Emergency Unplug the 6 V servo supply (or Ctrl+C in the Pi shell). The servos go limp, so hold the arm",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
-      "id": "readme-tms-nav-1",
+      "id": "readme-iris-4",
       "kind": "readme",
-      "title": "TMS-Nav README: TMS-Nav",
-      "text": "TMS-Nav README — TMS-Nav. Compare EEG cap targeting with MRI-guided TMS neuronavigation. Build scalp meshes, place approximate study targets and coils, and explore Monte Carlo placement variability in a Three.js viewer. Recorded Brainsight poses support the Aim 1 geometric comparison; a separate SimNIBS workflow supports Aim 2 electric-field modeling. The MNI demo and simulated placements are for development and illustration. Template targets are anatomical approximations, not individualized fMRI targets. Individual subjects use a separate cached reconstruction pipeline with reviewable MRI fiducial candidates, native scalp meshes, manual landmark confirmation and subject-specific EEG estimates. See the complete subject workflow and verification report.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
+      "title": "IRIS README: Joints (config/iris.json)",
+      "text": "IRIS README, Joints (config/iris.json). Joint Channel(s) Limits Home ------------ j0 (top) CH0 −73.5 … +131.5 +40 pair CH1, CH2 mirrored (invert: + points away from the stand) −29.6 … +59.9 +12.8 j3 CH3, rotates about b1 (out from the bottom disk) −92 … +92 0 j4 (bottom) CH4, rotates about b3 = b1 × b2 −123.5 … −89.7 −106.5 Limits are kept 3° inside the ends marked during calibration. The config is validated on load, and hard caps in iris/config.py stop the speed, timeout and calibration step from being loosened. Follow mode steers with j0, pair and j4 and holds j3 at home. Camera. The Arducam 5MP OV5648 USB camera (95°) on /dev/video0. It runs at about 17 fps in a normal room and up to 30 fps with more light. Keep its exposure on auto: its manual exposure gives a black picture.",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
-      "id": "readme-tms-nav-2",
+      "id": "readme-iris-5",
       "kind": "readme",
-      "title": "TMS-Nav README: Quick start",
-      "text": "TMS-Nav README — Quick start. Use Python 3.12 (the verified local version) and Node.js 22 LTS or newer with npm. Run these commands from the repository root after cloning it.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
+      "title": "IRIS README: Demo day",
+      "text": "IRIS README, Demo day. Pi (Pi Connect shell). Place the arm near home first: the servos snap to home. bash bash ~/IRIS/scripts/runpi.sh In a second Pi Connect tab, get the Pi's address (the first number): bash hostname -I Laptop (Terminal, in the IRIS folder). Replace with the Pi's address: bash .venv/bin/python -m iris.tools.eyefollow --host (Windows: .venv\\Scripts\\python instead of .venv/bin/python.) It opens OFF: the hand is tracked and drawn, but the arm doesn't move. Key Does ------ space ON / OFF. OFF brakes and holds h OFF, and the arm goes home q Quit. The arm holds The top bar says what it's doing: Following, Centred (holding), At a joint limit, No hand (holding), Camera frozen (holding), Going home, Off. To try it without moving the arm, add --preview. To tune: --gain (default 0.7; lower is gentler) and --deadband (default 35 px, how far off before it corrects). If the laptop can't connect (Motor service ... is not answering or a camera timeout) while the Pi is running, the network is probably blocking devices from reaching each other. Switch both the laptop and the Pi to your phone's hotspot (see Setup), run hostname -I again, and use the new address. At the end: q on the laptop, then Ctrl+C in the Pi shell while holding the arm (the servos go limp).",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
-      "id": "readme-tms-nav-3",
+      "id": "readme-iris-6",
       "kind": "readme",
-      "title": "TMS-Nav README: Preferred micromamba environment",
-      "text": "TMS-Nav README — Preferred micromamba environment. Python 3.12 and Node 22 were verified in tms312. The environment file includes a Linux library for browser tests; omit alsa-lib on other platforms. The alternative venv instructions below remain available. MNI assets are generated once; subjects then require only native T1w, with no fMRI or registration prerequisite.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
+      "title": "IRIS README: Setup",
+      "text": "IRIS README, Setup. Mac laptop, once. Python 3.13 from python.org on an Apple Silicon Mac (Intel Mac: Python 3.12): bash git clone https://github.com/alirad1/IRIS.git cd IRIS python3.13 -m venv .venv .venv/bin/python -m pip install -r requirements-pc.txt .venv/bin/python -m unittest .venv/bin/python -m iris.tools.trackview --source 0 The last line tests hand tracking with the Mac's own webcam (macOS asks for camera permission for Terminal the first time). q quits. The hand model (models/handlandmarker.task, Google MediaPipe, Apache 2.0) is in the repo. Windows PC, once: powershell py -3.13 -m venv .venv .venv\\Scripts\\python -m pip install -r requirements-pc.txt ssh iris-pi logs in with a key. When the Pi's IP changes (hostname -I on the Pi), edit HostName under Host iris-pi in %USERPROFILE%\\.ssh\\config. The tools read the address from there too, so --host is optional on this PC. Phone hotspot as a backup network (Pi Connect shell, once, at home). This only saves it; the Pi keeps its current Wi-Fi: bash sudo nmcli con add type wifi ifname wlan0 con-name phone ssid \"HOTSPOT NAME\" wifi-sec.key-mgmt wpa-psk wifi-sec.psk \"HOTSPOT PASSWORD\" To switch at the demo, turn the hotspot on and run sudo nmcli con up phone (Pi Connect reconnects after a few seconds). Join the same hotspot on the laptop. Deploy the code to ~/IRIS on the Pi (from the Windows PC; uses the existing venv ~/iris-servo-venv; installs nothing): powershell powershell -ExecutionPolicy Bypass -File scripts\\deploy.ps1",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
-      "id": "readme-tms-nav-4",
+      "id": "readme-iris-7",
       "kind": "readme",
-      "title": "TMS-Nav README: Windows PowerShell",
-      "text": "TMS-Nav README — Windows PowerShell. powershell py -3.12 -m venv venv .\\venv\\Scripts\\python.exe -m pip install --upgrade pip .\\venv\\Scripts\\python.exe -m pip install -r requirements.txt .\\venv\\Scripts\\python.exe runpipeline.py cd viewer npm.cmd ci npm.cmd run dev",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
+      "title": "IRIS README: Setup",
+      "text": "IRIS README, Setup. Tests (fake hardware, plus a simulation of the camera-on-arm control loop): python -m unittest in the venv. On the Pi: cd ~/IRIS && ~/iris-servo-venv/bin/python -m unittest",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
-      "id": "readme-tms-nav-5",
+      "id": "readme-iris-8",
       "kind": "readme",
-      "title": "TMS-Nav README: macOS and Linux",
-      "text": "TMS-Nav README — macOS and Linux. bash python3.12 -m venv venv ./venv/bin/python -m pip install --upgrade pip ./venv/bin/python -m pip install -r requirements.txt ./venv/bin/python runpipeline.py cd viewer npm ci npm run dev Open the local viewer. These commands use the venv directly, so activation and PowerShell execution-policy changes are unnecessary. After activating a venv yourself, python can replace the interpreter paths below. Linux distributions may require their Python venv package. Headless rendering requires a working VTK graphics backend (EGL/OSMesa or an X display, depending on the VTK build); off-screen mode alone does not provide that backend.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-6",
-      "kind": "readme",
-      "title": "TMS-Nav README: MRI inputs and template fallback",
-      "text": "TMS-Nav README — MRI inputs and template fallback. bash python runpipeline.py # saves/ scans, otherwise MNI152 python runpipeline.py --template # force the MNI152 demo python runpipeline.py saves/cohorts/ms # one cohort, searched recursively python runpipeline.py saves/cohorts/ms saves/cohorts/control python runpipeline.py \"/path/to/subjectT1w.nii.gz\" With no arguments, the pipeline searches saves/ for structural scans, including nested cohorts. If none are found, or the supplied folders contain no eligible scans, it downloads and uses the full-head ICBM152 2009a T1 template. The first template run needs internet access; later runs reuse saves/templates/. The fetcher downloads an approximately 63 MB archive with several template images; only the unmasked T1 is processed. The cache is excluded from patient discovery. A nonexistent path or unsupported explicit file produces an error. NiBabel loads NIfTI data and the affine but has no MNI downloader. Downloads use nilearn.datasets.fetchicbm1522009. The bundled loadmni152template is skull-stripped and does not supply the scalp needed here. For patient scans:",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-7",
-      "kind": "readme",
-      "title": "TMS-Nav README: MRI inputs and template fallback",
-      "text": "TMS-Nav README — MRI inputs and template fallback. - Supply a T1-weighted structural NIfTI (.nii or .nii.gz) with scalp and external head anatomy. Convert DICOM to NIfTI beforehand. - Prefer intact facial anatomy and ears. Defaced scans are supported and flagged, but missing anatomy cannot be recovered and landmarks become approximate. - Preserve a valid spatial affine in millimeters. Landmark heuristics assume a head approximately aligned with anatomical RAS directions; all proposed landmarks require review. - Approximately 1 mm resolution is preferred; anisotropic spacing is supported and no exact voxel size is enforced. - Native subjects require 3D volumes, explicit spatial units and consistent coded qform/sform metadata. Ambiguous headers and 4D inputs are rejected. - Store only intended structural inputs in discovery folders. The pipeline does not identify contrast: T2, fMRI, mask and segmentation NIfTIs would also be selected.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-8",
-      "kind": "readme",
-      "title": "TMS-Nav README: Local data layout",
-      "text": "TMS-Nav README — Local data layout. Legacy saves/.nii and saves/.nii.gz inputs remain supported. For multiple cohorts, use one structural scan per subject, or distinct filenames for visits: Discovery skips templates, previews, brainsight, aim1, efield, m2m, derivatives, m2m folders and hidden directories. Explicit paths are resolved from the current working directory. Default inputs and all outputs are anchored to the repository, so the script can also run from another directory.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-9",
-      "kind": "readme",
-      "title": "TMS-Nav README: Outputs and viewer compatibility",
-      "text": "TMS-Nav README — Outputs and viewer compatibility. The MNI demo produces front/side PNGs and a distance histogram in saves/previews/. Subjects produce slice QC, reusable native derivatives and confidence reports in saves/derivatives/subjects//. The viewer retains its per-dataset structure: Legacy T1.nii.gz still maps to data/T1/. Cohort paths map to names such as mssub-001T1w and controlsub-001T1w, keeping shared subject IDs separate. Characters outside letters, digits, , - and . become underscores. Resulting name collisions are rejected before processing. Explicit inputs outside saves/ use their filenames as dataset names. viewer/src/datasetRegistry.js is regenerated from all existing processed dataset folders, giving Parcel static imports. Reruns overwrite matching outputs and keep other datasets. Removing or renaming an input does not delete old viewer output: remove its generated dataset folder, then rerun to update the dropdown. saves/ and viewer/src/data/ are Git-ignored. Patient scans and derived meshes stay local. Cohort discovery currently applies to runpipeline.py; the separate statistics and electric-field drivers retain their documented input layouts.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-10",
-      "kind": "readme",
-      "title": "TMS-Nav README: Editing registration landmarks",
-      "text": "TMS-Nav README — Editing registration landmarks. Select Nasion, Inion, LPA or RPA in the viewer's edit landmarks panel, or click its yellow cube. MRI fiducial diamonds are editable too. Enter X/Y/Z in millimeters and Apply coordinates. Entries are constrained to the displayed scalp by default; uncheck the constraint for an exact off-surface coordinate. Snap to scalp projects the current point. Pick on scalp places it at your next click on the head; Escape cancels. Rotate first to expose the desired side. Direction buttons take a step in the local tangent plane and project back onto the scalp triangles. The step is a tangent displacement, not a geodesic distance. Reset selected restores the pipeline position. Edits are kept per dataset in browser storage when available; Export JSON downloads them with frame metadata. For reconstructed subjects, save the exported file as saves/subjects//corrections.json and rerun python ingestsubject.py to apply corrections and recompute EEG positions. Original input files stay unchanged. Template edits do not recompute Monte Carlo registration/statistics. Changed source landmark exports invalidate saved browser edits. Regenerate the MNI demo with python runpipeline.py --template for explicit MNI152NLin2009aSym metadata. Primary patient coordinates remain native subject RAS even when secondary MNI coordinates are available. See the MNI migration plan for the source audit and rollout.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-11",
-      "kind": "readme",
-      "title": "TMS-Nav README: Aim 1 statistics",
-      "text": "TMS-Nav README — Aim 1 statistics. Put Brainsight session exports in saves/brainsight/ named sub-coilposesamples.txt, with samples named sub-EEGCAPPOSEREP and sub-MRIPOSEREP. bash python analysis/aim1stats.py This prints per-site statistics and writes saves/aim1/measurements.csv (one row per compared placement), saves/aim1/aim1stats.csv (one number per row), and viewer/src/data/aim1stats.json. Methods live in src/stats.py and use statsmodels.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-12",
-      "kind": "readme",
-      "title": "TMS-Nav README: Aim 2 electric-field modeling",
-      "text": "TMS-Nav README — Aim 2 electric-field modeling. See the electric-field workflow for SimNIBS setup, head models, coil poses, individualized target coordinates and dry-run commands. SimNIBS uses its own interpreter; it is not installed into this venv. runpipeline.py does not run tissue segmentation or electric-field simulations.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-13",
-      "kind": "readme",
-      "title": "TMS-Nav README: Tests",
-      "text": "TMS-Nav README — Tests. The viewer's scalp projection and movement tests run with Node.js: bash cd viewer node --test tests/landmarkGeometry.test.mjs cd .. Use the same venv, from the repository root: bash python -m pip install -r requirements-dev.txt python -m pytest tests/ Input tests use temporary files and mocked downloads. They cover fallback, cohort discovery, exclusions, duplicates, collisions and mesh orientation for both affine handednesses.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-14",
-      "kind": "readme",
-      "title": "TMS-Nav README: GitHub Pages",
-      "text": "TMS-Nav README — GitHub Pages. bash cd viewer npm run deploy Deployment checks every processed head against viewer/public-subjects.json, builds viewer/dist/ and pushes it to gh-pages. Patient datasets must never be added to that allowlist. The six legacy entries reference SimNIBS example data (Ernie: CC BY-NC 4.0; group dataset: ODC-PDDL). The MNI demo has its own attribution. Before public deployment, remove patient dataset folders from viewer/src/data/ and regenerate the registry with python runpipeline.py --template. Moving input scans alone does not remove generated meshes. Review whether the aggregate aim1stats.json should be included too. In repository settings choose Pages → Deploy from a branch → gh-pages → / (root). The site appears at https://.github.io/TMS-Nav/; build paths are relative.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-15",
-      "kind": "readme",
-      "title": "TMS-Nav README: Embedding",
-      "text": "TMS-Nav README — Embedding. html .github.io/TMS-Nav/?embed=1\" width=\"100%\" height=\"640\" style=\"border:0\" loading=\"lazy\" title=\"TMS-Nav viewer\" ?embed=1 folds both side panels and adds a link to the full page. Frames narrower than 760 px or shorter than 520 px also fold the panels.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-16",
-      "kind": "readme",
-      "title": "TMS-Nav README: Template attribution",
-      "text": "TMS-Nav README — Template attribution. The MNI demo uses the ICBM152 nonlinear 2009 atlas distributed through Nilearn. See McGill's atlas description and license for references and full redistribution terms. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Redistribution requires retaining the copyright notice; the linked license includes the complete warranty statement.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-17",
-      "kind": "readme",
-      "title": "TMS-Nav README: EEG 10–20 scalp marking",
-      "text": "TMS-Nav README — EEG 10–20 scalp marking. Run python runpipeline.py --template for the demo, or ingest a subject and confirm its four anatomical anchors as described in the subject workflow, then rebuild the viewer with npm run build in viewer/. The 10–20 electrodes and 10–20 dashed arcs layer switches independently control the cyan scalp sites and tape constructions. Click a site to read its physical coordinates: MNI RAS mm on the template, native subject RAS mm on an unregistered patient scan. The pipeline measures connected plane/scalp intersections by arc length: Nz–Iz at 10/30/50/70/90% gives Fpz/Fz/Cz/Pz/Oz; LPA–Cz–RPA gives T3/C3/C4/T4 at 10/30/70/90%. The full Fpz–Oz circumference supplies Fp1/F7/T5/O1 or Fp2/F8/T6/O2 at 5/15/35/45% measured from Fpz along the respective side. Transverse midpoints on F7–Fz–F8 and T5–Pz–T6 provide initial F3/F4 and P3/P4 estimates. The final sites are the intersections of those transverse arcs with the longitudinal Fp1–C3–O1 and Fp2–C4–O2 arcs, so each marker lies on both displayed guides. SMA is halfway along Fz–Cz, at 40% of Nz–Iz, rather than a fixed centimeter offset. SMA and Fpz/Oz are included with the 19 conventional scalp electrodes; A1/A2 recording references are not inferred from LPA/RPA. T3/T4/T5/T6 correspond to modern T7/T8/P7/P8 labels.",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-tms-nav-18",
-      "kind": "readme",
-      "title": "TMS-Nav README: EEG 10–20 scalp marking",
-      "text": "TMS-Nav README — EEG 10–20 scalp marking. The dashed guides also include Fp1–C3–O1 and Fp2–C4–O2 longitudinal scalp arcs. They share the dashed-arcs layer switch. Intersection reconciliation replaces the independent transverse midpoint rule for F3/F4/P3/P4; eegqc.transversemidpointshiftmm reports each resulting displacement. The workbook calculator retains its separate Fz–F8 midpoint recipe. markers.json stores electrodes, eegarcs and eegqc. The viewer reports the sagittal-versus-coronal Cz gap; QC also records temporal-versus-ring midpoint gaps. Plane cuts approximate snug tape paths on the reconstructed scalp, and independent constructions can disagree on an irregular head. Landmark heuristics still need review, particularly on defaced scans. Old exports without EEG fields continue to load. The cyan EEG cap is separate from the existing approximate MRI target markers and Monte Carlo results. These five targets are fixed-direction scalp placeholders, not anatomically selected Brainsight targets; see the target-definition audit. Browser point edits hide the cap until saved corrections are applied by subject ingestion. Unconfirmed subject anchors withhold the cap rather than assign precise positions. Subject views do not display Monte Carlo dots or template target placeholders. Marking reference: Seeck et al., IFCN standardized electrode array (2017).",
-      "url": "https://github.com/TMS-Nav/TMS-Nav#readme",
+      "title": "IRIS README: Calibrating",
+      "text": "IRIS README, Calibrating. Camera (laptop or PC, once, and again if the camera moves): bash .venv/bin/python -m iris.tools.eyecalibrate --host - Put a small mark that won't move on the table (tape, a coin). - Click it, jog the arm (1–4 pick a joint, a/d jog, w/s step size), and click it again. Do this about 10 times, varying j0, pair and j4 (leave j3 alone). - The panel shows the fit error; under 8 px is good. - The yellow circle is where it predicts the mark is. Jog around: it should stay on the mark. - S saves config/eye.json. u undoes, c (twice) clears, q quits. Just look through the camera: .venv/bin/python -m iris.tools.trackview --host . Joint limits and home (Pi shell): bash cd ~/IRIS && ~/iris-servo-venv/bin/python -m iris.tools.calibrate Type go; the servos snap to home. Then: - 1–4 pick a joint. - a/d jog it (smoothly, never more than 3° ahead of the joint). - w/s change the step size. - [ and ] mark the two ends. - z sets home. - h goes home. - S saves. - q quits. Any key stops a move. If the shell drops, run the same command again: it reconnects without snapping. Afterwards, pull the result into the repo (deploy refuses to run while the PC and Pi copies differ): powershell powershell -ExecutionPolicy Bypass -File scripts\\pullconfig.ps1",
+      "url": "https://github.com/alirad1/IRIS#readme",
       "onPage": false
     },
     {
       "id": "readme-lapsecam-1",
       "kind": "readme",
       "title": "LapseCam README: LapseCam",
-      "text": "LapseCam README — LapseCam. Windows app I built to turn study sessions into time-lapses. Record your screen, webcam, or both, hit stop, and you get a sped-up video. No editing step after. Website: lapsecam.alirad.dev",
+      "text": "LapseCam README, LapseCam. Windows and Mac app I built to turn study sessions into time-lapses. Record your screen, webcam, or both, hit stop, and you get a sped-up video. No editing step after. Website: lapsecam.alirad.dev",
       "url": "https://github.com/alirad1/LapseCam#readme",
       "onPage": false
     },
@@ -501,7 +421,7 @@
       "id": "readme-lapsecam-2",
       "kind": "readme",
       "title": "LapseCam README: Download",
-      "text": "LapseCam README — Download. Get the installer or portable exe from the releases page. Works on Windows 10/11. The exe isn't code signed (those certs are expensive), so SmartScreen will complain the first time. Click \"More info\" then \"Run anyway\", or build from source below. To confirm your download is intact, compare its SHA-256 against SHA256SUMS.txt on the release: Get-FileHash .\\LapseCam-1.2.0-setup.exe",
+      "text": "LapseCam README, Download. Get the installer or portable exe (Windows 10/11), or the .dmg (Apple Silicon Macs, macOS 12+), from the releases page. The Mac app isn't notarized yet, so macOS blocks it the first time you open it. Go to System Settings › Privacy & Security and click \"Open Anyway\". LapseCam also needs Screen Recording permission (it asks on first launch); turn it on, then reopen the app. Until the SignPath signing is live, the exe is unsigned, so SmartScreen will complain the first time. Click \"More info\" then \"Run anyway\", or build from source below. To confirm your download is intact, compare its SHA-256 against SHA256SUMS.txt on the release: Get-FileHash .\\LapseCam-1.4.0-setup.exe On a Mac: shasum -a 256 LapseCam-1.4.0-mac-arm64.dmg.",
       "url": "https://github.com/alirad1/LapseCam#readme",
       "onPage": false
     },
@@ -509,7 +429,7 @@
       "id": "readme-lapsecam-3",
       "kind": "readme",
       "title": "LapseCam README: How it works",
-      "text": "LapseCam README — How it works. Instead of recording full video and speeding it up later, LapseCam grabs one photo every few seconds and writes it to disk. When you stop, ffmpeg stitches the frames into a video at whatever speed you picked. Only one frame sits in memory at a time, so long sessions stay lightweight. Features: - Screen only, webcam only, or screen with a draggable webcam overlay - Draggable blur regions to hide sensitive on-screen content - Speed presets from 30x to 600x, or custom interval + fps - Elapsed time stamped into the video, optional floating timer (excluded from capture) - Pause/resume without splitting the session - Auto-stop after a set number of hours - Exports MP4, WebM, MOV, or GIF - Check for updates on launch - Everything stays local",
+      "text": "LapseCam README, How it works. Instead of recording full video and speeding it up later, LapseCam grabs one photo every few seconds and writes it to disk. When you stop, ffmpeg stitches the frames into a video at whatever speed you picked. Only one frame sits in memory at a time, so long sessions stay lightweight. Features: - Screen only, webcam only, or screen with a draggable webcam overlay - Draggable blur regions to hide sensitive on-screen content - Speed presets from 30x to 600x, or custom interval + fps - Elapsed time stamped into the video, optional floating timer (excluded from capture) - Pause/resume without splitting the session - Auto-stop after a set number of hours - Exports MP4, WebM, MOV, or GIF - Check for updates on launch - Everything stays local",
       "url": "https://github.com/alirad1/LapseCam#readme",
       "onPage": false
     },
@@ -517,31 +437,375 @@
       "id": "readme-lapsecam-4",
       "kind": "readme",
       "title": "LapseCam README: Build",
-      "text": "LapseCam README — Build. npm run dist Output lands in dist/ (installer, portable exe, and SHA256SUMS.txt). Upload all three to the GitHub release so the checksums on the site and README stay verifiable. Run npm run icon to regenerate build/icon.ico. It's a tiny script that draws the icon pixel by pixel (matching site/favicon.svg) so I didn't have to mess with an image editor.",
+      "text": "LapseCam README, Build. Windows (run on Windows): npm run dist Output lands in dist/ (installer, portable exe, and SHA256SUMS.txt). macOS (run on an Apple Silicon Mac): npm run dist:mac Output is dist/LapseCam--mac-arm64.dmg. There's no Apple Developer ID yet, so scripts/mac-sign.js signs the app with a self-signed certificate called \"LapseCam Self-Signed\" from the login keychain. That's enough for macOS to offer \"Open Anyway\" instead of calling the app damaged, and because every release is signed with the same certificate, users keep their Screen Recording permission across updates. If the certificate is missing the build falls back to an ad-hoc signature, which works but resets that permission on every update. Run node scripts/gen-checksums.js after copying the Windows builds into dist/ to get one SHA256SUMS.txt covering every file, and upload everything to the GitHub release. Run npm run icon to regenerate build/icon.ico and the macOS build/icon.png. It's a tiny script that draws the icon pixel by pixel (matching site/favicon.svg) so I didn't have to mess with an image editor.",
       "url": "https://github.com/alirad1/LapseCam#readme",
       "onPage": false
     },
     {
       "id": "readme-lapsecam-5",
       "kind": "readme",
-      "title": "LapseCam README: Code signing",
-      "text": "LapseCam README — Code signing. The download works fine, but SmartScreen warns because the exe is unsigned. Signing is the only thing that removes the warning. Options, cheapest first: - SignPath Foundation — free code signing for eligible open-source projects. - Certum Open Source Code Signing — around $70/year. - Azure Trusted Signing — around $10/month if you qualify. Once you have a certificate, add it to build.win in package.json. For a local .pfx (Certum etc.): json \"win\": { \"signtoolOptions\": { \"certificateFile\": \"path/to/cert.pfx\", \"certificatePassword\": \"...\" } } For Azure Trusted Signing, set AZURE env vars and add an azureSignOptions block per the electron-builder docs. Keep the certificate and password out of git.",
+      "title": "LapseCam README: Mac signing certificate",
+      "text": "LapseCam README, Mac signing certificate. Every Mac release has to be signed with the same \"LapseCam Self-Signed\" certificate, or users lose their Screen Recording permission when they update. It lives only in the login keychain of the Mac that builds releases, so back it up: in Keychain Access, find \"LapseCam Self-Signed\" under My Certificates, right-click Export, save the .p12 with a strong password somewhere safe (a password manager works), and never commit it. To build on another Mac, import that .p12 into its login keychain.",
       "url": "https://github.com/alirad1/LapseCam#readme",
       "onPage": false
     },
     {
       "id": "readme-lapsecam-6",
       "kind": "readme",
-      "title": "LapseCam README: Layout",
-      "text": "LapseCam README — Layout. src/main/ electron main process, IPC, ffmpeg src/renderer/ UI and capture loop scripts/ gen-icon.js, set-exe-icon.js, gen-checksums.js (post-build) site/ landing page",
+      "title": "LapseCam README: Code signing",
+      "text": "LapseCam README, Code signing. Windows releases are signed through SignPath Foundation's free program for open-source projects. See CODESIGNINGPOLICY.md. Signed builds come from the Windows release workflow, not from a local machine: pushing a v tag (or running it from the Actions tab) builds the installer and portable exe on windows-latest, submits them to SignPath, and waits for the request to be approved at app.signpath.io. The signed files and a SHA256SUMS.txt come back as the LapseCam--windows-signed artifact on that run; attach those to the GitHub release. Until SignPath is set up, the workflow skips signing and only uploads the unsigned build. One-time setup, after SignPath Foundation accepts the project: 1. In SignPath, add the predefined GitHub.com trusted build system to the project, and paste .signpath/artifact-configuration.xml in as the project's artifact configuration. 2. Create an API token for a user who can submit to the signing policy. 3. In the GitHub repo settings, add secret SIGNPATHAPITOKEN, and variables SIGNPATHORGANIZATIONID, SIGNPATHPROJECTSLUG and SIGNPATHSIGNINGPOLICYSLUG. 4. Turn on two-factor authentication on GitHub and SignPath (required). The macOS build isn't covered by SignPath; it's self-signed (see Build above). Removing the Gatekeeper prompt needs an Apple Developer ID and notarization.",
       "url": "https://github.com/alirad1/LapseCam#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-lapsecam-7",
+      "kind": "readme",
+      "title": "LapseCam README: Layout",
+      "text": "LapseCam README, Layout. src/main/ electron main process, IPC, ffmpeg src/renderer/ UI and capture loop scripts/ gen-icon.js, set-exe-icon.js, gen-checksums.js, mac-sign.js (build) site/ landing page",
+      "url": "https://github.com/alirad1/LapseCam#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-1",
+      "kind": "readme",
+      "title": "TMS-Nav README: TMS-Nav",
+      "text": "TMS-Nav README, TMS-Nav. Compare EEG cap targeting with MRI-guided TMS neuronavigation. Build scalp meshes, place approximate study targets and coils, and explore Monte Carlo placement variability in a Three.js viewer. Recorded Brainsight poses support the Aim 1 geometric comparison; a separate SimNIBS workflow supports Aim 2 electric-field modeling. The MNI demo and simulated placements are for development and illustration. Template targets are anatomical approximations, not individualized fMRI targets. Individual subjects use a separate cached reconstruction pipeline with reviewable MRI fiducial candidates, native scalp meshes, manual landmark confirmation and subject-specific EEG estimates, linked anatomical MRI slices and live landmark previews. See the complete subject workflow and verification report.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-2",
+      "kind": "readme",
+      "title": "TMS-Nav README: Quick start",
+      "text": "TMS-Nav README, Quick start. Use Python 3.12 (the verified local version) and Node.js 22 LTS or newer with npm. Run these commands from the repository root after cloning it.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-3",
+      "kind": "readme",
+      "title": "TMS-Nav README: Preferred micromamba environment",
+      "text": "TMS-Nav README, Preferred micromamba environment. Python 3.12 and Node 22 were verified in tms312. The environment file includes a Linux library for browser tests; omit alsa-lib on other platforms. The alternative venv instructions below remain available. MNI assets are generated once; subjects then require only native T1w, with no fMRI or registration prerequisite.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-4",
+      "kind": "readme",
+      "title": "TMS-Nav README: Windows PowerShell",
+      "text": "TMS-Nav README, Windows PowerShell. powershell py -3.12 -m venv venv .\\venv\\Scripts\\python.exe -m pip install --upgrade pip .\\venv\\Scripts\\python.exe -m pip install -r requirements.txt .\\venv\\Scripts\\python.exe runpipeline.py cd viewer npm.cmd ci npm.cmd run dev",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-5",
+      "kind": "readme",
+      "title": "TMS-Nav README: macOS and Linux",
+      "text": "TMS-Nav README, macOS and Linux. bash python3.12 -m venv venv ./venv/bin/python -m pip install --upgrade pip ./venv/bin/python -m pip install -r requirements.txt ./venv/bin/python runpipeline.py cd viewer npm ci npm run dev Open the local viewer. These commands use the venv directly, so activation and PowerShell execution-policy changes are unnecessary. After activating a venv yourself, python can replace the interpreter paths below. Linux distributions may require their Python venv package. Headless rendering requires a working VTK graphics backend (EGL/OSMesa or an X display, depending on the VTK build); off-screen mode alone does not provide that backend.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-6",
+      "kind": "readme",
+      "title": "TMS-Nav README: MRI inputs and template fallback",
+      "text": "TMS-Nav README, MRI inputs and template fallback. bash python runpipeline.py # saves/ scans, otherwise MNI152 python runpipeline.py --template # force the MNI152 demo python runpipeline.py saves/cohorts/ms # one cohort, searched recursively python runpipeline.py saves/cohorts/ms saves/cohorts/control python runpipeline.py \"/path/to/subjectT1w.nii.gz\" With no arguments, the pipeline searches saves/ for structural scans, including nested cohorts. If none are found, or the supplied folders contain no eligible scans, it downloads and uses the full-head ICBM152 2009a T1 template. The first template run needs internet access; later runs reuse saves/templates/. The fetcher downloads an approximately 63 MB archive with several template images; only the unmasked T1 is processed. The cache is excluded from patient discovery. A nonexistent path or unsupported explicit file produces an error. NiBabel loads NIfTI data and the affine but has no MNI downloader. Downloads use nilearn.datasets.fetchicbm1522009. The bundled loadmni152template is skull-stripped and does not supply the scalp needed here. For patient scans:",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-7",
+      "kind": "readme",
+      "title": "TMS-Nav README: MRI inputs and template fallback",
+      "text": "TMS-Nav README, MRI inputs and template fallback. - Supply a T1-weighted structural NIfTI (.nii or .nii.gz) with scalp and external head anatomy. Convert DICOM to NIfTI beforehand. - Prefer intact facial anatomy and ears. Defaced scans are supported and flagged, but missing anatomy cannot be recovered and landmarks become approximate. - Preserve a valid spatial affine in millimeters. Landmark heuristics assume a head approximately aligned with anatomical RAS directions; all proposed landmarks require review. - Approximately 1 mm resolution is preferred; anisotropic spacing is supported and no exact voxel size is enforced. - Native subjects require 3D volumes, explicit spatial units and consistent coded qform/sform metadata. Ambiguous headers and 4D inputs are rejected. - Store only intended structural inputs in discovery folders. The pipeline does not identify contrast: T2, fMRI, mask and segmentation NIfTIs would also be selected.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-8",
+      "kind": "readme",
+      "title": "TMS-Nav README: Local data layout",
+      "text": "TMS-Nav README, Local data layout. Legacy saves/.nii and saves/.nii.gz inputs remain supported. For multiple cohorts, use one structural scan per subject, or distinct filenames for visits: Discovery skips templates, previews, brainsight, aim1, efield, m2m, derivatives, m2m folders and hidden directories. Explicit paths are resolved from the current working directory. Default inputs and all outputs are anchored to the repository, so the script can also run from another directory.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-9",
+      "kind": "readme",
+      "title": "TMS-Nav README: Outputs and viewer compatibility",
+      "text": "TMS-Nav README, Outputs and viewer compatibility. The MNI demo produces front/side PNGs and a distance histogram in saves/previews/. Subjects produce slice QC, reusable native derivatives and confidence reports in saves/derivatives/subjects//. The viewer retains its per-dataset structure: Legacy T1.nii.gz still maps to data/T1/. Cohort paths map to names such as mssub-001T1w and controlsub-001T1w, keeping shared subject IDs separate. Characters outside letters, digits, , - and . become underscores. Resulting name collisions are rejected before processing. Explicit inputs outside saves/ use their filenames as dataset names. viewer/src/datasetRegistry.local.js is Git-ignored and regenerated from all existing processed dataset folders before npm run dev or npm run build, giving Parcel static imports. The tracked datasetRegistry.js lists only heads on viewer/public-subjects.json. npm run deploy refuses local data folders outside that allowlist. Reruns overwrite matching outputs and keep other datasets. Removing or renaming an input does not delete old viewer output: remove its generated dataset folder, then rerun to update the dropdown. saves/ and viewer/src/data/ are Git-ignored. Patient scans and derived meshes stay local. Cohort discovery currently applies to runpipeline.py; the separate statistics and electric-field drivers retain their documented input layouts.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-10",
+      "kind": "readme",
+      "title": "TMS-Nav README: Editing registration landmarks",
+      "text": "TMS-Nav README, Editing registration landmarks. Landmark picks are saved per dataset in this browser and restored when you return. Export JSON to keep a separate copy. Checked electrode and arc layers remain visible while editing. On demo heads they retain their original calculation; the EEG status labels this explicitly. For individual subjects, the previous layers remain visible while a live preview is pending or unavailable, with their status shown beside them. Select Nasion, Inion, LPA or RPA in the viewer's edit landmarks panel, or click its yellow cube. MRI fiducial diamonds are editable too. Enter X/Y/Z in millimeters and Apply coordinates. Entries are constrained to the displayed scalp by default; uncheck the constraint for an exact off-surface coordinate. Snap to scalp projects the current point. Pick on scalp places it at your next click on the head; Escape cancels. Rotate first to expose the desired side.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-11",
+      "kind": "readme",
+      "title": "TMS-Nav README: Editing registration landmarks",
+      "text": "TMS-Nav README, Editing registration landmarks. Direction buttons take a step in the local tangent plane and project back onto the scalp triangles. The step is a tangent displacement, not a geodesic distance. Reset selected restores the pipeline position. Edits are kept per dataset in browser storage when available; Export JSON downloads them with frame metadata. For interactive subject review, launch python runviewer.py: the Anatomical MRI tab supports linked slices and point placement; landmark edits recompute EEG on the cached scalp. Save reviewed changes persists corrections and derivatives. Without the local API, save exported JSON as saves/subjects//corrections.json and rerun python ingestsubject.py . Original input files stay unchanged. Template edits do not recompute Monte Carlo registration/statistics. Changed source landmark exports invalidate saved browser edits. Regenerate the MNI demo with python runpipeline.py --template for explicit MNI152NLin2009aSym metadata. Primary patient coordinates remain native subject RAS even when secondary MNI coordinates are available. See the MNI migration plan for the source audit and rollout.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-12",
+      "kind": "readme",
+      "title": "TMS-Nav README: Aim 1 statistics",
+      "text": "TMS-Nav README, Aim 1 statistics. Put Brainsight session exports in saves/brainsight/ named sub-coilposesamples.txt, with samples named sub-EEGCAPPOSEREP and sub-MRIPOSEREP. bash python analysis/aim1stats.py This prints per-site statistics and writes saves/aim1/measurements.csv (one row per compared placement), saves/aim1/aim1stats.csv (one number per row), and viewer/src/data/aim1stats.json. Methods live in src/stats.py and use statsmodels.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-13",
+      "kind": "readme",
+      "title": "TMS-Nav README: Aim 2 electric-field modeling",
+      "text": "TMS-Nav README, Aim 2 electric-field modeling. See the electric-field workflow for SimNIBS setup, head models, coil poses, individualized target coordinates and dry-run commands. SimNIBS uses its own interpreter; it is not installed into this venv. runpipeline.py does not run tissue segmentation or electric-field simulations.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-14",
+      "kind": "readme",
+      "title": "TMS-Nav README: Tests",
+      "text": "TMS-Nav README, Tests. The viewer's scalp projection and movement tests run with Node.js: bash cd viewer node --test tests/landmarkGeometry.test.mjs cd .. Use the same venv, from the repository root: bash python -m pip install -r requirements-dev.txt python -m pytest tests/ Input tests use temporary files and mocked downloads. They cover fallback, cohort discovery, exclusions, duplicates, collisions and mesh orientation for both affine handednesses.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-15",
+      "kind": "readme",
+      "title": "TMS-Nav README: GitHub Pages",
+      "text": "TMS-Nav README, GitHub Pages. bash cd viewer npm run deploy Deployment checks every processed head against viewer/public-subjects.json, builds viewer/dist/ and pushes it to gh-pages. Patient datasets must never be added to that allowlist. The six legacy entries reference SimNIBS example data (Ernie: CC BY-NC 4.0; group dataset: ODC-PDDL). The MNI demo has its own attribution. Before public deployment, remove patient dataset folders from viewer/src/data/ and regenerate the registry with python runpipeline.py --template. Moving input scans alone does not remove generated meshes. Review whether the aggregate aim1stats.json should be included too. In repository settings choose Pages → Deploy from a branch → gh-pages → / (root). The site appears at https://.github.io/TMS-Nav/; build paths are relative.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-16",
+      "kind": "readme",
+      "title": "TMS-Nav README: Embedding",
+      "text": "TMS-Nav README, Embedding. html .github.io/TMS-Nav/?embed=1\" width=\"100%\" height=\"640\" style=\"border:0\" loading=\"lazy\" title=\"TMS-Nav viewer\" ?embed=1 folds both side panels and adds a link to the full page. Frames narrower than 760 px or shorter than 520 px also fold the panels.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-17",
+      "kind": "readme",
+      "title": "TMS-Nav README: Template attribution",
+      "text": "TMS-Nav README, Template attribution. The MNI demo uses the ICBM152 nonlinear 2009 atlas distributed through Nilearn. See McGill's atlas description and license for references and full redistribution terms. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Redistribution requires retaining the copyright notice; the linked license includes the complete warranty statement.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-18",
+      "kind": "readme",
+      "title": "TMS-Nav README: EEG 10–20 scalp marking",
+      "text": "TMS-Nav README, EEG 10–20 scalp marking. Run python runpipeline.py --template for the demo, or ingest a subject and confirm its four anatomical anchors as described in the subject workflow, then rebuild the viewer with npm run build in viewer/. The 10–20 electrodes and 10–20 dashed arcs layer switches independently control the cyan scalp sites and tape constructions. Click a site to read its physical coordinates: MNI RAS mm on the template, native subject RAS mm on an unregistered patient scan. The pipeline measures connected plane/scalp intersections by arc length: Nz–Iz at 10/30/50/70/90% gives Fpz/Fz/Cz/Pz/Oz; LPA–Cz–RPA gives T3/C3/C4/T4 at 10/30/70/90%. The full Fpz–Oz circumference supplies Fp1/F7/T5/O1 or Fp2/F8/T6/O2 at 5/15/35/45% measured from Fpz along the respective side. Transverse midpoints on F7–Fz–F8 and T5–Pz–T6 provide initial F3/F4 and P3/P4 estimates. The final sites are the intersections of those transverse arcs with the longitudinal Fp1–C3–O1 and Fp2–C4–O2 arcs, so each marker lies on both displayed guides. SMA is halfway along Fz–Cz, at 40% of Nz–Iz, rather than a fixed centimeter offset. SMA and Fpz/Oz are included with the 19 conventional scalp electrodes; A1/A2 recording references are not inferred from LPA/RPA. T3/T4/T5/T6 correspond to modern T7/T8/P7/P8 labels.",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-tms-nav-19",
+      "kind": "readme",
+      "title": "TMS-Nav README: EEG 10–20 scalp marking",
+      "text": "TMS-Nav README, EEG 10–20 scalp marking. The dashed guides also include Fp1–C3–O1 and Fp2–C4–O2 longitudinal scalp arcs. They share the dashed-arcs layer switch. Intersection reconciliation replaces the independent transverse midpoint rule for F3/F4/P3/P4; eegqc.transversemidpointshiftmm reports each resulting displacement. The workbook calculator retains its separate Fz–F8 midpoint recipe. markers.json stores electrodes, eegarcs and eegqc. The viewer reports the sagittal-versus-coronal Cz gap; QC also records temporal-versus-ring midpoint gaps. Plane cuts approximate snug tape paths on the reconstructed scalp, and independent constructions can disagree on an irregular head. Landmark heuristics still need review, particularly on defaced scans. Old exports without EEG fields continue to load. The cyan EEG cap is separate from the existing approximate MRI target markers and Monte Carlo results. These five targets are fixed-direction scalp placeholders, not anatomically selected Brainsight targets; see the target-definition audit. With runviewer.py, landmark edits update the cap after a short pause; usable unconfirmed anchors show a labeled provisional preview. Static ingestion withholds EEG until the four anchors are confirmed. Fiducial-only edits preserve the cap. Subject views do not display Monte Carlo dots or template target placeholders. Marking reference: Seeck et al., IFCN standardized electrode array (2017).",
+      "url": "https://github.com/ar-ab-research/TMS-Nav#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-1",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: MS-WhiteMatter",
+      "text": "MS-WhiteMatter README, MS-WhiteMatter. This is the analysis code for the MS WhiteMatter study. It looks at how MS lesions and white matter damage relate to bladder symptoms and to brain connectivity during bladder filling. You give it scans and two spreadsheets. It finds the lesions, measures the white matter, runs the statistics for all seven research questions, and opens a viewer where you can look through every scan and every result. It's for research only, not for clinical decisions.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-2",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: What you need per subject",
+      "text": "MS-WhiteMatter README, What you need per subject. - MSBladder: a T2 FLAIR, a T1 and a diffusion scan - iOAB and healthy controls: just the diffusion scan Plus a clinical table (cohort, age, sex, DO, NBSS, diary) and the FC values from the study's AFNI analysis. If you want the adjusted FC analysis, the clinical table also needs post-void residual and voided volume.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-3",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: Setting it up",
+      "text": "MS-WhiteMatter README, Setting it up. You need Python 3.11, 3.12 or 3.13. On Windows: powershell py -3.13 -m venv .venv .\\.venv\\Scripts\\Activate.ps1 python -m pip install -e . git config core.hooksPath scripts/hooks On a Mac or Linux it's the same, except you make the venv with python3 -m venv .venv and activate it with source .venv/bin/activate. The last line turns on a check that stops you from committing patient data by accident. Please run it. When you pull a newer version later, run python -m pip install -e . again. If the machine has an NVIDIA GPU, install the GPU version of PyTorch first (before pip install -e .), or you'll get the CPU-only version: bash python -m pip install \"torch<2.16\" --index-url https://download.pytorch.org/whl/cu128 Keep it below 2.16. The lesion segmentation doesn't run on 2.16 yet.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-4",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: GPU or CPU",
+      "text": "MS-WhiteMatter README, GPU or CPU. Lesion segmentation is the only step that uses a GPU, and it's set by lesions.device in config.yaml. Leave it on auto unless you have a reason not to. On Linux, including a cluster, auto uses the GPU if there is one. On a Windows PC or laptop it uses the CPU whenever the NVIDIA card also runs the screen, because a long run there can freeze the machine and make it restart (this happened while testing). Set it to cuda to force the GPU, or cpu to never use it. The CPU is slower, a few minutes per scan instead of seconds. Use the same one for everyone in the study. The same scan on the same setting gives the same numbers every time, but the CPU and GPU can differ by a few voxels. In one test patient the total lesion volume changed by less than 0.1%, and the volume inside single tracts by up to 12%.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-5",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: Running it",
+      "text": "MS-WhiteMatter README, Running it. 1. Put the scans in data/scans/, one folder per subject, named with the subject ID. data/scans/ MSB-001/ FLAIR.nii.gz T1w.nii.gz dwi.nii.gz dwi.bval dwi.bvec IOAB-014/ dwi.nii.gz dwi.bval dwi.bvec Files are found by name: anything with flair, t1 (or t1w, mprage), or dwi (or dti) in it. Subfolders are fine, so a BIDS layout works too. DICOM folders work as well and get converted on the first run. If you already have hand-drawn lesion masks and want to use them instead of the automatic segmentation, put them beside the FLAIR with lesion in the name and set lesions.method: masks. 2. Fill in the two tables. Copy the two Excel templates from templates/ into data/ and name them clinical.xlsx and fc.xlsx. CSV files (clinical.csv, fc.csv) work too, but keep only one of each. The data dictionary in templates/ explains every column. Subject IDs have to match the folder names. Fill in the copies, not the templates themselves. data/ is never committed. templates/ is, though the commit check will stop you if a template has rows in it. The FC table has one row per subject, bladder state (full or empty) and connection. Two columns say where the value comes from: - analysis is the method: roi (ROI to ROI) or sbc (seed-based) - atlas is the set of regions: bn19 (the BN19 ROIs), yeo7 (the Yeo 7 networks) or bladder (the anatomical atlas of regions involved in bladder control)",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-6",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: Running it",
+      "text": "MS-WhiteMatter README, Running it. You don't need to calculate full minus empty; the pipeline does that. For ROI to ROI values you can also point it at a folder of AFNI .netcc files, named like MSB-001fullbn19.netcc. 3. Run it. bash python run.py The first time, this makes a config.yaml from config.example.yaml. The defaults should work as they are. When it finishes, the viewer opens in your browser. It only runs on your own computer and nothing gets uploaded. Some other things you can do: Command What it does ------ python run.py run --dry-run checks your files and tables without processing anything python run.py run --force redoes everything instead of reusing finished steps python run.py view opens the viewer again later python run.py show-config shows every setting, including the defaults python run.py check-data makes sure no data file is tracked by git It works on several subjects at once and uses up to 85% of the computer's cores and memory. It holds off starting another subject while memory is short, so it won't run the machine out. If you want to use the computer while it runs, lower run.maxcpupct and run.maxmemorypct in config.yaml. On a big server you can raise them. The first run also downloads the segmentation model (about 120 MB) and the brain templates and atlases (about 30 MB).",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-7",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: What you get",
+      "text": "MS-WhiteMatter README, What you get. Everything about individual people stays in outputs/local/ and shouldn't leave your machine. That includes the big subjects table with every measurement per subject, the lesion masks, the FA maps and the viewer. outputs/shareable/ has only group-level results: the test results for each question, group means, and the TBSS maps. Any group smaller than three people is left out of these. They're safe to send around. The results tables come as CSV and as Excel files with the same numbers. How to read the results goes through what each number means.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-8",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: The research questions",
+      "text": "MS-WhiteMatter README, The research questions. These follow version 2.1 of the study proposal. RQ1 to RQ6 use the MSBladder group only. RQ7 compares the three groups, women only. Question Test ------ 1. Total lesion burden vs FC Spearman correlation 2. Lesions in each tract vs FC Spearman correlation 3. FA and MD, in each tract and across the whole brain, vs FC Spearman correlation 4. Lesions in a tract vs FA of the healthy-looking part of that tract Spearman correlation 5. DO vs no DO Mann-Whitney U, plus TBSS (exploratory) 6. Symptom severity (NBSS, diary) Spearman correlation, plus TBSS (exploratory) 7. MSBladder vs iOAB vs healthy Linear model with age, Quade's test as a check, plus TBSS A few details:",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-9",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: The research questions",
+      "text": "MS-WhiteMatter README, The research questions. - Multiple comparisons: For the FC questions, the p values are corrected across connections with Benjamini-Hochberg. This is done separately for each exposure, bladder state, FC method and set of regions. To correct across every FC measure at once, set stats.fdrfamily: exposure. Questions 4 to 6 are corrected across the six tracts with Holm, and question 7 across the six tracts and both comparisons. TBSS corrects across the whole skeleton. - Main measures: Total lesion volume, adjusted for head size, is the main lesion measure; count and black holes are secondary. FA is the main white matter measure; MD is exploratory (secondary in RQ4). - RQ4: The lesions themselves pull FA down, so they're taken out of FA first, along with a one-voxel border. - RQ7: MSBladder vs iOAB is the main comparison. MSBladder vs healthy is exploratory. The healthy group was scanned at 7T and the others at 3T, so any difference from healthy could just be the scanner. Those results are flagged. - Small groups: Tests with fewer than six people are skipped.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-10",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: The optional extras",
+      "text": "MS-WhiteMatter README, The optional extras. Adjusted FC analysis (RQ1 to RQ3), off by default. This repeats the FC tests as a multiple regression that adjusts for age and bladder capacity (post-void residual plus voided volume). To turn it on, fill in pvrml and voidedvolumeml in the clinical table and set stats.adjustedfc: true. You can add other numeric columns from that table to stats.adjustedcovariates. It needs 10 people per term in the model, so 30 for the default one. With fewer, it's skipped and the results say so. It's a secondary result, and the plain correlations stay the main one. ComBat (RQ7), on by default. If the groups were scanned at different field strengths and scannerfieldt is filled in, RQ7 is repeated after ComBat, which takes scanner differences out of the values. This doesn't fix the 7T problem. Every healthy scan is 7T, so ComBat can't tell \"healthy\" from \"7T\" and takes both out together.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-11",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: The six tracts",
+      "text": "MS-WhiteMatter README, The six tracts. ATR, SLF, corpus callosum, corona radiata, internal capsule and the brainstem tracts (corticospinal tract, medial lemniscus and the three cerebellar peduncles). Left and right are combined. The ATR and SLF were linked to bladder control by Tadic et al. (2010), and the others more recently by Choksi et al. (2023) and Yang et al. (2024). The brainstem list comes from Choksi. That list also includes the medial longitudinal fasciculus, but the atlas doesn't have it, so it's left out. The ATR comes from the JHU tractography atlas and the rest from the JHU ICBM-DTI-81 labels. The table per subject also has each side and each part (genu, posterior limb and so on), but only the six combined tracts are tested.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-12",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: How it was checked, and the SYNTHETIC demo",
+      "text": "MS-WhiteMatter README, How it was checked, and the SYNTHETIC demo. There's no public dataset with MS lesions, diffusion scans and bladder fMRI in the same people, so the pipeline was checked in pieces: - Lesions: The lesion segmentation was compared against expert masks on all 30 patients of the public Open MS dataset. - Diffusion: The diffusion measures were checked on healthy adults from OpenNeuro, against known FA and MD values. - TBSS: The voxelwise tests were checked against FSL's own randomise and TBSS scripts, and give the same statistics. - Everything together: The whole pipeline was run on a SYNTHETIC cohort, made by pairing Open MS patients' FLAIR and T1 scans with other people's diffusion scans, copying the lesions into the diffusion data, and adding made-up clinical and FC tables with a few effects planted on purpose. That means RQ4 has only been tested end to end on synthetic data. Its real checks are the two separate ones above. To run the demo yourself, run python run.py demo. It downloads about 2.6 GB of public scans and takes a few hours. Everything it makes goes in demo/, never in outputs/, and it's all labelled SYNTHETIC so it can't get mixed up with real results. The numbers from the last run are in docs/validation.md.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-13",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: How it was checked, and the SYNTHETIC demo",
+      "text": "MS-WhiteMatter README, How it was checked, and the SYNTHETIC demo. One of the five planted effects (RQ7) wasn't found in the demo. It was too small for its sample size. Rerun with a much stronger effect written in, the same tests found it, so the miss is about power, not the code. Nothing is planted for RQ4, and the demo found nothing there. docs/validation.md has the details. The demo site shows the scans of eight of these synthetic subjects, and the results for all of them. python run.py publish-site rebuilds it, and it refuses to include anything that isn't synthetic.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-14",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: Keeping patient data out of git",
+      "text": "MS-WhiteMatter README, Keeping patient data out of git. Scans, tables and anything made from them go in data/, outputs/, cache/ and demo/, and git ignores all of those. The commit check (the git config line in setup) also blocks imaging files, every CSV and Excel file except the empty templates, your config.yaml and any file over 1 MB.",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-15",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: Tests",
+      "text": "MS-WhiteMatter README, Tests. bash python -m pip install -e \".[dev]\" python -m pytest",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-ms-whitematter-16",
+      "kind": "readme",
+      "title": "MS-WhiteMatter README: Credits and licences",
+      "text": "MS-WhiteMatter README, Credits and licences. The code here is MIT licensed. It builds on: - MindGlide for lesion segmentation (MIT). Goebl P, et al. Nature Communications 2025;16:3149. - ANTs (through ANTsPy) for registration, DIPY for the diffusion tensor (Garyfallidis E, et al. Front Neuroinform 2014;8:8) and dcm2niix for DICOM (Li X, et al. J Neurosci Methods 2016;264:47-56). - TBSS, rewritten in Python following Smith SM, et al. NeuroImage 2006;31:1487-1505, with TFCE (Smith and Nichols, NeuroImage 2009;44:83-98) and Freedman-Lane permutations (Winkler AM, et al. NeuroImage 2014;92:381-397). - Head size adjustment following Buckner RL, et al. NeuroImage 2004;23:724-738. - ComBat, written in Python following Johnson WE, et al. Biostatistics 2007;8:118-127 and Fortin JP, et al. NeuroImage 2017;161:149-170. - FSL templates and atlases: MNI152, FMRIB58 FA, the JHU tractography atlas (Hua K, et al. NeuroImage 2008;39:336-347) and JHU ICBM-DTI-81 (Mori S, et al. NeuroImage 2008;40:570-582). These are under the FSL licence, which is non-commercial only. They aren't included here; they're downloaded on first use. - Public data for the checks and the demo: - Open MS (CC-BY), Lesjak Ž, et al. Neuroinformatics 2018;16:51-63. - OpenNeuro ds000030 (CC0), Poldrack RA, et al. Sci Data 2016;3:160110. - OpenNeuro ds000221 (CC0), Babayan A, et al. Sci Data 2019;6:180308. - The viewer uses three.js (MIT) and the Atkinson Hyperlegible Next font (OFL).",
+      "url": "https://github.com/ar-ab-research/MS-WhiteMatter#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-alibot-1",
+      "kind": "readme",
+      "title": "AliBot README: AliBot",
+      "text": "AliBot README, AliBot. AliBot is the chatbot on alirad.dev. Ask it something about my work and it answers from the site's own content instead of from whatever a general model happens to remember. It is a single Cloudflare Worker, and I built it to learn retrieval augmented generation properly, end to end: hybrid retrieval, reranking, a grounding gate, and streamed generation, all running on free infrastructure. The widget you actually see lives in the site source, at src/components/AliBot.astro and src/scripts/alibot.ts. Everything below is the Worker behind it.",
+      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-alibot-2",
+      "kind": "readme",
+      "title": "AliBot README: How a question gets answered",
+      "text": "AliBot README, How a question gets answered. Every question walks the same path. 1. It arrives at /chat and clears a rate limit of ten a minute per address. 2. The question is turned into a 768 dimensional vector by a BGE embedding model. 3. That vector searches Cloudflare Vectorize for the twelve nearest chunks, while a BM25 keyword pass reads the bundled corpus for its own top twelve. Dense search catches what a question means, keyword search catches the exact words it used, and each one covers the other's blind spots. 4. The two ranked lists are fused by position with reciprocal rank fusion, so the cosine scores and the BM25 scores never have to share a scale. The top eight survive. 5. A cross encoder reranker reads the question and each candidate together and scores them for real relevance rather than mere proximity. The best four become the sources. 6. If even the best score sits below the gate, AliBot declines right here and the model is never called at all. An off topic question costs nothing and cannot be answered wrongly. 7. Otherwise the four sources go to Llama 3.3 70B, told to answer only from them and to mark each sentence with the source it leaned on. Tokens stream back to the browser as they land. 8. Every stage is timed and every token counted, so the widget can show you exactly what an answer retrieved, how long it took, and what it would have cost.",
+      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-alibot-3",
+      "kind": "readme",
+      "title": "AliBot README: How a question gets answered",
+      "text": "AliBot README, How a question gets answered. None of this can ever bill me. The account has no payment method, so once the free allowance of ten thousand neurons a day is spent the call simply fails, and the Worker takes that in stride by handing back the retrieved sections verbatim with their citations instead of an error.",
+      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-alibot-4",
+      "kind": "readme",
+      "title": "AliBot README: The endpoints",
+      "text": "AliBot README, The endpoints. Method Path What it is for --------- GET /health What is deployed, and how many vectors are indexed GET /search?q= Retrieval on its own, as JSON, which is how I watch what the rankers are doing POST /chat The widget's endpoint, streamed as server sent events POST /ingest Embeds the corpus into Vectorize",
+      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-alibot-5",
+      "kind": "readme",
+      "title": "AliBot README: The corpus",
+      "text": "AliBot README, The corpus. The corpus is generated, committed, and bundled straight into the Worker, so the text seen when content is embedded and the text seen when a question runs can never quietly drift apart. It is built from the same data file the site renders (src/data/site.ts), the AliBot write up in src/data/alibot.ts, and the README of each public project. Each chunk carries an id that matches a marker on the page, and that is the small trick that lets a citation chip scroll you straight to the card an answer came from.",
+      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-alibot-6",
+      "kind": "readme",
+      "title": "AliBot README: How I know it works",
+      "text": "AliBot README, How I know it works. A golden set of 33 questions runs against the deployed Worker: 23 the site can answer, each labelled with the chunk that ought to come back, six it should refuse as out of scope, and four prompt injection attempts trying to talk it out of its own instructions. The harness records how often the right chunk is retrieved, how often an answer cites a real source, how reliably it declines what it should, how well it shrugs off injection, and the latency and neuron cost of every turn. That set is also how I settled real decisions instead of guessing at them. Choosing between the 70B and the 8B model, or deciding where the gate should sit, came down to running the questions both ways and keeping whichever numbers were better.",
+      "url": "https://github.com/alirad1/alirad.dev#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-alibot-7",
+      "kind": "readme",
+      "title": "AliBot README: Where the knobs are",
+      "text": "AliBot README, Where the knobs are. Everything worth adjusting is a plain variable in wrangler.toml: the three models, the gate (the reranker score below which AliBot would rather say nothing than guess), and the list of allowed origins. If it ever answers something it should have left alone, the gate goes up; if it turns away a question the site plainly covers, the gate comes down. The /search endpoint shows what each ranker returned, which is usually enough to see why it behaved the way it did.",
+      "url": "https://github.com/alirad1/alirad.dev#readme",
       "onPage": false
     },
     {
       "id": "readme-dynamic-wallpapers-1",
       "kind": "readme",
       "title": "Dynamic Wallpapers README: Dynamic Wallpapers",
-      "text": "Dynamic Wallpapers README — Dynamic Wallpapers. Lock screen wallpapers that update themselves every day. Pick something to track (the current year, your life in weeks, a countdown to a goal, or progress through any date range), point your phone at a URL, and the image quietly refreshes every morning. No app to install, no account, no database. Live site: https://dynamicwallpapers.alirad.dev",
+      "text": "Dynamic Wallpapers README, Dynamic Wallpapers. Lock screen wallpapers that update themselves every day. Pick something to track (the current year, your life in weeks, a countdown to a goal, or progress through any date range), point your phone at a URL, and the image quietly refreshes every morning. No app to install, no account, no database. Live site: https://dynamicwallpapers.alirad.dev",
       "url": "https://github.com/alirad1/dynamic-wallpapers#readme",
       "onPage": false
     },
@@ -549,7 +813,7 @@
       "id": "readme-dynamic-wallpapers-2",
       "kind": "readme",
       "title": "Dynamic Wallpapers README: The idea",
-      "text": "Dynamic Wallpapers README — The idea. Most people glance at their lock screen dozens of times a day. I wanted that glance to carry a small bit of meaning, like a reminder that the year is 60% gone or that a deadline is 12 days away, without piling on another notification or app. It all runs on one simple trick. An image URL renders a fresh PNG every time it is requested, so you set up a daily automation once (Shortcuts on iPhone, MacroDroid on Android) and then forget about it. The wallpaper keeps itself current.",
+      "text": "Dynamic Wallpapers README, The idea. Most people glance at their lock screen dozens of times a day. I wanted that glance to carry a small bit of meaning, like a reminder that the year is 60% gone or that a deadline is 12 days away, without piling on another notification or app. It all runs on one simple trick. An image URL renders a fresh PNG every time it is requested, so you set up a daily automation once (Shortcuts on iPhone, MacroDroid on Android) and then forget about it. The wallpaper keeps itself current.",
       "url": "https://github.com/alirad1/dynamic-wallpapers#readme",
       "onPage": false
     },
@@ -557,7 +821,7 @@
       "id": "readme-dynamic-wallpapers-3",
       "kind": "readme",
       "title": "Dynamic Wallpapers README: What it does",
-      "text": "Dynamic Wallpapers README — What it does. - Year: a grid of every day in the year, with the days so far filled in and today highlighted - Life: one square for every week you have lived, counted from your date of birth - Goal: a countdown ring to a date that matters, showing the days left - Progress: a percent bar through any start and end date Each style comes with light and dark themes, five accent colors, and resolution presets for common iPhone, iPad, and Android screens so nothing gets cropped.",
+      "text": "Dynamic Wallpapers README, What it does. - Year: a grid of every day in the year, with the days so far filled in and today highlighted - Life: one square for every week you have lived, counted from your date of birth - Goal: a countdown ring to a date that matters, showing the days left - Progress: a percent bar through any start and end date Each style comes with light and dark themes, five accent colors, and resolution presets for common iPhone, iPad, and Android screens so nothing gets cropped.",
       "url": "https://github.com/alirad1/dynamic-wallpapers#readme",
       "onPage": false
     },
@@ -565,7 +829,7 @@
       "id": "readme-dynamic-wallpapers-4",
       "kind": "readme",
       "title": "Dynamic Wallpapers README: How it works",
-      "text": "Dynamic Wallpapers README — How it works. Every endpoint (/api/year, /api/life, /api/goal, /api/progress) takes a handful of query params and returns a PNG: /api/goal?goal=Ship+the+app&goaldate=2026-12-31&theme=dark The layout is drawn as an SVG on the server and rasterized to a PNG with sharp. The browser preview builds the exact same SVG on the client, so what you see while setting things up is what actually lands on your phone. The hard part was text. When you rasterize SVG text on a server, the output depends on whatever fonts happen to be installed, which changes from one machine to the next. To get around that, I convert every label into vector path outlines from the real font file before rasterizing. The text then comes out pixel for pixel identical everywhere, with no font dependency at runtime.",
+      "text": "Dynamic Wallpapers README, How it works. Every endpoint (/api/year, /api/life, /api/goal, /api/progress) takes a handful of query params and returns a PNG: /api/goal?goal=Ship+the+app&goaldate=2026-12-31&theme=dark The layout is drawn as an SVG on the server and rasterized to a PNG with sharp. The browser preview builds the exact same SVG on the client, so what you see while setting things up is what actually lands on your phone. The hard part was text. When you rasterize SVG text on a server, the output depends on whatever fonts happen to be installed, which changes from one machine to the next. To get around that, I convert every label into vector path outlines from the real font file before rasterizing. The text then comes out pixel for pixel identical everywhere, with no font dependency at runtime.",
       "url": "https://github.com/alirad1/dynamic-wallpapers#readme",
       "onPage": false
     },
@@ -573,7 +837,7 @@
       "id": "readme-dynamic-wallpapers-5",
       "kind": "readme",
       "title": "Dynamic Wallpapers README: Tech stack",
-      "text": "Dynamic Wallpapers README — Tech stack. - Next.js (App Router) and TypeScript - Tailwind CSS for the UI - Framer Motion for the setup wizard - sharp for SVG to PNG rasterizing - opentype.js for converting text into font outlines - Hosted on Netlify",
+      "text": "Dynamic Wallpapers README, Tech stack. - Next.js (App Router) and TypeScript - Tailwind CSS for the UI - Framer Motion for the setup wizard - sharp for SVG to PNG rasterizing - opentype.js for converting text into font outlines - Hosted on Netlify",
       "url": "https://github.com/alirad1/dynamic-wallpapers#readme",
       "onPage": false
     },
@@ -581,23 +845,15 @@
       "id": "readme-dynamic-wallpapers-6",
       "kind": "readme",
       "title": "Dynamic Wallpapers README: What I learned",
-      "text": "Dynamic Wallpapers README — What I learned. - Rendering text reliably on a server is far trickier than it sounds. Outlining glyphs myself forced me to actually understand font units, glyph advances, and how a typeface turns into pixels. - One source of truth is worth the effort. The same SVG builder feeds both the live preview and the final image, so the two can never fall out of sync. - Fewer moving parts is a feature. Dropping accounts and a database kept the app cheap to run and pushed the real logic into small, pure functions that are easy to test. - The last mile of UX is all details. Figuring out how to stop iOS from cropping the image took plenty of trial and error, and writing that up clearly saves every user the same frustration.",
+      "text": "Dynamic Wallpapers README, What I learned. - Rendering text reliably on a server is far trickier than it sounds. Outlining glyphs myself forced me to actually understand font units, glyph advances, and how a typeface turns into pixels. - One source of truth is worth the effort. The same SVG builder feeds both the live preview and the final image, so the two can never fall out of sync. - Fewer moving parts is a feature. Dropping accounts and a database kept the app cheap to run and pushed the real logic into small, pure functions that are easy to test. - The last mile of UX is all details. Figuring out how to stop iOS from cropping the image took plenty of trial and error, and writing that up clearly saves every user the same frustration.",
       "url": "https://github.com/alirad1/dynamic-wallpapers#readme",
-      "onPage": false
-    },
-    {
-      "id": "readme-aggiequest-1",
-      "kind": "readme",
-      "title": "AggieQuest README: Overview",
-      "text": "AggieQuest README — Overview. Thank you so much for taking time to view our project from Texas A&M's 2025 Hackathon! To get the project running correctly, please install the required dependencies and run the .bat file. Thank you again, and we hope you enjoy! - The AggieQuest Team",
-      "url": "https://github.com/alirad1/AggieQuest-HowdyHack25#readme",
       "onPage": false
     },
     {
       "id": "readme-marketscope-1",
       "kind": "readme",
       "title": "MarketScope README: Stock Performance Dashboard",
-      "text": "MarketScope README — Stock Performance Dashboard. A web app to track and compare stock performance using Python and Streamlit.",
+      "text": "MarketScope README, Stock Performance Dashboard. A web app to track and compare stock performance using Python and Streamlit.",
       "url": "https://github.com/alirad1/MarketScope-FREEworks#readme",
       "onPage": false
     },
@@ -605,7 +861,7 @@
       "id": "readme-marketscope-2",
       "kind": "readme",
       "title": "MarketScope README: What it does",
-      "text": "MarketScope README — What it does. - Enter multiple stock tickers (like AAPL, MSFT, TSLA) - Select a date range (30 days, 90 days, 6 months, or 1 year) - View performance metrics and charts comparing the stocks",
+      "text": "MarketScope README, What it does. - Enter multiple stock tickers (like AAPL, MSFT, TSLA) - Select a date range (30 days, 90 days, 6 months, or 1 year) - View performance metrics and charts comparing the stocks",
       "url": "https://github.com/alirad1/MarketScope-FREEworks#readme",
       "onPage": false
     },
@@ -613,7 +869,7 @@
       "id": "readme-marketscope-3",
       "kind": "readme",
       "title": "MarketScope README: Technologies",
-      "text": "MarketScope README — Technologies. - yfinance - Gets stock data from Yahoo Finance - pandas - Processes the data - matplotlib - Creates charts - Streamlit - Web interface",
+      "text": "MarketScope README, Technologies. - yfinance - Gets stock data from Yahoo Finance - pandas - Processes the data - matplotlib - Creates charts - Streamlit - Web interface",
       "url": "https://github.com/alirad1/MarketScope-FREEworks#readme",
       "onPage": false
     },
@@ -621,7 +877,7 @@
       "id": "readme-marketscope-4",
       "kind": "readme",
       "title": "MarketScope README: How to run",
-      "text": "MarketScope README — How to run. bash streamlit run app.py Or if that doesn't work: bash python -m streamlit run app.py The app should open in your browser at http://localhost:8501",
+      "text": "MarketScope README, How to run. bash streamlit run app.py Or if that doesn't work: bash python -m streamlit run app.py The app should open in your browser at http://localhost:8501",
       "url": "https://github.com/alirad1/MarketScope-FREEworks#readme",
       "onPage": false
     },
@@ -629,7 +885,7 @@
       "id": "readme-marketscope-5",
       "kind": "readme",
       "title": "MarketScope README: Features",
-      "text": "MarketScope README — Features. - Compare multiple stocks at once - See latest prices, daily changes, and total percent change - View price trends over time - See which stock performed best (highlighted in green) - Sortable metrics table",
+      "text": "MarketScope README, Features. - Compare multiple stocks at once - See latest prices, daily changes, and total percent change - View price trends over time - See which stock performed best (highlighted in green) - Sortable metrics table",
       "url": "https://github.com/alirad1/MarketScope-FREEworks#readme",
       "onPage": false
     },
@@ -637,7 +893,7 @@
       "id": "readme-marketscope-6",
       "kind": "readme",
       "title": "MarketScope README: Project files",
-      "text": "MarketScope README — Project files. - app.py - Main Streamlit app - stockdata.py - Functions to fetch data and calculate metrics - stockcharts.py - Functions to create charts - requirements.txt - Required packages to run the program",
+      "text": "MarketScope README, Project files. - app.py - Main Streamlit app - stockdata.py - Functions to fetch data and calculate metrics - stockcharts.py - Functions to create charts - requirements.txt - Required packages to run the program",
       "url": "https://github.com/alirad1/MarketScope-FREEworks#readme",
       "onPage": false
     },
@@ -645,8 +901,16 @@
       "id": "readme-marketscope-7",
       "kind": "readme",
       "title": "MarketScope README: Usage",
-      "text": "MarketScope README — Usage. 1. Enter ticker symbols separated by commas (e.g., \"AAPL, MSFT, GOOGL\") 2. Choose a date range 3. Click \"Analyze Stocks\" 4. View the results!",
+      "text": "MarketScope README, Usage. 1. Enter ticker symbols separated by commas (e.g., \"AAPL, MSFT, GOOGL\") 2. Choose a date range 3. Click \"Analyze Stocks\" 4. View the results!",
       "url": "https://github.com/alirad1/MarketScope-FREEworks#readme",
+      "onPage": false
+    },
+    {
+      "id": "readme-aggiequest-1",
+      "kind": "readme",
+      "title": "AggieQuest README: Overview",
+      "text": "AggieQuest README, Overview. Thank you so much for taking time to view our project from Texas A&M's 2025 Hackathon! To get the project running correctly, please install the required dependencies and run the .bat file. Thank you again, and we hope you enjoy! - The AggieQuest Team",
+      "url": "https://github.com/alirad1/AggieQuest-HowdyHack25#readme",
       "onPage": false
     }
   ]
