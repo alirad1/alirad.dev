@@ -5,21 +5,29 @@ import Project from '../components/Project.astro';
 import Entries from '../components/Entries.astro';
 import Links from '../components/Links.astro';
 import {
-  intro, projects, research, experience, involvement, photos, chunkId, nice, EMAIL, GITHUB, LINKEDIN, REPO,
+  intro, projects, research, experience, involvement, collage, photos, chunkId, nice, EMAIL, GITHUB, LINKEDIN, REPO,
 } from '../data/site';
 import { image } from '../data/images';
 
 const size = (s: string) => projects.filter((p) => p.size === s);
 const [study, ...otherResearch] = research;
-// the conducting photo is the hero, so it doesn't show up again in the grid
-const hero = photos.find((p) => p.label === 'Conducting')!;
-const grid = photos.filter((p) => p !== hero);
+// conducting is the big one in the hero, so it doesn't show up again in the grid
+const conducting = photos.find((p) => p.label === 'Conducting')!;
+const grid = photos.filter((p) => p !== conducting);
 ---
 
 <Base home>
   <main id="top">
-    <section class="hero" data-chunk={chunkId('moment', hero.id)}>
-      <Image class="hero-photo" src={image('photos', hero.file)} alt={hero.alt} widths={[640, 960, 1280, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <section class="hero">
+      <div class="hero-photos">
+        <div class="collage" id="collage">
+          {collage.map((p) => (
+            <div class="print" data-chunk={p.file === conducting.file ? chunkId('moment', conducting.id) : undefined}>
+              <Image src={image('photos', p.file)} alt={p.alt} widths={[240, 480, 800, 1000]} sizes="(max-width: 760px) 50vw, 32vw" loading="eager" />
+            </div>
+          ))}
+        </div>
+      </div>
       <div class="hero-text" data-chunk="about">
         <h1>{nice(intro.hello)}<br />{intro.study}</h1>
         <p>{nice(intro.body)}</p>
@@ -88,15 +96,16 @@ const grid = photos.filter((p) => p !== hero);
     </section>
 
     <section class="contact" id="contact" data-chunk="contact">
-      <div class="wrap">
-        <h2>Contact</h2>
+      <Image class="contact-photo" src={image('photos', 'recital.jpg')} alt="Ali playing a grand piano at a recital" widths={[640, 1000, 1500, 2000]} sizes="(max-width: 760px) 100vw, 55vw" />
+      <div class="contact-text">
+        <h2>Contact Me</h2>
+        <p>I’m looking for a summer 2027 internship, and email is the best way to reach me.</p>
         <a class="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <p>I’m looking for a summer 2027 internship, and email is the best way to reach me. I’m in College Station, Texas.</p>
-        <p class="links">
-          <a class="link" href={GITHUB} target="_blank" rel="me noopener noreferrer">GitHub</a>
-          <a class="link" href={LINKEDIN} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-          <a class="link" href={REPO} target="_blank" rel="noopener noreferrer">Code for this site</a>
-        </p>
+        <div class="hero-actions">
+          <a class="btn btn-line" href={GITHUB} target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <a class="btn btn-line" href={LINKEDIN} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-line" href={REPO} target="_blank" rel="noopener noreferrer">Code for this site</a>
+        </div>
       </div>
     </section>
   </main>

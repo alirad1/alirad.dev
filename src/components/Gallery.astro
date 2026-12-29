@@ -18,7 +18,8 @@ const { name, photos, sizes } = Astro.props;
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </button>
   </div>
-  <div class="shots-thumbs">
+  <p class="shots-count" aria-hidden="true"><span data-shot-number>1</span> of {photos.length}</p>
+  <div class="shots-thumbs" style={`--count: ${photos.length}`}>
     {photos.map((p, i) => (
       <button type="button" data-shot={i} aria-label={`Photo ${i + 1} of ${photos.length}`} aria-current={i === 0 ? 'true' : undefined}>
         <Image src={image('projects', p.file)} alt="" widths={[120, 240]} sizes="110px" />

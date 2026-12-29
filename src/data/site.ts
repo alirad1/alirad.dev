@@ -71,11 +71,14 @@ export const projects: Project[] = [
       alt: 'The IRIS arm in the workshop: clear acrylic links and servos hanging from a wooden stand',
     },
     more: [
-      { file: 'iris-tracking.jpg', alt: 'The hand tracking running, with a skeleton drawn over a hand and the three motor angles' },
+      { file: 'iris-demo.jpg', alt: 'Ali kneeling with a hand out while the IRIS arm follows it' },
       { file: 'iris-parts.jpg', alt: 'A workbench covered in servos, wires, tools and brackets' },
-      { file: 'iris-wiring.jpg', alt: 'The servo driver board wired up next to the arm' },
-      { file: 'iris-cad.jpg', alt: 'The CAD model of the arm, with red links and a green forearm' },
-      { file: 'iris-spring.jpg', alt: 'An earlier version of the arm on its stand at the Aggies Create showcase' },
+      { file: 'iris-pitch.jpg', alt: 'Ali presenting next to the arm, with four teammates and slides behind them' },
+      { file: 'iris-pitch-close.jpg', alt: 'Ali holding a microphone behind the IRIS arm during the pitch' },
+      { file: 'iris-expo-win.jpg', alt: 'The IRIS team with their trophies and a $1,000 first place check' },
+      { file: 'iris-expo-team.jpg', alt: 'Six people from the IRIS team on stage with the $1,000 check' },
+      { file: 'iris-expo-booth.jpg', alt: 'The team giving a thumbs up around the IRIS poster and arm at the expo' },
+      { file: 'iris-good-bull.jpg', alt: 'The team with the $500 check from Good Bull Pitch' },
     ],
     size: 'lead',
     desc:
@@ -366,6 +369,16 @@ export const involvement: Entry[] = [
     small: true,
     desc: 'Tutored students, ran programming contests and volunteered at middle schools.',
   },
+];
+
+// the photos that pop up in the hero, in the order they land. the last one ends up on top
+export const collage: { file: string; alt: string }[] = [
+  { file: 'senate.jpg', alt: 'The Texas A&M Student Senate standing on a set of steps' },
+  { file: 'prom-king.jpg', alt: 'Ali at prom in a crown and a prom king sash' },
+  { file: 'iris-pitching.jpg', alt: 'Ali speaking into a microphone while pitching IRIS' },
+  { file: 'first-piano.jpg', alt: 'Ali as a toddler, reaching up to play a piano' },
+  { file: 'good-bull-check.jpg', alt: 'Ali holding the $500 check from Good Bull Pitch' },
+  { file: 'conducting.jpg', alt: 'Ali conducting a high school orchestra' },
 ];
 
 export const photos: Photo[] = [
