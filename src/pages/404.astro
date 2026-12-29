@@ -1,16 +1,23 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import cat from '../assets/cat.jpg';
+
+// you know what this is. nocookie + muted so it can autoplay without tracking anyone
+const video = 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&playsinline=1&rel=0';
 ---
 
 <Base title="Page not found | Ali Rad">
   <main id="top" class="wrap lost">
-    <div class="lost-text">
-      <h1>This page doesn’t exist</h1>
-      <p>Everything on this site is on the home page now. Here’s a cat, who also can’t help you.</p>
-      <a class="btn" href="/">Go to the home page</a>
-    </div>
-    <div class="frame"><Image src={cat} alt="A cat" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 600px" /></div>
+    <h1>Sorry, the page you’re looking for doesn’t exist</h1>
+    <iframe
+      src={video}
+      title="Rick Astley, Never Gonna Give You Up"
+      width="420"
+      height="236"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+    <p class="lost-lol">lol</p>
+    <a class="btn" href="/">Go to the home page</a>
   </main>
 </Base>
