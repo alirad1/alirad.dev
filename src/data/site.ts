@@ -224,7 +224,7 @@ export const research: Entry[] = [
     slug: 'khavari-lab',
     org: 'Khavari NeuroUrology Lab, Houston Methodist',
     role: 'Researcher',
-    when: 'May 2026 to now',
+    when: 'Jun 2026 to now',
     desc:
       "I'm leading a study of how MS lesions and white matter damage relate to bladder problems and to how the " +
       'brain is connected. I wrote the Python pipeline that takes patient MRI scans, finds the lesions and ' +
