@@ -97,7 +97,7 @@ const graph = {
     <script is:inline>
       // runs before anything is drawn so dark mode doesn't flash white first
       try {
-        if (localStorage.getItem('theme') === 'dark') {
+        if (localStorage.getItem('color-mode') === 'dark') {
           document.documentElement.dataset.theme = 'dark';
           document.querySelector('meta[name="theme-color"]').content = '#313338';
         }

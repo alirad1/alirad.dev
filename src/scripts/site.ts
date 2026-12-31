@@ -15,7 +15,7 @@ showTheme();
 theme?.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try {
-    localStorage.setItem('theme', root.dataset.theme);
+    localStorage.setItem('color-mode', root.dataset.theme);
   } catch {
     // private mode, it just won't be remembered
   }
