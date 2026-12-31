@@ -13,18 +13,21 @@ const sizes = {
   // some of these are really wide and get cropped, so ask for more than the box
   small: '(max-width: 760px) 170vw, 420px',
 }[p.size];
+// nothing to click if the project has no link
+const Frame = p.links.length ? 'a' : 'div';
+const link = p.links.length ? { href: p.links[0].href, target: '_blank', rel: 'noopener noreferrer', tabindex: '-1' } : {};
 ---
 
 <article class:list={['project', `project-${p.size}`]} data-chunk={chunkId('proj', p.slug)}>
   {p.more ? <Gallery name={p.title} photos={[p.img, ...p.more]} sizes={sizes} /> : (
-  <a class="frame" href={p.links[0].href} target="_blank" rel="noopener noreferrer" tabindex="-1">
+  <Frame class="frame" {...link}>
     <Image src={image('projects', p.img.file)} alt={p.img.alt} widths={[320, 640, 960, 1280]} sizes={sizes} />
-  </a>
+  </Frame>
   )}
   <div class="project-text">
-    <h3>{p.title}</h3>
+    <h3>{nice(p.title)}</h3>
     <p>{nice(p.desc)}</p>
     <p class="soft">{p.stack}</p>
-    <Links links={p.links} about={p.title} />
+    {p.links.length > 0 && <Links links={p.links} about={p.title} />}
   </div>
 </article>

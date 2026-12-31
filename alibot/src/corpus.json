@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-29T04:34:37.724Z",
+  "builtAt": "2026-12-31T07:06:44.344Z",
   "chunks": [
     {
       "id": "about",
@@ -7,7 +7,7 @@
       "title": "About Ali Rad",
       "url": "https://alirad.dev/",
       "onPage": true,
-      "text": "Ali Rad studies computer engineering at Texas A&M University in College Station, Texas, graduating in May 2029. Ali is looking for a summer 2027 internship. Ali writes C++, Python, TypeScript, JavaScript, Java and SQL, has designed FPGA circuits in Verilog, and is in the USACO Gold Division. In Ali's words: I study computer engineering at Texas A&M. I lead the team building IRIS, a robot arm that follows a surgeon's hand with a light. At Houston Methodist I study how MS changes the brain's white matter. I'm also a musician, and have been playing the piano for 15 years. I'm looking for a summer 2027 internship. Ali uses Python for IRIS, TMS-Nav, MS-WhiteMatter, MarketScope, AggieQuest. Ali uses TypeScript for AliBot, Dynamic Wallpapers. Ali uses JavaScript for LapseCam, MS-WhiteMatter, AliChart, Milo. Ali uses Java for RadGame."
+      "text": "Ali Rad studies computer engineering at Texas A&M University in College Station, Texas, graduating in May 2029. Ali is looking for a summer 2027 internship. Ali writes C++, Python, TypeScript, JavaScript, Java and SQL, has designed FPGA circuits in Verilog, and is in the USACO Gold Division. In Ali's words: I study computer engineering at Texas A&M. I lead the team building IRIS, a robot arm that follows a surgeon's hand with a light. At Houston Methodist I study how MS changes the brain's white matter. I'm also a musician, and have been playing the piano for 15 years. I'm looking for a summer 2027 internship. Ali uses Python for IRIS, TMS-Nav, MS-WhiteMatter, Ali's Closet, MarketScope, AggieQuest. Ali uses TypeScript for AliBot, Dynamic Wallpapers, Ali's Closet. Ali uses JavaScript for LapseCam, MS-WhiteMatter, AliChart, Milo. Ali uses Java for RadGame."
     },
     {
       "id": "proj-iris",
@@ -58,12 +58,28 @@
       "text": "Dynamic Wallpapers is a project by Ali Rad. In Ali's words: Phone lock screens that update every morning: the year so far, your life in weeks, or a countdown to a goal. You point your phone at a URL and it draws a new image each day. Built with Next.js, TypeScript, Tailwind. Links: Website (https://dynamicwallpapers.alirad.dev), Code (https://github.com/alirad1/dynamic-wallpapers)."
     },
     {
+      "id": "proj-closet",
+      "kind": "project",
+      "title": "Ali's Closet",
+      "url": "https://alirad.dev/#projects",
+      "onPage": true,
+      "text": "Ali's Closet is a project by Ali Rad. In Ali's words: My wardrobe as a website, so I can put outfits together without pulling everything out. I take photos of my clothes, and AI models running on my own PC find each piece, redraw it as a clean product photo and cut out the background. The site can also suggest outfits and make packing lists for trips. It's private, so there's no link. Built with React, TypeScript, Python, Qwen3-VL, FLUX.2."
+    },
+    {
       "id": "proj-alichart",
       "kind": "project",
       "title": "AliChart",
       "url": "https://alirad.dev/#projects",
       "onPage": true,
       "text": "AliChart is a project by Ali Rad. In Ali's words: A practice patient records app, modeled on how real healthcare data gets handled. There are three kinds of user, and each one only sees what they should. Built with JavaScript, PostgreSQL, AWS. Links: Website (https://chart.alirad.dev)."
+    },
+    {
+      "id": "proj-home-server",
+      "kind": "project",
+      "title": "Home Server",
+      "url": "https://alirad.dev/#projects",
+      "onPage": true,
+      "text": "Home Server is a project by Ali Rad. In Ali's words: I wiped an old laptop, put Ubuntu Server on it, and now it stays on all the time. It runs a photo library for my family, an ad blocker, and monitoring that's set up to message me on Discord if an app stops. You can only open it from my home network. Built with Ubuntu Server, Docker, Immich, AdGuard Home, Caddy."
     },
     {
       "id": "proj-milo",

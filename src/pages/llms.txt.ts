@@ -14,7 +14,9 @@ const page = [
   '## Contact',
   [`- Email: ${EMAIL}`, `- [GitHub](${GITHUB})`, `- [LinkedIn](${LINKEDIN})`, '- [Website](https://alirad.dev/)', `- [Code for this site](${REPO})`].join('\n'),
   '## Projects',
-  ...projects.map((p) => `### ${p.title}\n\n${p.desc}\n\nBuilt with ${p.stack}.\n\n${links(p.links)}`),
+  ...projects.map((p) =>
+    [`### ${p.title}`, p.desc, `Built with ${p.stack}.`, links(p.links)].filter(Boolean).join('\n\n'),
+  ),
   '## Research',
   ...research.map(entry),
   '## Experience',

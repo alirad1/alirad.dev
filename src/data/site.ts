@@ -40,7 +40,7 @@ export type Project = {
   title: string;
   desc: string;
   stack: string;
-  links: Link[];
+  links: Link[]; // empty if there's nothing public to link to
   img: { file: string; alt: string };
   more?: { file: string; alt: string }[]; // extra photos, these get stacked up under the main one
   size: 'lead' | 'big' | 'small'; // how much room it gets on the page
@@ -170,6 +170,19 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'closet',
+    title: "Ali's Closet",
+    img: { file: 'closet.png', alt: "An outfit laid out in Ali's Closet: a puffer jacket, t-shirt, jeans and sneakers" },
+    size: 'big',
+    desc:
+      'My wardrobe as a website, so I can put outfits together without pulling everything out. I take photos of my ' +
+      'clothes, and AI models running on my own PC find each piece, redraw it as a clean product photo and cut out ' +
+      "the background. The site can also suggest outfits and make packing lists for trips. It's private, so " +
+      "there's no link.",
+    stack: 'React, TypeScript, Python, Qwen3-VL, FLUX.2',
+    links: [],
+  },
+  {
     slug: 'alichart',
     title: 'AliChart',
     img: { file: 'alichart.jpg', alt: 'The AliChart sign-in page over the patient and doctor screens' },
@@ -179,6 +192,18 @@ export const projects: Project[] = [
       'user, and each one only sees what they should.',
     stack: 'JavaScript, PostgreSQL, AWS',
     links: [{ href: 'https://chart.alirad.dev', label: 'Website' }],
+  },
+  {
+    slug: 'home-server',
+    title: 'Home Server',
+    img: { file: 'home-server.jpg', alt: "The server's start page, showing its temperature, free space and the apps running on it" },
+    size: 'big',
+    desc:
+      'I wiped an old laptop, put Ubuntu Server on it, and now it stays on all the time. It runs a photo library for my ' +
+      "family, an ad blocker, and monitoring that's set up to message me on Discord if an app stops. You can only " +
+      'open it from my home network.',
+    stack: 'Ubuntu Server, Docker, Immich, AdGuard Home, Caddy',
+    links: [],
   },
   {
     slug: 'milo',
