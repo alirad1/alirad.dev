@@ -281,7 +281,7 @@ export const experience: Entry[] = [
     slug: 'pc-builder',
     org: 'Self-employed',
     role: 'Custom PC builder',
-    when: 'Feb 2023 to Jul 2025',
+    when: 'Feb 2020 to Jul 2025',
     desc: 'Picked parts to fit each budget, then built and tested the computer.',
     small: true,
   },
@@ -318,7 +318,7 @@ export const involvement: Entry[] = [
     when: 'Mar 2026 to now',
     desc:
       'I represent more than 25,000 engineering students, elected with the most votes in the caucus (over 600). I ' +
-      "lead its 9 senators, and I've written and passed several bills on curriculum and academic resources.",
+      "lead its 9 senators, and I've written and passed several pieces of legislation on curriculum and academic resources.",
     links: [{ href: 'https://senate.tamu.edu/', label: 'Website' }],
   },
   {
@@ -365,7 +365,7 @@ export const involvement: Entry[] = [
   {
     slug: 'csnhs',
     org: 'Computer Science National Honor Society',
-    role: 'Vice President',
+    role: 'Officer (Event Coordinator)',
     when: 'High school',
     small: true,
     desc: 'Tutored students, ran programming contests and volunteered at middle schools.',
